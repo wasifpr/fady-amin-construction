@@ -1,9 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Home, HardHat, Trees, Cpu } from "lucide-react";
+import { Home, HardHat, Trees, Cpu, MessageCircle, ArrowUpRight } from "lucide-react";
 import { services, servicesHeader, type ServiceItem } from "@/data/services";
+import { siteConfig } from "@/data/siteConfig";
 import { useLanguage } from "@/context/LanguageContext";
+import { useWhatsApp } from "@/context/WhatsAppContext";
 
 const ICON_MAP: Record<ServiceItem["icon"], React.ElementType> = {
   home: Home,
@@ -14,11 +16,12 @@ const ICON_MAP: Record<ServiceItem["icon"], React.ElementType> = {
 
 /**
  * Refined Light Architectural Services Section
- * Uses Structure Engineering's airy #F5F5F5 canvas, crisp white cards,
- * muted brass-gold (#B9B36D) accents, and monospace tags.
+ * Includes one-click "Request via WhatsApp" opening the automated message builder
+ * pre-selected with that exact service.
  */
 export function ServicesSection() {
-  const { t, locale } = useLanguage();
+  const { t, locale, isRTL } = useLanguage();
+  const { openBuilder } = useWhatsApp();
 
   return (
     <section
@@ -78,15 +81,31 @@ export function ServicesSection() {
                   </p>
                 </div>
 
-                <div className="mt-7 flex flex-wrap gap-1.5 border-t border-black/10 group-hover:border-white/15 pt-5">
-                  {service.highlights[locale].map((bullet) => (
-                    <span
-                      key={bullet}
-                      className="rounded-[3px] border border-black/15 group-hover:border-white/25 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-black/80 group-hover:text-brand-gold transition-colors"
-                    >
-                      {bullet}
+                <div className="mt-7 space-y-4 border-t border-black/10 group-hover:border-white/15 pt-5">
+                  <div className="flex flex-wrap gap-1.5">
+                    {service.highlights[locale].map((bullet) => (
+                      <span
+                        key={bullet}
+                        className="rounded-[3px] border border-black/15 group-hover:border-white/25 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-black/80 group-hover:text-brand-gold transition-colors"
+                      >
+                        {bullet}
+                      </span>
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => openBuilder({ preselectServiceIds: [service.id] })}
+                    className="inline-flex w-full items-center justify-between rounded-[3px] border border-black/20 group-hover:border-brand-gold group-hover:bg-brand-gold group-hover:text-black px-3 py-2 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-black transition-colors"
+                  >
+                    <span className="inline-flex items-center gap-1.5">
+                      <MessageCircle className="h-3.5 w-3.5" />
+                      <span>{t(siteConfig.whatsappBuilder.inquireService)}</span>
                     </span>
-                  ))}
+                    <ArrowUpRight
+                      className={`h-3.5 w-3.5 ${isRTL ? "-scale-x-100" : ""}`}
+                    />
+                  </button>
                 </div>
               </motion.article>
             );

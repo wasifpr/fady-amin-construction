@@ -271,4 +271,89 @@ export const siteConfig = {
       ar: "أو راسلنا عبر البريد الإلكتروني",
     },
   },
+
+  /** Automated WhatsApp Quick-Inquiry Message Builder (EN + AR) */
+  whatsappBuilder: {
+    fabLabel: { en: "WhatsApp", ar: "واتساب" },
+    eyebrow: { en: "INSTANT WHATSAPP INQUIRY", ar: "استفسار فوري عبر واتساب" },
+    heading: {
+      en: "Select your services & send in one click",
+      ar: "اختر الخدمة وأرسل رسالتك بضغطة واحدة",
+    },
+    subtext: {
+      en: "Choose one or more services below — your WhatsApp message is automatically drafted and ready to drop.",
+      ar: "اختر خدمة أو أكثر وسنقوم بتجهيز رسالة واتساب جاهزة للإرسال مباشرة.",
+    },
+    stepServices: { en: "01. Select Service(s)", ar: "01. اختر الخدمة" },
+    stepType: { en: "02. Project Type (Optional)", ar: "02. نوع المشروع (اختياري)" },
+    stepDetails: { en: "03. Quick Details (Optional)", ar: "03. تفاصيل سريعة (اختياري)" },
+    previewLabel: { en: "Ready-to-Send Message", ar: "الرسالة الجاهزة للإرسال" },
+    namePlaceholder: { en: "Your name (optional)", ar: "الاسم (اختياري)" },
+    locationPlaceholder: {
+      en: "Location (e.g. Mokattam, Sheikh Zayed, New Cairo)",
+      ar: "الموقع (مثال: المقطم، الشيخ زايد، التجمع الخامس)",
+    },
+    notesPlaceholder: {
+      en: "Area in m², timeline, or extra notes...",
+      ar: "المساحة، الموعد المطلوب، أو ملاحظات إضافية...",
+    },
+    sendButton: { en: "Send on WhatsApp", ar: "إرسال عبر واتساب" },
+    copyButton: { en: "Copy Message", ar: "نسخ الرسالة" },
+    copiedButton: { en: "Copied!", ar: "تم النسخ!" },
+    inquireService: { en: "Request via WhatsApp", ar: "اطلب عبر واتساب" },
+    askSimilarProject: {
+      en: "Ask About a Similar Project",
+      ar: "استفسر عن مشروع مشابه",
+    },
+    services: [
+      {
+        id: "interior-finishing",
+        label: {
+          en: "Complete Interior Finishing",
+          ar: "التشطيبات الداخلية الكاملة",
+        },
+      },
+      {
+        id: "external-site-works",
+        label: {
+          en: "External & Site Works",
+          ar: "أعمال الموقع العام",
+        },
+      },
+      {
+        id: "landscaping-rooftop",
+        label: {
+          en: "Landscaping & Rooftop Gardens",
+          ar: "الزراعة وتنسيق المواقع والأسطح",
+        },
+      },
+      {
+        id: "subcontracting",
+        label: {
+          en: "Subcontracting (Companies / GCs)",
+          ar: "مقاولات من الباطن (شركات ومقاولين)",
+        },
+      },
+      {
+        id: "specialized-solutions",
+        label: {
+          en: "Smart Homes & Solar Systems",
+          ar: "المنازل الذكية والطاقة الشمسية",
+        },
+      },
+      {
+        id: "custom-furniture",
+        label: {
+          en: "Custom Furniture",
+          ar: "تصنيع الأثاث المخصص",
+        },
+      },
+    ],
+    projectTypes: [
+      { id: "residential", label: { en: "Apartment / Villa", ar: "شقة / فيلا" } },
+      { id: "commercial", label: { en: "Commercial / Office", ar: "تجاري / إداري" } },
+      { id: "subcontract", label: { en: "Subcontract / Tender", ar: "مقاولة باطن / مناقصة" } },
+      { id: "renovation", label: { en: "Renovation", ar: "تجديد وتطوير" } },
+    ],
+  },
 } as const;

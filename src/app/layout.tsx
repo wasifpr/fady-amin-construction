@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { WhatsAppProvider } from "@/context/WhatsAppContext";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { WhatsAppWidget } from "@/components/WhatsAppWidget";
 import { assetPath } from "@/lib/assetPath";
 
 export const metadata: Metadata = {
@@ -45,9 +47,12 @@ export default function RootLayout({
       </head>
       <body className="bg-brand-canvas text-brand-black antialiased">
         <LanguageProvider>
-          <Header />
-          <main>{children}</main>
-          <Footer />
+          <WhatsAppProvider>
+            <Header />
+            <main>{children}</main>
+            <Footer />
+            <WhatsAppWidget />
+          </WhatsAppProvider>
         </LanguageProvider>
       </body>
     </html>

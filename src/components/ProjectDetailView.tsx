@@ -13,12 +13,14 @@ import {
   Expand,
   Images,
   MapPin,
+  MessageCircle,
   Tag,
   X,
 } from "lucide-react";
 import type { ProjectItem } from "@/data/projects";
 import { siteConfig } from "@/data/siteConfig";
 import { useLanguage } from "@/context/LanguageContext";
+import { useWhatsApp } from "@/context/WhatsAppContext";
 import { ContactBanner } from "./ContactBanner";
 import { assetPath } from "@/lib/assetPath";
 
@@ -34,6 +36,7 @@ export function ProjectDetailView({
   nextProject,
 }: ProjectDetailViewProps) {
   const { t, locale, isRTL } = useLanguage();
+  const { openBuilder } = useWhatsApp();
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const openLightbox = (index: number) => setLightboxIndex(index);
@@ -113,6 +116,26 @@ export function ProjectDetailView({
             <h1 className="max-w-4xl font-display text-3xl sm:text-5xl lg:text-6xl font-medium leading-[1.06] tracking-tightDisplay text-white">
               {t(project.detailHeading)}
             </h1>
+
+            <button
+              type="button"
+              onClick={() =>
+                openBuilder({
+                  preselectServiceIds:
+                    project.type === "subcontracting"
+                      ? ["subcontracting"]
+                      : ["interior-finishing"],
+                  prefillNote:
+                    locale === "ar"
+                      ? `بخصوص مشروع مشابه لـ: ${t(project.title)} (${t(project.location)})`
+                      : `Regarding a project similar to: ${t(project.title)} (${t(project.location)})`,
+                })
+              }
+              className="mt-6 inline-flex items-center gap-2 rounded-[3px] bg-brand-gold px-4 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-black transition-colors hover:bg-white"
+            >
+              <MessageCircle className="h-3.5 w-3.5" />
+              <span>{t(siteConfig.whatsappBuilder.askSimilarProject)}</span>
+            </button>
           </div>
         </div>
       </section>

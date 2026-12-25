@@ -6,6 +6,7 @@ import { Menu, MessageCircle, X, ArrowUpRight } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { siteConfig } from "@/data/siteConfig";
 import { useLanguage } from "@/context/LanguageContext";
+import { useWhatsApp } from "@/context/WhatsAppContext";
 import { LanguageToggle } from "./LanguageToggle";
 
 /**
@@ -17,6 +18,7 @@ import { LanguageToggle } from "./LanguageToggle";
  */
 export function Header() {
   const { t, isRTL } = useLanguage();
+  const { openBuilder } = useWhatsApp();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -78,10 +80,9 @@ export function Header() {
         <div className="flex items-center gap-1.5 sm:gap-2">
           <LanguageToggle variant="pill" />
 
-          <a
-            href={siteConfig.contact.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={() => openBuilder()}
             className="group hidden sm:inline-flex items-stretch rounded-[3px] bg-black text-white border border-black shadow-sm font-mono text-[11px] font-medium uppercase tracking-[0.06em] transition-colors duration-200 hover:bg-brand-gold hover:text-black hover:border-black"
           >
             <span className="flex items-center gap-1.5 px-3.5 py-2 leading-none">
@@ -94,7 +95,7 @@ export function Header() {
                 strokeWidth={2}
               />
             </span>
-          </a>
+          </button>
 
           <button
             type="button"
