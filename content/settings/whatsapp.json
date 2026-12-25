@@ -1,0 +1,76 @@
+{
+  "services": [
+    {
+      "id": "interior-finishing",
+      "label": {
+        "en": "Complete Interior Finishing",
+        "ar": "التشطيبات الداخلية الكاملة"
+      }
+    },
+    {
+      "id": "external-site-works",
+      "label": {
+        "en": "External & Site Works",
+        "ar": "أعمال الموقع العام"
+      }
+    },
+    {
+      "id": "landscaping-rooftop",
+      "label": {
+        "en": "Landscaping & Rooftop Gardens",
+        "ar": "الزراعة وتنسيق المواقع والأسطح"
+      }
+    },
+    {
+      "id": "subcontracting",
+      "label": {
+        "en": "Subcontracting (Companies / GCs)",
+        "ar": "مقاولات من الباطن (شركات ومقاولين)"
+      }
+    },
+    {
+      "id": "specialized-solutions",
+      "label": {
+        "en": "Smart Homes & Solar Systems",
+        "ar": "المنازل الذكية والطاقة الشمسية"
+      }
+    },
+    {
+      "id": "custom-furniture",
+      "label": {
+        "en": "Custom Furniture",
+        "ar": "تصنيع الأثاث المخصص"
+      }
+    }
+  ],
+  "projectTypes": [
+    {
+      "id": "residential",
+      "label": {
+        "en": "Apartment / Villa",
+        "ar": "شقة / فيلا"
+      }
+    },
+    {
+      "id": "commercial",
+      "label": {
+        "en": "Commercial / Office",
+        "ar": "تجاري / إداري"
+      }
+    },
+    {
+      "id": "subcontract",
+      "label": {
+        "en": "Subcontract / Tender",
+        "ar": "مقاولة باطن / مناقصة"
+      }
+    },
+    {
+      "id": "renovation",
+      "label": {
+        "en": "Renovation",
+        "ar": "تجديد وتطوير"
+      }
+    }
+  ]
+}

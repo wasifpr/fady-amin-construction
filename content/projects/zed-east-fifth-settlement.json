@@ -1,0 +1,67 @@
+{
+  "order": 5,
+  "id": 13,
+  "slug": "zed-east-fifth-settlement",
+  "type": "subcontracting",
+  "featured": true,
+  "title": {
+    "en": "ZED East – Fifth Settlement",
+    "ar": "زيد إيست – التجمع الخامس"
+  },
+  "detailHeading": {
+    "en": "ZED EAST – RESIDENTIAL BUILDINGS",
+    "ar": "زيد إيست – التجمع الخامس"
+  },
+  "tag": {
+    "en": "Painting Works",
+    "ar": "أعمال دهانات"
+  },
+  "location": {
+    "en": "Fifth Settlement",
+    "ar": "التجمع الخامس"
+  },
+  "generalContractor": {
+    "en": "Canddira Company",
+    "ar": "شركة كانديرا"
+  },
+  "scope": [
+    {
+      "heading": {
+        "en": "Internal Painting Preparation Works",
+        "ar": "أعمال تجهيز الدهانات الداخلية"
+      },
+      "items": {
+        "en": [
+          "Sealer application.",
+          "Putty application.",
+          "Primer coating.",
+          "Execution for two residential buildings (B3 & A1) within Cluster C2.",
+          "Total area: 50,000 m²."
+        ],
+        "ar": [
+          "تنفيذ أعمال السيلر.",
+          "تنفيذ أعمال المعجون.",
+          "تنفيذ طبقة البرايمر.",
+          "تنفيذ الأعمال بمبنيين سكنيين B3 و A1 داخل Cluster C2.",
+          "إجمالي المساحة: 50,000 م²."
+        ]
+      }
+    }
+  ],
+  "coverImage": "/images/subcontracting/zed-east-fifth-settlement/main.webp",
+  "images": [
+    "/images/subcontracting/zed-east-fifth-settlement/main.webp",
+    "/images/subcontracting/zed-east-fifth-settlement/image-1.webp",
+    "/images/subcontracting/zed-east-fifth-settlement/image-2.webp",
+    "/images/subcontracting/zed-east-fifth-settlement/image-3.webp",
+    "/images/subcontracting/zed-east-fifth-settlement/image-4.webp",
+    "/images/subcontracting/zed-east-fifth-settlement/image-5.webp",
+    "/images/subcontracting/zed-east-fifth-settlement/image-6.webp",
+    "/images/subcontracting/zed-east-fifth-settlement/image-7.webp",
+    "/images/subcontracting/zed-east-fifth-settlement/image-8.webp",
+    "/images/subcontracting/zed-east-fifth-settlement/image-9.webp",
+    "/images/subcontracting/zed-east-fifth-settlement/image-10.webp",
+    "/images/subcontracting/zed-east-fifth-settlement/image-11.webp",
+    "/images/subcontracting/zed-east-fifth-settlement/image-12.webp"
+  ]
+}

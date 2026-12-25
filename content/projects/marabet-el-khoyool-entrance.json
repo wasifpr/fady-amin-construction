@@ -1,0 +1,55 @@
+{
+  "order": 3,
+  "id": 11,
+  "slug": "marabet-el-khoyool-entrance",
+  "type": "subcontracting",
+  "featured": false,
+  "title": {
+    "en": "Marabet El Khoyool City Entrance Development",
+    "ar": "تطوير مدخل مدينة مرابط الخيول – نفق الجندلي"
+  },
+  "detailHeading": {
+    "en": "MARABET EL KHOYOOL CITY ENTRANCE DEVELOPMENT – GENDALI TUNNEL",
+    "ar": "تطوير مدخل مدينة مرابط الخيول – نفق الجندلي"
+  },
+  "tag": {
+    "en": "Site Works",
+    "ar": "أعمال الموقع العام"
+  },
+  "location": {
+    "en": "Gendali Tunnel",
+    "ar": "نفق الجندلي"
+  },
+  "generalContractor": {
+    "en": "El Badawy Contracting Company",
+    "ar": "شركة البديوي للمقاولات"
+  },
+  "scope": [
+    {
+      "heading": {
+        "en": "External Works & Road Development",
+        "ar": "أعمال الموقع العام وتطوير الطرق"
+      },
+      "items": {
+        "en": [
+          "Installation of 500 linear meters of curbstones.",
+          "Installation of 1,000 m² of interlock paving.",
+          "Execution of 300 m² of helicopter-finished concrete flooring with polyurethane coating.",
+          "Renovation, rehabilitation and painting of approximately 7,500 linear meters of curbstones."
+        ],
+        "ar": [
+          "تركيب 500 متر طولي من البلدورات.",
+          "تنفيذ 1,000 م² إنترلوك.",
+          "تنفيذ 300 م² أرضيات هليكوبتر وتشطيبها بدهانات البولي يوريثان.",
+          "تجديد ورفع كفاءة ودهان حوالي 7,500 متر طولي من البلدورات."
+        ]
+      }
+    }
+  ],
+  "coverImage": "/images/subcontracting/marabet-el-khoyool-entrance/main.webp",
+  "images": [
+    "/images/subcontracting/marabet-el-khoyool-entrance/main.webp",
+    "/images/subcontracting/marabet-el-khoyool-entrance/image-1.webp",
+    "/images/subcontracting/marabet-el-khoyool-entrance/image-2.webp"
+  ]
+}

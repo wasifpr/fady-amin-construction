@@ -1,0 +1,389 @@
+# =============================================================================
+# Sveltia CMS Configuration — Fady Amin | Construction & Finishing
+# -----------------------------------------------------------------------------
+# Non-technical users open /admin, edit content visually, and click Publish.
+# Changes commit straight to GitHub and automatically rebuild the live site
+# (GitHub Pages today, or Cloudflare Pages / Workers with zero extra cost).
+# =============================================================================
+
+backend:
+  name: github
+  repo: wasifpr/fady-amin-construction
+  branch: main
+  # Optional: when deploying on Cloudflare Pages with an OAuth proxy worker
+  # (e.g. sveltia-cms-auth), uncomment the line below:
+  # base_url: https://your-oauth-worker.your-subdomain.workers.dev
+
+# Optional: uncomment to test locally with `npx @sveltia/cms-proxy`
+# local_backend: true
+
+site_url: https://wasifpr.github.io/fady-amin-construction/
+display_url: https://wasifpr.github.io/fady-amin-construction/
+
+# Uploaded images are saved directly inside /public/images/uploads/
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+# Clean publishing mode (direct publish without confusing draft PR workflow)
+publish_mode: simple
+
+collections:
+  # ---------------------------------------------------------------------------
+  # 1. PROJECTS & SUBCONTRACTING
+  # ---------------------------------------------------------------------------
+  - name: "projects"
+    label: "Projects & Subcontracting"
+    label_singular: "Project"
+    description: "Add new projects, upload photos, or edit scopes of work. Each entry automatically creates its own project page."
+    folder: "content/projects"
+    extension: "json"
+    format: "json"
+    create: true
+    slug: "{{slug}}"
+    identifier_field: "slug"
+    sortable_fields: ["order", "title.en", "type"]
+    summary: "{{title.en}} — {{location.en}} ({{type}})"
+    fields:
+      - name: "order"
+        label: "Display Order"
+        widget: "number"
+        default: 20
+        value_type: "int"
+        hint: "Lower numbers appear first on the website (e.g., 1 shows first)."
+
+      - name: "id"
+        label: "Project Number (ID)"
+        widget: "number"
+        default: 16
+        value_type: "int"
+
+      - name: "slug"
+        label: "Page URL Name (slug)"
+        widget: "string"
+        pattern: ['^[a-z0-9-]+$', "Use lowercase letters, numbers, and hyphens only (e.g. new-cairo-villa)."]
+        hint: "Becomes the page link: /projects/your-slug/ — lowercase letters and hyphens only."
+
+      - name: "type"
+        label: "Category"
+        widget: "select"
+        options:
+          - { label: "Subcontracting", value: "subcontracting" }
+          - { label: "Residential & Interior", value: "residential" }
+        default: "residential"
+
+      - name: "featured"
+        label: "Show in Hero Featured Strip?"
+        widget: "boolean"
+        default: false
+
+      - name: "title"
+        label: "Project Title (EN & AR)"
+        widget: "object"
+        fields:
+          - { name: "en", label: "English Title", widget: "string" }
+          - { name: "ar", label: "Arabic Title (العربية)", widget: "string" }
+
+      - name: "detailHeading"
+        label: "Full Page Heading (EN & AR)"
+        widget: "object"
+        hint: "Big headline shown at the top of the project page (can match the Project Title)."
+        fields:
+          - { name: "en", label: "English Heading", widget: "string" }
+          - { name: "ar", label: "Arabic Heading (العربية)", widget: "string" }
+
+      - name: "tag"
+        label: "Short Work Label (EN & AR)"
+        widget: "object"
+        hint: "Example: 'Painting Works', 'Full Apartment Finishing', 'Custom Furniture'."
+        fields:
+          - { name: "en", label: "English Label", widget: "string" }
+          - { name: "ar", label: "Arabic Label (العربية)", widget: "string" }
+
+      - name: "location"
+        label: "Location (EN & AR)"
+        widget: "object"
+        hint: "Example: 'Mokattam', 'Fifth Settlement', 'Sheikh Zayed City'."
+        fields:
+          - { name: "en", label: "English Location", widget: "string" }
+          - { name: "ar", label: "Arabic Location (العربية)", widget: "string" }
+
+      - name: "generalContractor"
+        label: "General Contractor (Optional — for Subcontracting)"
+        widget: "object"
+        required: false
+        collapsed: true
+        fields:
+          - { name: "en", label: "English Name", widget: "string", required: false }
+          - { name: "ar", label: "Arabic Name (العربية)", widget: "string", required: false }
+
+      - name: "coverImage"
+        label: "Cover Image (Drag & Drop)"
+        widget: "image"
+        hint: "Main thumbnail shown on the homepage card and top banner."
+
+      - name: "images"
+        label: "Photo Gallery (Multi-Image Upload)"
+        widget: "list"
+        multiple: true
+        summary: "Gallery Photo"
+        field: { name: "image", label: "Photo", widget: "image" }
+        hint: "Upload one or more photos to appear inside this project's lightbox gallery."
+
+      - name: "scope"
+        label: "Scope of Work (Optional Bullet Lists)"
+        widget: "list"
+        required: false
+        collapsed: true
+        summary: "{{fields.heading.en}}"
+        fields:
+          - name: "heading"
+            label: "Section Heading (e.g. External Works)"
+            widget: "object"
+            required: false
+            fields:
+              - { name: "en", label: "English Heading", widget: "string", required: false }
+              - { name: "ar", label: "Arabic Heading (العربية)", widget: "string", required: false }
+          - name: "items"
+            label: "Bullet Points"
+            widget: "object"
+            fields:
+              - name: "en"
+                label: "English Bullets"
+                widget: "list"
+                required: false
+                field: { name: "item", label: "Bullet", widget: "string" }
+              - name: "ar"
+                label: "Arabic Bullets (العربية)"
+                widget: "list"
+                required: false
+                field: { name: "item", label: "نقطة", widget: "string" }
+
+      - name: "scopeNote"
+        label: "Extra Scope Note (Optional)"
+        widget: "object"
+        required: false
+        collapsed: true
+        fields:
+          - { name: "en", label: "English Note", widget: "string", required: false }
+          - { name: "ar", label: "Arabic Note (العربية)", widget: "string", required: false }
+
+  # ---------------------------------------------------------------------------
+  # 2. SERVICES
+  # ---------------------------------------------------------------------------
+  - name: "services"
+    label: "Services"
+    label_singular: "Service"
+    description: "Edit the core services displayed on the homepage."
+    folder: "content/services"
+    extension: "json"
+    format: "json"
+    create: true
+    slug: "{{id}}"
+    identifier_field: "id"
+    sortable_fields: ["number"]
+    summary: "{{number}} — {{title.en}}"
+    fields:
+      - { name: "id", label: "Service ID", widget: "string", hint: "Short lowercase ID (e.g. interior-finishing)." }
+      - { name: "number", label: "Display Number", widget: "string", default: "05", hint: "Example: 01, 02, 03, 04." }
+      - name: "icon"
+        label: "Icon"
+        widget: "select"
+        options:
+          - { label: "Home (Interior Finishing)", value: "home" }
+          - { label: "Hard Hat (External & Site Works)", value: "hard-hat" }
+          - { label: "Trees (Landscaping & Gardens)", value: "trees" }
+          - { label: "Smart Tech (Specialized Solutions)", value: "cpu" }
+        default: "home"
+      - name: "title"
+        label: "Service Title (EN & AR)"
+        widget: "object"
+        fields:
+          - { name: "en", label: "English Title", widget: "string" }
+          - { name: "ar", label: "Arabic Title (العربية)", widget: "string" }
+      - name: "description"
+        label: "Description (EN & AR)"
+        widget: "object"
+        fields:
+          - { name: "en", label: "English Description", widget: "text" }
+          - { name: "ar", label: "Arabic Description (العربية)", widget: "text" }
+      - name: "highlights"
+        label: "Short Tags (EN & AR)"
+        widget: "object"
+        fields:
+          - name: "en"
+            label: "English Tags"
+            widget: "list"
+            field: { name: "item", label: "Tag", widget: "string" }
+          - name: "ar"
+            label: "Arabic Tags (العربية)"
+            widget: "list"
+            field: { name: "item", label: "وسم", widget: "string" }
+
+  # ---------------------------------------------------------------------------
+  # 3. SITE SETTINGS & CONTACT INFO
+  # ---------------------------------------------------------------------------
+  - name: "settings"
+    label: "Site Settings & Contact"
+    description: "Update phone/WhatsApp, email, office address, hero headline, About text, and WhatsApp service menu in one place."
+    files:
+      - name: "general"
+        label: "Site Settings & Contact Info"
+        file: "content/settings/general.json"
+        fields:
+          - name: "contact"
+            label: "Contact Details (Phone, WhatsApp, Email, Address)"
+            widget: "object"
+            fields:
+              - { name: "phoneDisplay", label: "Phone & WhatsApp Number", widget: "string", hint: "Example: +20 122 287 6836 — updates Header, CTA, WhatsApp Widget & Footer automatically." }
+              - { name: "whatsappNumber", label: "WhatsApp Digits Only (No + or spaces)", widget: "string", hint: "Example: 201222876836" }
+              - { name: "email", label: "Email Address", widget: "string" }
+              - name: "address"
+                label: "Office Address (EN & AR)"
+                widget: "object"
+                fields:
+                  - { name: "en", label: "English Address", widget: "text" }
+                  - { name: "ar", label: "Arabic Address (العربية)", widget: "text" }
+              - name: "city"
+                label: "City Label (EN & AR)"
+                widget: "object"
+                fields:
+                  - { name: "en", label: "English", widget: "string" }
+                  - { name: "ar", label: "Arabic", widget: "string" }
+
+          - name: "hero"
+            label: "Hero Section"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { name: "image", label: "Hero Background Image", widget: "image" }
+              - name: "eyebrow"
+                label: "Top Eyebrow Tag"
+                widget: "object"
+                fields:
+                  - { name: "en", label: "English", widget: "string" }
+                  - { name: "ar", label: "Arabic", widget: "string" }
+              - name: "headlineLine1"
+                label: "Headline Line 1"
+                widget: "object"
+                fields:
+                  - { name: "en", label: "English", widget: "string" }
+                  - { name: "ar", label: "Arabic", widget: "string" }
+              - name: "headlineLine2"
+                label: "Headline Line 2 (Gold Highlight)"
+                widget: "object"
+                fields:
+                  - { name: "en", label: "English", widget: "string" }
+                  - { name: "ar", label: "Arabic", widget: "string" }
+              - name: "subheadline"
+                label: "Subheadline"
+                widget: "object"
+                fields:
+                  - { name: "en", label: "English", widget: "text" }
+                  - { name: "ar", label: "Arabic", widget: "text" }
+
+          - name: "about"
+            label: "About Us Section"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { name: "image", label: "About Section Image", widget: "image" }
+              - name: "heading"
+                label: "Heading"
+                widget: "object"
+                fields:
+                  - { name: "en", label: "English", widget: "string" }
+                  - { name: "ar", label: "Arabic", widget: "string" }
+              - name: "description"
+                label: "Main About Paragraph"
+                widget: "object"
+                fields:
+                  - { name: "en", label: "English", widget: "text" }
+                  - { name: "ar", label: "Arabic", widget: "text" }
+              - name: "extendedNote"
+                label: "Second Paragraph (Areas Covered)"
+                widget: "object"
+                fields:
+                  - { name: "en", label: "English", widget: "text" }
+                  - { name: "ar", label: "Arabic", widget: "text" }
+              - name: "stats"
+                label: "Key Stats (4 Counters)"
+                widget: "list"
+                fields:
+                  - { name: "value", label: "Number (e.g. 15+)", widget: "string" }
+                  - name: "label"
+                    label: "Label"
+                    widget: "object"
+                    fields:
+                      - { name: "en", label: "English", widget: "string" }
+                      - { name: "ar", label: "Arabic", widget: "string" }
+
+          - name: "brand"
+            label: "Brand Name & Copyright"
+            widget: "object"
+            collapsed: true
+            fields:
+              - name: "name"
+                label: "Brand Name"
+                widget: "object"
+                fields:
+                  - { name: "en", label: "English", widget: "string" }
+                  - { name: "ar", label: "Arabic", widget: "string" }
+              - name: "tagline"
+                label: "Tagline"
+                widget: "object"
+                fields:
+                  - { name: "en", label: "English", widget: "string" }
+                  - { name: "ar", label: "Arabic", widget: "string" }
+              - name: "copyright"
+                label: "Footer Copyright"
+                widget: "object"
+                fields:
+                  - { name: "en", label: "English", widget: "string" }
+                  - { name: "ar", label: "Arabic", widget: "string" }
+
+          - name: "ctaBanner"
+            label: "Bottom Gold CTA Banner"
+            widget: "object"
+            collapsed: true
+            fields:
+              - name: "heading"
+                label: "Banner Headline"
+                widget: "object"
+                fields:
+                  - { name: "en", label: "English", widget: "string" }
+                  - { name: "ar", label: "Arabic", widget: "string" }
+              - name: "description"
+                label: "Banner Description"
+                widget: "object"
+                fields:
+                  - { name: "en", label: "English", widget: "text" }
+                  - { name: "ar", label: "Arabic", widget: "text" }
+
+      - name: "whatsapp"
+        label: "Automated WhatsApp Service Buttons"
+        file: "content/settings/whatsapp.json"
+        fields:
+          - name: "services"
+            label: "Selectable Services"
+            widget: "list"
+            summary: "{{fields.label.en}}"
+            fields:
+              - { name: "id", label: "ID", widget: "string" }
+              - name: "label"
+                label: "Service Name"
+                widget: "object"
+                fields:
+                  - { name: "en", label: "English", widget: "string" }
+                  - { name: "ar", label: "Arabic", widget: "string" }
+          - name: "projectTypes"
+            label: "Project Type Pills"
+            widget: "list"
+            summary: "{{fields.label.en}}"
+            fields:
+              - { name: "id", label: "ID", widget: "string" }
+              - name: "label"
+                label: "Type Label"
+                widget: "object"
+                fields:
+                  - { name: "en", label: "English", widget: "string" }
+                  - { name: "ar", label: "Arabic", widget: "string" }

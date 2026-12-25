@@ -1,0 +1,30 @@
+{
+  "order": 9,
+  "id": 2,
+  "slug": "l-shaped-sofa-madinaty",
+  "type": "residential",
+  "featured": false,
+  "title": {
+    "en": "L-Shaped Sofa",
+    "ar": "تصنيع كنبة حرف L"
+  },
+  "detailHeading": {
+    "en": "MADINATY – B3",
+    "ar": "مدينتي – B3"
+  },
+  "tag": {
+    "en": "Custom Furniture",
+    "ar": "تصنيع أثاث"
+  },
+  "location": {
+    "en": "Madinaty, B3",
+    "ar": "مدينتي – B3"
+  },
+  "coverImage": "/images/projects/l-shaped-sofa-madinaty/main.webp",
+  "images": [
+    "/images/projects/l-shaped-sofa-madinaty/main.webp",
+    "/images/projects/l-shaped-sofa-madinaty/image-1.webp",
+    "/images/projects/l-shaped-sofa-madinaty/image-2.webp",
+    "/images/projects/l-shaped-sofa-madinaty/image-3.webp"
+  ]
+}

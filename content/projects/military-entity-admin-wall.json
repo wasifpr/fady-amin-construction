@@ -1,0 +1,61 @@
+{
+  "order": 2,
+  "id": 10,
+  "slug": "military-entity-admin-wall",
+  "type": "subcontracting",
+  "featured": true,
+  "title": {
+    "en": "Military Entity Administrative Area Wall",
+    "ar": "سور المنطقة الإدارية – الكيان العسكري"
+  },
+  "detailHeading": {
+    "en": "MILITARY ENTITY ADMINISTRATIVE AREA WALL",
+    "ar": "سور المنطقة الإدارية – الكيان العسكري"
+  },
+  "tag": {
+    "en": "Subcontracting",
+    "ar": "مقاولات من الباطن"
+  },
+  "location": {
+    "en": "Administrative Area",
+    "ar": "المنطقة الإدارية"
+  },
+  "generalContractor": {
+    "en": "El Badawy Contracting Company",
+    "ar": "شركة البديوي للمقاولات"
+  },
+  "scope": [
+    {
+      "heading": {
+        "en": "Boundary Wall Construction & Finishing",
+        "ar": "أعمال إنشاء وتشطيب السور"
+      },
+      "items": {
+        "en": [
+          "Construction of a boundary wall measuring 550 linear meters in length and 4 meters in height.",
+          "Waterproofing of concrete foundations and backfill upstands.",
+          "Plastering and painting of the wall.",
+          "Construction of the sidewalk beneath the wall using curbstones and interlock paving."
+        ],
+        "ar": [
+          "تنفيذ مباني السور بطول 550 مترًا وارتفاع 4 أمتار.",
+          "عزل القواعد الخرسانية وأعمال الردم.",
+          "تنفيذ أعمال المحارة والدهانات.",
+          "تنفيذ الرصيف باستخدام البلدورات والإنترلوك أسفل السور."
+        ]
+      }
+    }
+  ],
+  "coverImage": "/images/subcontracting/military-entity-admin-wall/main.webp",
+  "images": [
+    "/images/subcontracting/military-entity-admin-wall/main.webp",
+    "/images/subcontracting/military-entity-admin-wall/image-1.webp",
+    "/images/subcontracting/military-entity-admin-wall/image-2.webp",
+    "/images/subcontracting/military-entity-admin-wall/image-3.webp",
+    "/images/subcontracting/military-entity-admin-wall/image-4.webp",
+    "/images/subcontracting/military-entity-admin-wall/image-5.webp",
+    "/images/subcontracting/military-entity-admin-wall/image-6.webp",
+    "/images/subcontracting/military-entity-admin-wall/image-7.webp",
+    "/images/subcontracting/military-entity-admin-wall/image-8.webp"
+  ]
+}

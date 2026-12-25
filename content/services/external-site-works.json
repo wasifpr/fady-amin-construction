@@ -1,0 +1,25 @@
+{
+  "id": "external-site-works",
+  "number": "02",
+  "icon": "hard-hat",
+  "title": {
+    "en": "External & Site Works",
+    "ar": "أعمال الموقع العام"
+  },
+  "description": {
+    "en": "Kerbstones, interlock paving and helicopter, broom-finished and stamped concrete works.",
+    "ar": "تنفيذ البلدورات والإنترلوك وأعمال الخرسانة الهليكوبتر والخرسانة الممشطة والمطبوعة."
+  },
+  "highlights": {
+    "en": [
+      "Curbstones & Interlock",
+      "Helicopter Concrete",
+      "Stamped & Broom Concrete"
+    ],
+    "ar": [
+      "البلدورات والإنترلوك",
+      "الخرسانة الهليكوبتر",
+      "الخرسانة المطبوعة والممشطة"
+    ]
+  }
+}

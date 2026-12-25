@@ -1,0 +1,76 @@
+{
+  "order": 7,
+  "id": 15,
+  "slug": "st-anba-mousa-church-fayoum",
+  "type": "subcontracting",
+  "featured": true,
+  "title": {
+    "en": "St. Anba Mousa Church – New Fayoum",
+    "ar": "كنيسة الأنبا موسى الأسود – الفيوم الجديدة"
+  },
+  "detailHeading": {
+    "en": "ST. ANBA MOUSA CHURCH – NEW FAYOUM",
+    "ar": "كنيسة الأنبا موسى الأسود – الفيوم الجديدة"
+  },
+  "tag": {
+    "en": "Subcontracting",
+    "ar": "مقاولات من الباطن"
+  },
+  "location": {
+    "en": "New Fayoum",
+    "ar": "الفيوم الجديدة"
+  },
+  "generalContractor": {
+    "en": "Dream Contracting Company",
+    "ar": "شركة دريم للمقاولات"
+  },
+  "scope": [
+    {
+      "heading": {
+        "en": "Interior Architectural Finishing Works",
+        "ar": "أعمال التشطيبات المعمارية الداخلية"
+      },
+      "items": {
+        "en": [
+          "Supervision of various interior architectural finishing works."
+        ],
+        "ar": [
+          "الإشراف على تنفيذ أعمال التشطيبات المعمارية الداخلية المتنوعة."
+        ]
+      }
+    }
+  ],
+  "coverImage": "/images/subcontracting/st-anba-mousa-church-fayoum/main.webp",
+  "images": [
+    "/images/subcontracting/st-anba-mousa-church-fayoum/main.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-1.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-2.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-3.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-4.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-5.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-6.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-7.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-8.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-9.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-10.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-11.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-12.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-13.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-14.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-15.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-16.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-17.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-18.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-19.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-20.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-21.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-22.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-23.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-24.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-25.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-26.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-27.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-28.webp",
+    "/images/subcontracting/st-anba-mousa-church-fayoum/image-29.webp"
+  ]
+}

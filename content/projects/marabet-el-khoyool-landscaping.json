@@ -1,0 +1,59 @@
+{
+  "order": 4,
+  "id": 12,
+  "slug": "marabet-el-khoyool-landscaping",
+  "type": "subcontracting",
+  "featured": true,
+  "title": {
+    "en": "Marabet El Khoyool – Landscaping Works",
+    "ar": "مرابط الخيول – أعمال الموقع العام"
+  },
+  "detailHeading": {
+    "en": "MARABET EL KHOYOOL – LANDSCAPING WORKS",
+    "ar": "مرابط الخيول – أعمال الموقع العام"
+  },
+  "tag": {
+    "en": "Landscaping Works",
+    "ar": "أعمال الموقع العام"
+  },
+  "location": {
+    "en": "Marabet El Khoyool",
+    "ar": "مرابط الخيول"
+  },
+  "generalContractor": {
+    "en": "El Badawy Contracting Company",
+    "ar": "شركة البديوي للمقاولات"
+  },
+  "scope": [
+    {
+      "heading": {
+        "en": "External Works",
+        "ar": "أعمال الموقع العام"
+      },
+      "items": {
+        "en": [
+          "Execution of approximately 2,000 m² of stamped concrete flooring within the villa area (completed to date).",
+          "Execution of approximately 1,500 m² of brushed concrete flooring along the track surrounding the villas (completed to date)."
+        ],
+        "ar": [
+          "تنفيذ حوالي 2,000 م² خرسانة مطبوعة بمنطقة الفيلات.",
+          "تنفيذ حوالي 1,500 م² خرسانة ممشطة بمنطقة التراك المحيطة بالفيلات."
+        ]
+      }
+    }
+  ],
+  "scopeNote": {
+    "en": "Quantities listed represent works completed to date.",
+    "ar": "الكميات المذكورة هي الكميات المنفذة حتى تاريخه."
+  },
+  "coverImage": "/images/subcontracting/marabet-el-khoyool-landscaping/main.webp",
+  "images": [
+    "/images/subcontracting/marabet-el-khoyool-landscaping/main.webp",
+    "/images/subcontracting/marabet-el-khoyool-landscaping/image-1.webp",
+    "/images/subcontracting/marabet-el-khoyool-landscaping/image-2.webp",
+    "/images/subcontracting/marabet-el-khoyool-landscaping/image-3.webp",
+    "/images/subcontracting/marabet-el-khoyool-landscaping/image-4.webp",
+    "/images/subcontracting/marabet-el-khoyool-landscaping/image-5.webp",
+    "/images/subcontracting/marabet-el-khoyool-landscaping/image-6.webp"
+  ]
+}

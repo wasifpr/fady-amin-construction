@@ -1,0 +1,25 @@
+{
+  "id": "interior-finishing",
+  "number": "01",
+  "icon": "home",
+  "title": {
+    "en": "Complete Interior Finishing",
+    "ar": "التشطيبات الداخلية الكاملة"
+  },
+  "description": {
+    "en": "Complete finishing works including masonry, plastering, tiling, painting, suspended ceilings and interior decoration.",
+    "ar": "جميع أعمال التشطيب الداخلي، وتشمل المباني والمحارة والسيراميك والدهانات والأسقف المعلقة والديكورات الداخلية."
+  },
+  "highlights": {
+    "en": [
+      "Masonry & Plastering",
+      "Tiling & Flooring",
+      "Painting & Ceilings"
+    ],
+    "ar": [
+      "المباني والمحارة",
+      "الأرضيات والسيراميك",
+      "الدهانات والأسقف المعلقة"
+    ]
+  }
+}

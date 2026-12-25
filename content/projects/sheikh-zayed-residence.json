@@ -1,0 +1,33 @@
+{
+  "order": 8,
+  "id": 1,
+  "slug": "sheikh-zayed-residence",
+  "type": "residential",
+  "featured": true,
+  "title": {
+    "en": "Sheikh Zayed Residence",
+    "ar": "وحدة سكنية بالشيخ زايد"
+  },
+  "detailHeading": {
+    "en": "SHEIKH ZAYED CITY – DISTRICT 8",
+    "ar": "مدينة الشيخ زايد – الحي الثامن"
+  },
+  "tag": {
+    "en": "Residential Renovation & Finishing",
+    "ar": "تجديد وتشطيب"
+  },
+  "location": {
+    "en": "Sheikh Zayed City, District 8",
+    "ar": "مدينة الشيخ زايد – الحي الثامن"
+  },
+  "coverImage": "/images/projects/sheikh-zayed-residence/main-optimized.webp",
+  "images": [
+    "/images/projects/sheikh-zayed-residence/main-optimized.webp",
+    "/images/projects/sheikh-zayed-residence/image-1.jpg",
+    "/images/projects/sheikh-zayed-residence/image-2.jpg",
+    "/images/projects/sheikh-zayed-residence/image-3.jpg",
+    "/images/projects/sheikh-zayed-residence/image-4.jpg",
+    "/images/projects/sheikh-zayed-residence/image-5.webp",
+    "/images/projects/sheikh-zayed-residence/image-6.webp"
+  ]
+}

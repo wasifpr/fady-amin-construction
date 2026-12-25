@@ -1,13 +1,13 @@
 /**
  * ============================================================================
- * SERVICES — Single Source of Truth
+ * SERVICES — Powered by /content/services/*.json (Sveltia CMS)
  * ----------------------------------------------------------------------------
- * The 4 core disciplines of Fady Amin Construction & Finishing.
- * Migrated verbatim from the parent website (EN + AR).
+ * Non-technical editors update services visually at /admin.
  * ============================================================================
  */
 
-import type { LocalizedText } from "./siteConfig";
+import rawServices from "./generated/services.json";
+import { siteConfig, type LocalizedText } from "./siteConfig";
 
 export interface ServiceItem {
   id: string;
@@ -18,7 +18,7 @@ export interface ServiceItem {
   highlights: { en: string[]; ar: string[] };
 }
 
-export const servicesHeader = {
+export const servicesHeader = siteConfig.servicesHeader ?? {
   eyebrow: { en: "WHAT WE DO", ar: "ماذا نقدم" },
   heading: { en: "Our Services", ar: "خدماتنا" },
   description: {
@@ -27,73 +27,4 @@ export const servicesHeader = {
   },
 };
 
-export const services: ServiceItem[] = [
-  {
-    id: "interior-finishing",
-    number: "01",
-    icon: "home",
-    title: {
-      en: "Complete Interior Finishing",
-      ar: "التشطيبات الداخلية الكاملة",
-    },
-    description: {
-      en: "Complete finishing works including masonry, plastering, tiling, painting, suspended ceilings and interior decoration.",
-      ar: "جميع أعمال التشطيب الداخلي، وتشمل المباني والمحارة والسيراميك والدهانات والأسقف المعلقة والديكورات الداخلية.",
-    },
-    highlights: {
-      en: ["Masonry & Plastering", "Tiling & Flooring", "Painting & Ceilings"],
-      ar: ["المباني والمحارة", "الأرضيات والسيراميك", "الدهانات والأسقف المعلقة"],
-    },
-  },
-  {
-    id: "external-site-works",
-    number: "02",
-    icon: "hard-hat",
-    title: {
-      en: "External & Site Works",
-      ar: "أعمال الموقع العام",
-    },
-    description: {
-      en: "Kerbstones, interlock paving and helicopter, broom-finished and stamped concrete works.",
-      ar: "تنفيذ البلدورات والإنترلوك وأعمال الخرسانة الهليكوبتر والخرسانة الممشطة والمطبوعة.",
-    },
-    highlights: {
-      en: ["Curbstones & Interlock", "Helicopter Concrete", "Stamped & Broom Concrete"],
-      ar: ["البلدورات والإنترلوك", "الخرسانة الهليكوبتر", "الخرسانة المطبوعة والممشطة"],
-    },
-  },
-  {
-    id: "landscaping-rooftop",
-    number: "03",
-    icon: "trees",
-    title: {
-      en: "Landscaping & Rooftop Gardens",
-      ar: "أعمال الزراعة وتنسيق المواقع",
-    },
-    description: {
-      en: "Supply and installation of plants for outdoor areas and rooftop gardens.",
-      ar: "توريد الزراعات للمواقع العامة وتنفيذ أعمال زراعة وتنسيق الأسطح.",
-    },
-    highlights: {
-      en: ["Plant Supply", "Outdoor Softscape", "Rooftop Gardens"],
-      ar: ["توريد الزراعات", "تنسيق المساحات الخارجية", "حدائق الأسطح"],
-    },
-  },
-  {
-    id: "specialized-solutions",
-    number: "04",
-    icon: "cpu",
-    title: {
-      en: "Specialized Solutions",
-      ar: "حلول وأنظمة متخصصة",
-    },
-    description: {
-      en: "Smart home systems, solar energy systems and custom furniture manufacturing.",
-      ar: "توفير فرق عمل متخصصة في أنظمة المنازل الذكية والطاقة الشمسية وتصنيع الأثاث.",
-    },
-    highlights: {
-      en: ["Smart Home Systems", "Solar Energy Systems", "Custom Furniture"],
-      ar: ["أنظمة المنازل الذكية", "الطاقة الشمسية", "تصنيع الأثاث المخصص"],
-    },
-  },
-];
+export const services: ServiceItem[] = rawServices as ServiceItem[];

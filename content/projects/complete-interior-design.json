@@ -1,0 +1,36 @@
+{
+  "order": 14,
+  "id": 7,
+  "slug": "complete-interior-design",
+  "type": "residential",
+  "featured": true,
+  "title": {
+    "en": "Complete Interior Design",
+    "ar": "تصميم داخلي متكامل"
+  },
+  "detailHeading": {
+    "en": "16TH DISTRICT – SHEIKH ZAYED CITY",
+    "ar": "الحي السادس عشر – مدينة الشيخ زايد"
+  },
+  "tag": {
+    "en": "Interior Decoration, Flooring & Furniture",
+    "ar": "ديكورات وأرضيات وأعمال الأثاث"
+  },
+  "location": {
+    "en": "16th District, Sheikh Zayed City",
+    "ar": "الحي 16 – الشيخ زايد"
+  },
+  "coverImage": "/images/projects/complete-interior-design/main.webp",
+  "images": [
+    "/images/projects/complete-interior-design/main.webp",
+    "/images/projects/complete-interior-design/image-1.webp",
+    "/images/projects/complete-interior-design/image-2.webp",
+    "/images/projects/complete-interior-design/image-3.webp",
+    "/images/projects/complete-interior-design/image-4.webp",
+    "/images/projects/complete-interior-design/image-5.webp",
+    "/images/projects/complete-interior-design/image-6.webp",
+    "/images/projects/complete-interior-design/image-7.webp",
+    "/images/projects/complete-interior-design/image-8.webp",
+    "/images/projects/complete-interior-design/image-9.webp"
+  ]
+}

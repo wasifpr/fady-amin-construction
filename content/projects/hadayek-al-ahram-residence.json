@@ -1,0 +1,35 @@
+{
+  "order": 10,
+  "id": 3,
+  "slug": "hadayek-al-ahram-residence",
+  "type": "residential",
+  "featured": true,
+  "title": {
+    "en": "Gardens of Pyramids Residence",
+    "ar": "وحدة سكنية بحدائق الأهرام"
+  },
+  "detailHeading": {
+    "en": "HADAYEK AL AHRAM – GATE 1",
+    "ar": "حدائق الأهرام – البوابة الأولى"
+  },
+  "tag": {
+    "en": "Full Apartment Finishing",
+    "ar": "تشطيب الوحدة بالكامل"
+  },
+  "location": {
+    "en": "Hadayek Al Ahram, Gate 1",
+    "ar": "حدائق الأهرام – البوابة الأولى"
+  },
+  "coverImage": "/images/projects/hadayek-al-ahram-residence/main.webp",
+  "images": [
+    "/images/projects/hadayek-al-ahram-residence/main.webp",
+    "/images/projects/hadayek-al-ahram-residence/image-1.webp",
+    "/images/projects/hadayek-al-ahram-residence/image-2.webp",
+    "/images/projects/hadayek-al-ahram-residence/image-3.webp",
+    "/images/projects/hadayek-al-ahram-residence/image-4.webp",
+    "/images/projects/hadayek-al-ahram-residence/image-5.webp",
+    "/images/projects/hadayek-al-ahram-residence/image-6.webp",
+    "/images/projects/hadayek-al-ahram-residence/image-7.webp",
+    "/images/projects/hadayek-al-ahram-residence/image-8.webp"
+  ]
+}

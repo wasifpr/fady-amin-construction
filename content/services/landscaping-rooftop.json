@@ -1,0 +1,25 @@
+{
+  "id": "landscaping-rooftop",
+  "number": "03",
+  "icon": "trees",
+  "title": {
+    "en": "Landscaping & Rooftop Gardens",
+    "ar": "أعمال الزراعة وتنسيق المواقع"
+  },
+  "description": {
+    "en": "Supply and installation of plants for outdoor areas and rooftop gardens.",
+    "ar": "توريد الزراعات للمواقع العامة وتنفيذ أعمال زراعة وتنسيق الأسطح."
+  },
+  "highlights": {
+    "en": [
+      "Plant Supply",
+      "Outdoor Softscape",
+      "Rooftop Gardens"
+    ],
+    "ar": [
+      "توريد الزراعات",
+      "تنسيق المساحات الخارجية",
+      "حدائق الأسطح"
+    ]
+  }
+}

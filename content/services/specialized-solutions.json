@@ -1,0 +1,25 @@
+{
+  "id": "specialized-solutions",
+  "number": "04",
+  "icon": "cpu",
+  "title": {
+    "en": "Specialized Solutions",
+    "ar": "حلول وأنظمة متخصصة"
+  },
+  "description": {
+    "en": "Smart home systems, solar energy systems and custom furniture manufacturing.",
+    "ar": "توفير فرق عمل متخصصة في أنظمة المنازل الذكية والطاقة الشمسية وتصنيع الأثاث."
+  },
+  "highlights": {
+    "en": [
+      "Smart Home Systems",
+      "Solar Energy Systems",
+      "Custom Furniture"
+    ],
+    "ar": [
+      "أنظمة المنازل الذكية",
+      "الطاقة الشمسية",
+      "تصنيع الأثاث المخصص"
+    ]
+  }
+}

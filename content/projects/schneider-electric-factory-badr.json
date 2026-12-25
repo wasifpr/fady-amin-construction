@@ -1,0 +1,55 @@
+{
+  "order": 6,
+  "id": 14,
+  "slug": "schneider-electric-factory-badr",
+  "type": "subcontracting",
+  "featured": false,
+  "title": {
+    "en": "Schneider Electric Factory – Badr City",
+    "ar": "مصنع شنايدر إلكتريك – مدينة بدر"
+  },
+  "detailHeading": {
+    "en": "SCHNEIDER ELECTRIC FACTORY – BADR CITY",
+    "ar": "مصنع شنايدر إلكتريك – مدينة بدر"
+  },
+  "tag": {
+    "en": "Painting Works",
+    "ar": "أعمال دهانات"
+  },
+  "location": {
+    "en": "Badr City",
+    "ar": "مدينة بدر"
+  },
+  "generalContractor": {
+    "en": "EEC Group",
+    "ar": "شركة EEC المشروعات الهندسية للإنشاءات المدنية والمعدنية"
+  },
+  "scope": [
+    {
+      "heading": {
+        "en": "Painting Works",
+        "ar": "أعمال الدهانات"
+      },
+      "items": {
+        "en": [
+          "External painting works for warehouse boundary wall, 200 linear meters in length and 4.5 meters in height.",
+          "Internal painting works for 3 electrical rooms."
+        ],
+        "ar": [
+          "تنفيذ الدهانات الخارجية لسور مخزن بطول 200 متر وارتفاع 4.5 متر.",
+          "تنفيذ الدهانات الداخلية لعدد 3 غرف كهرباء."
+        ]
+      }
+    }
+  ],
+  "coverImage": "/images/subcontracting/schneider-electric-factory-badr/main.webp",
+  "images": [
+    "/images/subcontracting/schneider-electric-factory-badr/main.webp",
+    "/images/subcontracting/schneider-electric-factory-badr/image-1.webp",
+    "/images/subcontracting/schneider-electric-factory-badr/image-2.webp",
+    "/images/subcontracting/schneider-electric-factory-badr/image-3.webp",
+    "/images/subcontracting/schneider-electric-factory-badr/image-4.webp",
+    "/images/subcontracting/schneider-electric-factory-badr/image-5.webp",
+    "/images/subcontracting/schneider-electric-factory-badr/image-6.webp"
+  ]
+}

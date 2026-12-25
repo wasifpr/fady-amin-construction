@@ -1,0 +1,31 @@
+{
+  "order": 11,
+  "id": 4,
+  "slug": "villa-basement-6th-october",
+  "type": "residential",
+  "featured": false,
+  "title": {
+    "en": "Villa Basement",
+    "ar": "بدروم فيلا سكنية"
+  },
+  "detailHeading": {
+    "en": "ANDALUS DISTRICT – 6TH OF OCTOBER CITY",
+    "ar": "حي الأندلس – مدينة 6 أكتوبر"
+  },
+  "tag": {
+    "en": "Basement Floor Finishing",
+    "ar": "تشطيب أرضيات البدروم"
+  },
+  "location": {
+    "en": "Andalus District, 6th of October City",
+    "ar": "حي الأندلس – 6 أكتوبر"
+  },
+  "coverImage": "/images/projects/villa-basement-6th-october/main.webp",
+  "images": [
+    "/images/projects/villa-basement-6th-october/main.webp",
+    "/images/projects/villa-basement-6th-october/image-1.webp",
+    "/images/projects/villa-basement-6th-october/image-2.webp",
+    "/images/projects/villa-basement-6th-october/image-3.webp",
+    "/images/projects/villa-basement-6th-october/image-4.webp"
+  ]
+}

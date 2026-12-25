@@ -1,0 +1,32 @@
+{
+  "order": 13,
+  "id": 6,
+  "slug": "apartment-renovation-project-6",
+  "type": "residential",
+  "featured": false,
+  "title": {
+    "en": "Residential Renovation",
+    "ar": "تجديد وحدة سكنية"
+  },
+  "detailHeading": {
+    "en": "HADAYEK EL QOBBA – CAIRO",
+    "ar": "حدائق القبة – القاهرة"
+  },
+  "tag": {
+    "en": "Apartment Renovation & Finishing",
+    "ar": "تجديد وتشطيب الوحدة بالكامل"
+  },
+  "location": {
+    "en": "Hadayek El Qobba, Cairo",
+    "ar": "حدائق القبة – القاهرة"
+  },
+  "coverImage": "/images/projects/apartment-renovation-project-6/main.webp",
+  "images": [
+    "/images/projects/apartment-renovation-project-6/main.webp",
+    "/images/projects/apartment-renovation-project-6/image-1.webp",
+    "/images/projects/apartment-renovation-project-6/image-2.webp",
+    "/images/projects/apartment-renovation-project-6/image-3.webp",
+    "/images/projects/apartment-renovation-project-6/image-4.webp",
+    "/images/projects/apartment-renovation-project-6/image-5.webp"
+  ]
+}

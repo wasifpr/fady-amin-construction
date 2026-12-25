@@ -1,0 +1,103 @@
+{
+  "brand": {
+    "name": {
+      "en": "FADY AMIN",
+      "ar": "فادي أمين"
+    },
+    "tagline": {
+      "en": "CONSTRUCTION & FINISHING",
+      "ar": "للمقاولات والتشطيبات"
+    },
+    "copyright": {
+      "en": "© 2026 FADY AMIN. ALL RIGHTS RESERVED.",
+      "ar": "© 2026 فادي أمين. جميع الحقوق محفوظة."
+    }
+  },
+  "contact": {
+    "phoneDisplay": "+20 122 287 6836",
+    "whatsappNumber": "201222876836",
+    "email": "fady.g.amin89@gmail.com",
+    "address": {
+      "en": "Mokattam, Middle Plateau, 3rd District, Florenta Project, Building 11, Cairo, Egypt",
+      "ar": "المقطم، الهضبة الوسطى، الحي الثالث، مشروع فلورنتا، عمارة 11، القاهرة، مصر"
+    },
+    "city": {
+      "en": "Cairo, Egypt",
+      "ar": "القاهرة، مصر"
+    }
+  },
+  "hero": {
+    "image": "/images/hero/hero-optimized.webp",
+    "eyebrow": {
+      "en": "CONSTRUCTION & FINISHING — CAIRO, EGYPT",
+      "ar": "مقاولات وتشطيبات معمارية — القاهرة، مصر"
+    },
+    "headlineLine1": {
+      "en": "Designing Spaces.",
+      "ar": "نصمم المساحات."
+    },
+    "headlineLine2": {
+      "en": "Creating Value.",
+      "ar": "ونحقق رؤيتك."
+    },
+    "subheadline": {
+      "en": "We create distinctive architectural spaces through thoughtful design, precision subcontracting, and professional execution.",
+      "ar": "نقدم حلولاً متكاملة في أعمال المقاولات والتشطيبات، من الفكرة وحتى التنفيذ، باهتمام بأدق التفاصيل وجودة في كل خطوة."
+    }
+  },
+  "about": {
+    "image": "/images/about/about.webp",
+    "heading": {
+      "en": "Building Quality That Lasts",
+      "ar": "فادي أمين للمقاولات والتشطيبات"
+    },
+    "description": {
+      "en": "We are an architectural design and finishing office dedicated to creating distinctive spaces through thoughtful design, attention to detail, and professional execution.",
+      "ar": "مكتب متخصص في أعمال المقاولات والتشطيبات المعمارية، نعمل على تقديم حلول متكاملة لتحويل المساحات إلى أماكن مميزة، من خلال الاهتمام بالتفاصيل، وجودة الخامات، والاحترافية في التنفيذ."
+    },
+    "extendedNote": {
+      "en": "Partnering with leading general contractors and discerning private clients across Greater Cairo, Sheikh Zayed, New Cairo, Badr City, 6th of October, and New Fayoum.",
+      "ar": "ننفذ أعمالنا بالتعاون مع كبرى شركات المقاولات العمومية وأصحاب المشاريع السكنية في القاهرة الكبرى، الشيخ زايد، التجمع الخامس، مدينة بدر، 6 أكتوبر، والفيوم الجديدة."
+    },
+    "stats": [
+      {
+        "value": "15+",
+        "label": {
+          "en": "Featured Projects",
+          "ar": "مشروع مميز"
+        }
+      },
+      {
+        "value": "7",
+        "label": {
+          "en": "Major Subcontracts",
+          "ar": "مشاريع مقاولات باطن"
+        }
+      },
+      {
+        "value": "50,000+",
+        "label": {
+          "en": "m² Finishing Works",
+          "ar": "م² أعمال تشطيبات"
+        }
+      },
+      {
+        "value": "4",
+        "label": {
+          "en": "Core Disciplines",
+          "ar": "تخصصات رئيسية"
+        }
+      }
+    ]
+  },
+  "ctaBanner": {
+    "heading": {
+      "en": "Ready to Start Your Project?",
+      "ar": "هل أنت مستعد لبدء مشروعك؟"
+    },
+    "description": {
+      "en": "Have a residential finishing project or subcontracting package in mind? Reach out directly via WhatsApp, phone, or email.",
+      "ar": "هل لديك مشروع تشطيب سكني أو أعمال مقاولات من الباطن؟ تواصل معنا مباشرة عبر واتساب أو الهاتف أو البريد الإلكتروني."
+    }
+  }
+}
