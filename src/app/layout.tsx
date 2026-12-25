@@ -21,6 +21,16 @@ export const metadata: Metadata = {
     type: "website",
     images: [assetPath("/images/hero/hero-optimized.webp")],
   },
+  icons: {
+    icon: [
+      { url: assetPath("/favicon.svg"), type: "image/svg+xml" },
+      { url: assetPath("/favicon-32x32.png"), sizes: "32x32", type: "image/png" },
+      { url: assetPath("/favicon.ico"), sizes: "any" },
+    ],
+    shortcut: [assetPath("/favicon.ico")],
+    apple: [{ url: assetPath("/apple-touch-icon.png"), sizes: "180x180" }],
+  },
+  manifest: assetPath("/site.webmanifest"),
 };
 
 export default function RootLayout({

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Fady Amin Construction & Finishing — Architectural Brand Mark -->
+  <rect x="0" y="0" width="64" height="64" rx="10" fill="#0A0A0A" />
+  <rect x="4" y="4" width="56" height="56" rx="7" fill="none" stroke="#B9B36D" stroke-width="1.5" stroke-opacity="0.45" />
+  <!-- Geometric FA Monogram -->
+  <g fill="#FFFFFF">
+    <!-- F -->
+    <rect x="14" y="17" width="5.5" height="26" rx="0.5" />
+    <rect x="14" y="17" width="16.5" height="5.2" rx="0.5" />
+    <rect x="14" y="27.8" width="13" height="4.8" rx="0.5" />
+    <!-- A -->
+    <path d="M39.5 17 L44.5 17 L52 43 L46.2 43 L44.7 37.2 L38.8 37.2 L37.3 43 L31.6 43 Z M41.8 23.6 L39.8 32.6 L43.7 32.6 Z" />
+  </g>
+  <!-- Architectural Brass-Gold Foundation Bar -->
+  <rect x="14" y="47" width="38" height="3.5" rx="0.5" fill="#B9B36D" />
+</svg>

@@ -1,0 +1,16 @@
+{
+  "name": "Fady Amin | Construction & Finishing",
+  "short_name": "Fady Amin",
+  "description": "Construction, interior finishing, external site works, and subcontracting in Cairo, Egypt.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F5F5",
+  "theme_color": "#0A0A0A",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
