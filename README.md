@@ -1,23 +1,22 @@
 # Fady Amin | Construction & Finishing
 
-Modern, bilingual (**EN / AR with RTL**), architectural construction & finishing website built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**. Configured for **static export (`output: "export"`)** so it deploys directly to **Cloudflare Pages/Workers**, **Vercel**, or any static host with zero external image hotlinking.
+Modern, bilingual (**EN / AR with RTL**), architectural construction & finishing website built with **Next.js (App Router, static export)**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, and **Sveltia CMS (`/admin`)**. Ready for **Cloudflare Workers** (`wrangler.jsonc` included) and **GitHub Pages**.
 
 ---
 
-## Quick Maintenance Guide (3 Steps)
+## Live Links & Guides
+- **Live Website (GitHub Pages):** https://wasifpr.github.io/fady-amin-construction/
+- **Visual Admin Panel (No-Code CMS):** https://wasifpr.github.io/fady-amin-construction/admin/
+- **Animated Video Tutorial:** https://wasifpr.github.io/fady-amin-construction/tutorial/
+- **Plain-English User Guide:** [HOW_TO_UPDATE.md](HOW_TO_UPDATE.md)
 
-### 1. Add a New Project
-1. Create a folder under `/public/images/projects/<your-slug>/` (or `/public/images/subcontracting/<your-slug>/`) and drop in your images (e.g. `main.webp`, `image-1.webp`, `image-2.webp`).
-2. Open [`src/data/projects.ts`](src/data/projects.ts) and duplicate one existing entry — update `id`, `slug`, `type` (`"residential"` or `"subcontracting"`), `title` (`en` / `ar`), `location`, `tag`, `coverImage`, and `images`.
-3. Rebuild with `npm run build` — the card, filter count, and dedicated `/projects/<your-slug>/` gallery page generate automatically.
+---
 
-### 2. Swap an Image
-1. Replace the image file inside `/public/images/hero/`, `/public/images/about/`, `/public/images/projects/<slug>/`, or `/public/images/subcontracting/<slug>/` using the **same filename**.
-2. Or use a new filename and update the matching path in `src/data/projects.ts` or `src/data/siteConfig.ts`.
+## Quick Maintenance Guide (No Coding Required)
 
-### 3. Update Contact Details, Services, or Copy
-- **Phone, WhatsApp, Email, Address, Navigation, Hero, Philosophy & CTA**: edit [`src/data/siteConfig.ts`](src/data/siteConfig.ts).
-- **The 4 Core Services**: edit [`src/data/services.ts`](src/data/services.ts).
+1. Open `/admin/` in your browser and sign in with GitHub.
+2. Add or edit **Projects & Subcontracting**, **Services**, **WhatsApp Service Buttons**, or **Contact Info** visually.
+3. Click **Publish** — changes commit to `/content/` on GitHub and trigger an automatic rebuild on **Cloudflare Workers** and **GitHub Pages**.
 
 ---
 
@@ -25,16 +24,27 @@ Modern, bilingual (**EN / AR with RTL**), architectural construction & finishing
 
 ```bash
 npm install
-npm run dev      # Local dev server at http://localhost:3000
-npm run build    # Static export generated into /out
+npm run dev      # Auto-syncs /content/ and starts http://localhost:3000
+npm run build    # Auto-syncs /content/ and exports static site into /out
 ```
 
 ---
 
-## Migrated Assets & Structure
+## Cloudflare Workers Deployment (Zero Config)
 
-- `public/images/hero/` — Hero visual (`hero-optimized.webp`)
-- `public/images/about/` — About section architectural visual (`about.webp`)
-- `public/images/subcontracting/` — All **7 subcontracting works** (`94` local images)
-- `public/images/projects/` — All **8 residential & interior portfolio projects** (`48` local images)
-- **Total migrated images**: **144 images** stored locally (zero external hotlinks)
+This repo includes [`wrangler.jsonc`](wrangler.jsonc) configured for `./out`:
+- **Build command:** `npm run build`
+- **Deploy command:** `npx wrangler deploy`
+- **Preview command:** `npx wrangler preview`
+
+---
+
+## Repository Layout
+
+- `content/projects/` — All **15 projects** as CMS-managed JSON files
+- `content/services/` — All **4 core services** as CMS-managed JSON files
+- `content/settings/` — Contact info, Hero, About, CTA, and WhatsApp service menu
+- `public/admin/` — Sveltia CMS visual editor (`index.html` + `config.yml`)
+- `public/tutorial/` — Self-playing animated tutorial video walkthrough
+- `public/images/` — **144 migrated local images** (`hero/`, `about/`, `subcontracting/`, `projects/`)
+- `scripts/sync-content.mjs` — Prebuild sync script feeding `src/data/generated/*.json`

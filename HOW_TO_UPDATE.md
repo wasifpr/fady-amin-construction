@@ -2,14 +2,19 @@
 
 Your website has a built-in **Visual Admin Panel** powered by **Sveltia CMS** — free forever, with zero subscriptions. Every time you click **Publish**, the website updates itself automatically in about 1 minute.
 
+> **Watch the Animated Step-by-Step Video Tutorial:**
+> - On GitHub Pages: `https://wasifpr.github.io/fady-amin-construction/tutorial/`
+> - On Cloudflare Workers: `https://<your-worker-url>/tutorial/`
+
 ---
 
 ## 1. Open the Admin Panel & Sign In
 
 1. Open your browser and go to:
-   - **Live Admin URL:** `https://wasifpr.github.io/fady-amin-construction/admin/`
+   - **GitHub Pages:** `https://wasifpr.github.io/fady-amin-construction/admin/`
+   - **Cloudflare Workers:** `https://<your-worker-url>/admin/`
    - *(Once connected to your custom domain, it will be `https://fadyamin.com/admin/`.)*
-2. Click **Sign In with GitHub** (or paste your **GitHub Personal Access Token** — ask your developer once to generate a token with access to `wasifpr/fady-amin-construction` only).
+2. Click **Sign In with GitHub** (or paste your **GitHub Personal Access Token** — ask your developer once to generate a token scoped only to `wasifpr/fady-amin-construction`).
 
 ---
 
@@ -59,10 +64,20 @@ Your website has a built-in **Visual Admin Panel** powered by **Sveltia CMS** �
 
 ---
 
-## How Automatic Publishing Works
+## 6. How Cloudflare Workers / GitHub Pages Auto-Deploy Works
 
-- When you click **Publish** in `/admin`, Sveltia CMS saves your edit straight to GitHub (`content/` folder).
-- **GitHub Actions** (today) — or **Cloudflare Pages** (if connected later) — detects the change, rebuilds the static site cleanly in ~1 minute, and pushes the live update with zero downtime.
+This repository includes **`wrangler.jsonc`**, ready for **one-click Cloudflare Workers** deployment:
 
-### Tip: One-Click "Sign in with GitHub" on Cloudflare
-If you later move hosting to **Cloudflare Pages / Workers**, deploy the free `sveltia-cms-auth` Cloudflare Worker and uncomment the `base_url:` line in `public/admin/config.yml` so editors can sign in with a normal GitHub login popup instead of pasting a token.
+| Cloudflare Setting | Value |
+| --- | --- |
+| **Repository** | `wasifpr/fady-amin-construction` |
+| **Project name** | `fady-amin-construction` |
+| **Build command** | `npm run build` |
+| **Deploy command** | `npx wrangler deploy` |
+| **Preview command** | `npx wrangler preview` |
+
+- Whenever you click **Publish** in `/admin`, Sveltia CMS commits your change to `content/` on GitHub.
+- Both **Cloudflare Workers** (root URL `/`) and **GitHub Pages** (`/fady-amin-construction/`) automatically run `npm run build` (which triggers `scripts/sync-content.mjs`) and publish the updated site in ~1 minute.
+
+### Tip: One-Click "Sign in with GitHub" Popup on Cloudflare
+If you want editors to sign in with a normal GitHub login popup instead of a token, deploy the free `sveltia-cms-auth` Cloudflare Worker and uncomment the `base_url:` line in `public/admin/config.yml`.

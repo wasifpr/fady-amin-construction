@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animated CMS Tutorial — Fady Amin Construction & Finishing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f5f5;
+      --white: #ffffff;
+      --black: #000000;
+      --gold: #b9b36d;
+      --gold-soft: #e7e4cd;
+      --line: #dcdcd8;
+      --muted: #575752;
+      --ok: #1f7a4c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--black);
+      font-family: "DM Sans", system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+    [dir="rtl"] body, [dir="rtl"] .mono {
+      font-family: "Cairo", system-ui, sans-serif;
+      letter-spacing: 0 !important;
+      text-transform: none !important;
+    }
+    .mono {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--white);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 3px;
+      background: var(--black);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      border: 1px solid rgba(0,0,0,0.18);
+      background: var(--white);
+      color: var(--black);
+      padding: 7px 12px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.18s;
+    }
+    .pill:hover, .pill.primary { background: var(--black); color: var(--white); border-color: var(--black); }
+    .pill.gold { background: var(--gold); border-color: var(--black); color: var(--black); }
+    .pill.gold:hover { background: var(--black); color: var(--gold); }
+
+    main {
+      flex: 1;
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 18px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .intro h1 {
+      margin: 6px 0 0;
+      font-size: clamp(24px, 4vw, 38px);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      border-radius: 3px;
+      padding: 4px 9px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    /* Animated Video Stage */
+    .stage-wrap {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+    }
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #141414;
+      color: #fff;
+      font-size: 11px;
+      gap: 12px;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.28); }
+    .dots span:nth-child(1) { background: #ef4444; }
+    .dots span:nth-child(2) { background: #f59e0b; }
+    .dots span:nth-child(3) { background: #22c55e; }
+    .url {
+      flex: 1;
+      max-width: 520px;
+      background: rgba(255,255,255,0.09);
+      padding: 4px 12px;
+      border-radius: 3px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: rgba(255,255,255,0.88);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+    .scene-chip {
+      background: var(--gold);
+      color: #000;
+      padding: 2px 8px;
+      border-radius: 2px;
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .stage {
+      position: relative;
+      height: 410px;
+      background: #f5f5f5;
+      overflow: hidden;
+      padding: 20px;
+    }
+    @media (max-width: 640px) {
+      .stage { height: 440px; padding: 14px; }
+    }
+
+    .scene {
+      position: absolute;
+      inset: 20px;
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 14px;
+      opacity: 0;
+      transform: translateY(14px) scale(0.99);
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22,1,0.36,1);
+    }
+    .scene.active { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .scene.full { grid-template-columns: 1fr; }
+    @media (max-width: 680px) {
+      .scene { inset: 14px; grid-template-columns: 1fr; }
+      .sidebar { display: none !important; }
+    }
+
+    .sidebar {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sb-title { font-size: 10px; color: var(--muted); margin: 4px 6px 8px; }
+    .sb-item {
+      padding: 9px 10px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--black);
+      border: 1px solid transparent;
+      transition: all 0.25s;
+    }
+    .sb-item.selected { background: var(--black); color: var(--white); }
+
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      gap: 10px;
+    }
+    .panel-head h3 { margin: 0; font-size: 16px; font-weight: 600; }
+
+    .btn-sim {
+      border: 1px solid var(--black);
+      background: var(--black);
+      color: #fff;
+      border-radius: 3px;
+      padding: 7px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      transition: all 0.25s;
+    }
+    .btn-sim.pulse {
+      background: var(--gold);
+      color: #000;
+      box-shadow: 0 0 0 5px rgba(185,179,109,0.35);
+      transform: scale(1.04);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field label { font-size: 10px; color: var(--muted); }
+    .input-sim {
+      min-height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 8px 10px;
+      font-size: 13px;
+      background: #fafafa;
+      display: flex;
+      align-items: center;
+      transition: all 0.25s;
+    }
+    .input-sim.focus { border-color: var(--black); background: #fff; }
+    .caret { display: inline-block; width: 2px; height: 14px; background: var(--black); margin-inline-start: 2px; animation: blink 0.8s infinite; }
+    @keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .dropzone {
+      border: 2px dashed #c2c2ba;
+      border-radius: 4px;
+      padding: 20px;
+      text-align: center;
+      background: #fafafa;
+      transition: all 0.35s;
+      position: relative;
+      min-height: 112px;
+      display: grid;
+      place-items: center;
+    }
+    .dropzone.hover { border-color: var(--black); background: var(--gold-soft); }
+    .photo-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--black);
+      background: #fff;
+      border-radius: 3px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+      transition: all 0.7s cubic-bezier(0.22,1,0.36,1);
+    }
+    .photo-thumb {
+      width: 44px;
+      height: 32px;
+      border-radius: 2px;
+      background: linear-gradient(135deg, #2b2b2b, #b9b36d);
+    }
+
+    .progress-bar-sim {
+      height: 10px;
+      border-radius: 2px;
+      background: #ecece9;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--black);
+      transition: width 1.6s cubic-bezier(0.22,1,0.36,1), background 0.3s;
+    }
+    .progress-fill.done { background: var(--ok); }
+
+    .live-card {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 12px;
+      background: #fff;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.55s ease;
+    }
+    .live-card.show { opacity: 1; transform: translateY(0); }
+
+    /* Animated Cursor */
+    .cursor {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      z-index: 40;
+      pointer-events: none;
+      transform: translate(80px, 60px);
+      transition: transform 0.75s cubic-bezier(0.22,1,0.36,1);
+    }
+    .ripple {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      transform: translate(-5px, -5px) scale(0);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .cursor.click .ripple {
+      animation: rippleAnim 0.45s ease-out;
+    }
+    @keyframes rippleAnim {
+      0% { transform: translate(-5px, -5px) scale(0.3); opacity: 1; }
+      100% { transform: translate(-5px, -5px) scale(1.6); opacity: 0; }
+    }
+
+    /* Caption strip */
+    .caption {
+      background: var(--black);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .caption-text { font-size: 14px; line-height: 1.45; }
+    .caption-step { color: var(--gold); font-size: 11px; margin-bottom: 3px; display: block; }
+
+    /* Timeline & Controls */
+    .controls {
+      padding: 12px 16px 14px;
+      background: var(--white);
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .timeline {
+      height: 6px;
+      background: #e6e6e2;
+      border-radius: 99px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .timeline-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--black);
+      transition: width 0.1s linear;
+    }
+    .ctrl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .scene-dots { display: flex; gap: 6px; flex-wrap: wrap; }
+    .scene-dot {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--black);
+      border-radius: 3px;
+      padding: 5px 9px;
+      font-size: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .scene-dot.active { background: var(--black); color: var(--gold); border-color: var(--black); }
+
+    .toast-ok {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e7f6ee;
+      border: 1px solid #b8e3cb;
+      color: #155c38;
+      padding: 6px 10px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 0.35s;
+    }
+    .toast-ok.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">FA</div>
+      <span id="brandTitle">Fady Amin — Animated Admin Tutorial</span>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="pill mono" id="langBtn">AR / العربية</button>
+      <a class="pill mono" href="../admin/">Open /admin ↗</a>
+      <a class="pill gold mono" href="../">Live Website ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <div>
+        <span class="badge mono" id="eyebrow">VIDEO WALKTHROUGH • NO CODING</span>
+        <h1 id="pageHeading">How to update your website in 60 seconds</h1>
+      </div>
+      <span class="mono" style="font-size:11px;color:var(--muted)" id="durationLbl">6 SCENES • AUTO-PLAY</span>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="browser-bar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="url" id="urlBar">fady-amin-construction/admin/</div>
+        <div class="scene-chip mono" id="sceneChip">01 / 06</div>
+      </div>
+
+      <div class="stage" id="stage">
+        <!-- Animated Cursor -->
+        <div class="cursor" id="cursor">
+          <div class="ripple"></div>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="#000" stroke="#fff" stroke-width="1.6">
+            <path d="M4 3l16 9-7 2-3 7z"/>
+          </svg>
+        </div>
+
+        <!-- SCENE 1: Open /admin & Sign In -->
+        <div class="scene full active" data-scene="0">
+          <div class="panel" style="align-items:center;justify-content:center;text-align:center;gap:16px">
+            <div class="logo" style="width:52px;height:52px;font-size:18px">FA</div>
+            <div>
+              <h3 style="font-size:24px;margin:0" id="s1Title">Fady Amin Visual Editor</h3>
+              <p style="margin:6px 0 0;font-size:13px;color:var(--muted)" id="s1Sub">Manage projects, photos, services & WhatsApp without touching code.</p>
+            </div>
+            <button class="btn-sim mono" id="s1LoginBtn" style="padding:12px 24px;font-size:12px">Sign In with GitHub →</button>
+            <div class="toast-ok" id="s1Toast">✓ Signed in safely to wasifpr/fady-amin-construction</div>
+          </div>
+        </div>
+
+        <!-- SCENE 2: Add a New Project -->
+        <div class="scene" data-scene="1">
+          <div class="sidebar">
+            <div class="sb-title mono">Collections</div>
+            <div class="sb-item selected" id="s2NavProj">Projects (15)</div>
+            <div class="sb-item">Services (4)</div>
+            <div class="sb-item">Site Settings</div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h3 id="s2Head">New Project</h3>
+              <span class="btn-sim mono" id="s2NewBtn">+ New Project</span>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label class="mono">English Title</label>
+                <div class="input-sim focus" id="s2En"></div>
+              </div>
+              <div class="field">
+                <label class="mono">Arabic Title</label>
+                <div class="input-sim" id="s2Ar" dir="rtl"></div>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label class="mono">Category</label>
+                <div class="input-sim" id="s2Cat">Subcontracting</div>
+              </div>
+              <div class="field">
+                <label class="mono">Location</label>
+                <div class="input-sim" id="s2Loc">New Cairo</div>
+              </div>
+            </div>
+            <div class="field">
+              <label class="mono">General Contractor (Optional)</label>
+              <div class="input-sim" id="s2Gc">El Badawy Contracting Company</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCENE 3: Drag & Drop Photos + Scope -->
+        <div class="scene" data-scene="2">
+          <div class="sidebar">
+            <div class="sb-title mono">Collections</div>
+            <div class="sb-item selected">Projects (15)</div>
+            <div class="sb-item">Services (4)</div>
+            <div class="sb-item">Site Settings</div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h3 id="s3Head">Upload Cover & Gallery Photos</h3>
+              <span class="mono" style="font-size:10px;color:var(--muted)">DRAG & DROP</span>
+            </div>
+            <div class="dropzone" id="s3Drop">
+              <div class="photo-card" id="s3Photo" style="transform:translate(-90px,-38px) rotate(-6deg);opacity:0.9">
+                <div class="photo-thumb"></div>
+                <div>
+                  <div>villa-front.webp</div>
+                  <div style="font-size:10px;color:var(--muted)">186 KB • Ready</div>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label class="mono">Scope of Work (Bullet List)</label>
+              <div class="input-sim focus" style="font-size:12px" id="s3Scope"></div>
+            </div>
+            <div class="toast-ok" id="s3Toast">✓ Photo uploaded to /public/images/uploads/</div>
+          </div>
+        </div>
+
+        <!-- SCENE 4: Edit Services -->
+        <div class="scene" data-scene="3">
+          <div class="sidebar">
+            <div class="sb-title mono">Collections</div>
+            <div class="sb-item">Projects (15)</div>
+            <div class="sb-item selected">Services (4)</div>
+            <div class="sb-item">Site Settings</div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h3 id="s4Head">Edit Core Services</h3>
+              <span class="badge mono">01 — INTERIOR</span>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label class="mono">Service Title (EN)</label>
+                <div class="input-sim focus">Complete Interior Finishing</div>
+              </div>
+              <div class="field">
+                <label class="mono">Icon</label>
+                <div class="input-sim">Home (Interior)</div>
+              </div>
+            </div>
+            <div class="field">
+              <label class="mono">Description (EN)</label>
+              <div class="input-sim" style="min-height:66px;align-items:flex-start;font-size:12px" id="s4Desc"></div>
+            </div>
+            <div class="toast-ok" id="s4Toast">✓ Service tags & WhatsApp shortcut auto-updated</div>
+          </div>
+        </div>
+
+        <!-- SCENE 5: Change Phone / WhatsApp / Email -->
+        <div class="scene" data-scene="4">
+          <div class="sidebar">
+            <div class="sb-title mono">Collections</div>
+            <div class="sb-item">Projects (15)</div>
+            <div class="sb-item">Services (4)</div>
+            <div class="sb-item selected">Site Settings</div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h3 id="s5Head">Contact Details (Global)</h3>
+              <span class="badge mono">ONE FORM UPDATES ALL</span>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label class="mono">Phone & WhatsApp</label>
+                <div class="input-sim focus" dir="ltr" id="s5Phone"></div>
+              </div>
+              <div class="field">
+                <label class="mono">Email</label>
+                <div class="input-sim" dir="ltr">fady.g.amin89@gmail.com</div>
+              </div>
+            </div>
+            <div class="field">
+              <label class="mono">Office Address</label>
+              <div class="input-sim" style="font-size:12px">Mokattam, Middle Plateau, 3rd District, Florenta Project, Bldg 11</div>
+            </div>
+            <div class="toast-ok" id="s5Toast">✓ Updates Header, Footer, CTA Banner & WhatsApp Widget</div>
+          </div>
+        </div>
+
+        <!-- SCENE 6: Click Publish -> Live Deploy -->
+        <div class="scene full" data-scene="5">
+          <div class="panel" style="justify-content:center;gap:16px">
+            <div class="panel-head">
+              <h3 id="s6Head">One-Click Publish & Auto-Deploy</h3>
+              <button class="btn-sim mono" id="s6PubBtn">Publish Changes</button>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:12px">
+              <span class="mono" id="s6Status">READY TO COMMIT TO GITHUB</span>
+              <span class="mono" id="s6Pct">0%</span>
+            </div>
+            <div class="progress-bar-sim">
+              <div class="progress-fill" id="s6Bar"></div>
+            </div>
+            <div class="live-card" id="s6Live">
+              <div class="photo-thumb" style="width:72px;height:52px;flex-shrink:0"></div>
+              <div style="flex:1;min-width:0">
+                <div class="mono" style="font-size:10px;color:var(--ok)">● LIVE ON CLOUDFLARE & GITHUB PAGES</div>
+                <div style="font-weight:700;font-size:15px;margin-top:2px">New Cairo Villa — Finishing & Site Works</div>
+                <div style="font-size:12px;color:var(--muted)">Automatically built with its own gallery page & WhatsApp button.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Caption Strip -->
+      <div class="caption">
+        <div>
+          <span class="caption-step mono" id="capStep">STEP 1 OF 6</span>
+          <div class="caption-text" id="capText">Open /admin in your browser and sign in once with GitHub.</div>
+        </div>
+        <div class="toast-ok show" style="background:rgba(185,179,109,0.18);border-color:rgba(185,179,109,0.45);color:#fff" id="autoTag">AUTO-PLAYING</div>
+      </div>
+
+      <!-- Playback Controls -->
+      <div class="controls">
+        <div class="timeline" id="timeline"><div class="timeline-fill" id="timelineFill"></div></div>
+        <div class="ctrl-row">
+          <div class="ctrl-group">
+            <button type="button" class="pill primary mono" id="playBtn">Pause</button>
+            <button type="button" class="pill mono" id="prevBtn">← Prev</button>
+            <button type="button" class="pill mono" id="nextBtn">Next →</button>
+            <button type="button" class="pill mono" id="restartBtn">↺ Replay</button>
+            <button type="button" class="pill mono" id="speedBtn">1x</button>
+          </div>
+          <div class="scene-dots" id="sceneDots"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const SCENES = [
+      {
+        dur: 5200,
+        url: "fady-amin-construction/admin/",
+        en: { step: "STEP 1 OF 6 — SIGN IN", text: "Open /admin in your browser and sign in safely with GitHub (or your access token)." },
+        ar: { step: "الخطوة 1 من 6 — تسجيل الدخول", text: "افتح رابط /admin في المتصفح وسجّل الدخول بحساب GitHub بأمان." }
+      },
+      {
+        dur: 6200,
+        url: "fady-amin-construction/admin/#/collections/projects/new",
+        en: { step: "STEP 2 OF 6 — ADD PROJECT", text: "Click New Project and type your English & Arabic title, category, and location." },
+        ar: { step: "الخطوة 2 من 6 — إضافة مشروع", text: "اضغط New Project واكتب اسم المشروع بالعربية والإنجليزية والتصنيف والموقع." }
+      },
+      {
+        dur: 6200,
+        url: "fady-amin-construction/admin/#/collections/projects/new",
+        en: { step: "STEP 3 OF 6 — UPLOAD PHOTOS", text: "Drag and drop your cover image & gallery photos, then add bullet points for the Scope of Work." },
+        ar: { step: "الخطوة 3 من 6 — رفع الصور", text: "اسحب وأفلت صور المشروع مباشرة وأضف نقاط نطاق العمل." }
+      },
+      {
+        dur: 5200,
+        url: "fady-amin-construction/admin/#/collections/services",
+        en: { step: "STEP 4 OF 6 — EDIT SERVICES", text: "Update any service title, description, or icon visually — no code files needed." },
+        ar: { step: "الخطوة 4 من 6 — تعديل الخدمات", text: "عدّل عنوان أو وصف أو أيقونة أي خدمة بسهولة دون لمس أي كود." }
+      },
+      {
+        dur: 5600,
+        url: "fady-amin-construction/admin/#/collections/settings/entries/general",
+        en: { step: "STEP 5 OF 6 — CONTACT & WHATSAPP", text: "Change phone, WhatsApp, email, or address once — updates the entire site automatically." },
+        ar: { step: "الخطوة 5 من 6 — بيانات التواصل", text: "غيّر رقم الهاتف أو واتساب أو البريد مرة واحدة ليتم تحديث الموقع بالكامل." }
+      },
+      {
+        dur: 6800,
+        url: "https://fady-amin-construction.workers.dev/",
+        en: { step: "STEP 6 OF 6 — PUBLISH LIVE", text: "Click Publish. Cloudflare Workers & GitHub Pages rebuild and go live automatically in ~60 seconds." },
+        ar: { step: "الخطوة 6 من 6 — النشر التلقائي", text: "اضغط Publish وسيتم تحديث الموقع مباشرة تلقائياً خلال دقيقة تقريباً." }
+      }
+    ];
+
+    let lang = "en";
+    let sceneIdx = 0;
+    let elapsed = 0;
+    let playing = true;
+    let speed = 1;
+    let lastTs = performance.now();
+    let timers = [];
+
+    const els = {
+      cursor: document.getElementById("cursor"),
+      urlBar: document.getElementById("urlBar"),
+      sceneChip: document.getElementById("sceneChip"),
+      capStep: document.getElementById("capStep"),
+      capText: document.getElementById("capText"),
+      fill: document.getElementById("timelineFill"),
+      playBtn: document.getElementById("playBtn"),
+      speedBtn: document.getElementById("speedBtn"),
+      langBtn: document.getElementById("langBtn"),
+      autoTag: document.getElementById("autoTag"),
+      dots: document.getElementById("sceneDots"),
+    };
+
+    const sceneNodes = [...document.querySelectorAll(".scene")];
+
+    // Build jump buttons
+    SCENES.forEach((_, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "scene-dot mono";
+      b.textContent = "0" + (i + 1);
+      b.addEventListener("click", () => goScene(i));
+      els.dots.appendChild(b);
+    });
+
+    function clearTimers() {
+      timers.forEach(t => clearTimeout(t));
+      timers = [];
+    }
+
+    function later(fn, ms) {
+      const id = setTimeout(fn, ms / speed);
+      timers.push(id);
+    }
+
+    function moveCursor(x, y, click = false) {
+      els.cursor.style.transform = `translate(${x}px, ${y}px)`;
+      if (click) {
+        later(() => {
+          els.cursor.classList.remove("click");
+          void els.cursor.offsetWidth;
+          els.cursor.classList.add("click");
+        }, 680);
+      }
+    }
+
+    function typeText(el, text, stepMs = 42) {
+      el.innerHTML = "";
+      let i = 0;
+      const run = () => {
+        if (i <= text.length) {
+          el.innerHTML = text.slice(0, i) + (i < text.length ? '<span class="caret"></span>' : "");
+          i++;
+          later(run, stepMs);
+        }
+      };
+      run();
+    }
+
+    function runSceneAnimation(idx) {
+      clearTimers();
+      // Reset dynamic visual states
+      document.querySelectorAll(".toast-ok").forEach(n => {
+        if (n.id !== "autoTag") n.classList.remove("show");
+      });
+      document.getElementById("s1LoginBtn").classList.remove("pulse");
+      document.getElementById("s2NewBtn").classList.remove("pulse");
+      document.getElementById("s3Drop").classList.remove("hover");
+      document.getElementById("s3Photo").style.transform = "translate(-90px,-38px) rotate(-6deg)";
+      document.getElementById("s6PubBtn").classList.remove("pulse");
+      document.getElementById("s6Bar").style.width = "0%";
+      document.getElementById("s6Bar").classList.remove("done");
+      document.getElementById("s6Pct").textContent = "0%";
+      document.getElementById("s6Status").textContent = "READY TO COMMIT TO GITHUB";
+      document.getElementById("s6Live").classList.remove("show");
+
+      if (idx === 0) {
+        moveCursor(220, 120);
+        later(() => moveCursor(490, 265, true), 450);
+        later(() => document.getElementById("s1LoginBtn").classList.add("pulse"), 1150);
+        later(() => document.getElementById("s1Toast").classList.add("show"), 1950);
+      } else if (idx === 1) {
+        document.getElementById("s2En").textContent = "";
+        document.getElementById("s2Ar").textContent = "";
+        moveCursor(100, 90);
+        later(() => moveCursor(860, 52, true), 450);
+        later(() => document.getElementById("s2NewBtn").classList.add("pulse"), 1150);
+        later(() => {
+          moveCursor(370, 145, true);
+          typeText(document.getElementById("s2En"), "New Cairo Villa — Finishing", 42);
+        }, 1600);
+        later(() => {
+          typeText(document.getElementById("s2Ar"), "فيلا القاهرة الجديدة — تشطيب كامل", 42);
+        }, 2900);
+      } else if (idx === 2) {
+        document.getElementById("s3Scope").textContent = "";
+        moveCursor(440, 130);
+        later(() => {
+          document.getElementById("s3Drop").classList.add("hover");
+          document.getElementById("s3Photo").style.transform = "translate(0px,0px) rotate(0deg)";
+          moveCursor(520, 165, true);
+        }, 650);
+        later(() => document.getElementById("s3Toast").classList.add("show"), 1550);
+        later(() => {
+          typeText(document.getElementById("s3Scope"), "• Complete masonry, plastering & porcelain flooring.", 36);
+        }, 2150);
+      } else if (idx === 3) {
+        document.getElementById("s4Desc").textContent = "";
+        moveCursor(110, 130, true);
+        later(() => {
+          moveCursor(450, 225, true);
+          typeText(document.getElementById("s4Desc"), "Complete finishing works including masonry, plastering, tiling, painting & suspended ceilings.", 30);
+        }, 900);
+        later(() => document.getElementById("s4Toast").classList.add("show"), 3600);
+      } else if (idx === 4) {
+        document.getElementById("s5Phone").textContent = "";
+        moveCursor(110, 175, true);
+        later(() => {
+          moveCursor(380, 145, true);
+          typeText(document.getElementById("s5Phone"), "+20 122 287 6836", 65);
+        }, 900);
+        later(() => document.getElementById("s5Toast").classList.add("show"), 2700);
+      } else if (idx === 5) {
+        moveCursor(600, 120);
+        later(() => moveCursor(885, 118, true), 450);
+        later(() => {
+          document.getElementById("s6PubBtn").classList.add("pulse");
+          document.getElementById("s6Status").textContent = "BUILDING & DEPLOYING...";
+          document.getElementById("s6Bar").style.width = "100%";
+          document.getElementById("s6Pct").textContent = "100%";
+        }, 1250);
+        later(() => {
+          document.getElementById("s6Bar").classList.add("done");
+          document.getElementById("s6Status").textContent = "PUBLISHED SUCCESSFULLY ✓";
+          document.getElementById("s6Live").classList.add("show");
+        }, 3000);
+      }
+    }
+
+    function updateCaptions() {
+      const s = SCENES[sceneIdx];
+      const copy = s[lang];
+      els.urlBar.textContent = s.url;
+      els.sceneChip.textContent = `0${sceneIdx + 1} / 06`;
+      els.capStep.textContent = copy.step;
+      els.capText.textContent = copy.text;
+      [...els.dots.children].forEach((d, i) => d.classList.toggle("active", i === sceneIdx));
+      sceneNodes.forEach((n, i) => n.classList.toggle("active", i === sceneIdx));
+    }
+
+    function goScene(idx) {
+      sceneIdx = (idx + SCENES.length) % SCENES.length;
+      elapsed = 0;
+      updateCaptions();
+      runSceneAnimation(sceneIdx);
+    }
+
+    function loop(ts) {
+      const dt = (ts - lastTs) * speed;
+      lastTs = ts;
+      if (playing) {
+        elapsed += dt;
+        const dur = SCENES[sceneIdx].dur;
+        els.fill.style.width = Math.min(100, (elapsed / dur) * 100) + "%";
+        if (elapsed >= dur) goScene(sceneIdx + 1);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    els.playBtn.addEventListener("click", () => {
+      playing = !playing;
+      els.playBtn.textContent = playing ? "Pause" : "Play";
+      els.autoTag.textContent = playing ? "AUTO-PLAYING" : "PAUSED";
+    });
+    document.getElementById("prevBtn").addEventListener("click", () => goScene(sceneIdx - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => goScene(sceneIdx + 1));
+    document.getElementById("restartBtn").addEventListener("click", () => { playing = true; els.playBtn.textContent = "Pause"; goScene(0); });
+    els.speedBtn.addEventListener("click", () => {
+      speed = speed === 1 ? 1.5 : 1;
+      els.speedBtn.textContent = speed + "x";
+    });
+    document.getElementById("timeline").addEventListener("click", (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      const pct = (e.clientX - r.left) / r.width;
+      elapsed = pct * SCENES[sceneIdx].dur;
+    });
+    els.langBtn.addEventListener("click", () => {
+      lang = lang === "en" ? "ar" : "en";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      els.langBtn.textContent = lang === "en" ? "AR / العربية" : "EN / English";
+      document.getElementById("pageHeading").textContent =
+        lang === "en" ? "How to update your website in 60 seconds" : "كيف تحدّث موقعك في 60 ثانية بدون برمجة";
+      document.getElementById("eyebrow").textContent =
+        lang === "en" ? "VIDEO WALKTHROUGH • NO CODING" : "فيديو شرح تفاعلي • بدون برمجة";
+      updateCaptions();
+    });
+
+    goScene(0);
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
