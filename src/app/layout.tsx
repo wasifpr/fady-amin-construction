@@ -1,0 +1,55 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import { LanguageProvider } from "@/context/LanguageContext";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { assetPath } from "@/lib/assetPath";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  ),
+  title: "FADY AMIN | Construction & Finishing in Egypt",
+  description:
+    "FADY AMIN is a construction and finishing office in Cairo, Egypt, delivering distinctive architectural design, residential finishing, and specialized subcontracting.",
+  openGraph: {
+    title: "FADY AMIN | Construction & Finishing",
+    description:
+      "Designing spaces and creating value through precision construction, turnkey interior finishing, and trusted subcontracting across Egypt.",
+    type: "website",
+    images: [assetPath("/images/hero/hero-optimized.webp")],
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" dir="ltr">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        {/* DM Sans (clean neo-grotesk similar to SequelSans),
+            IBM Plex Mono (architectural mono similar to PPFraktionMono),
+            Cairo (crisp Arabic RTL typography) */}
+        <link
+          href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="bg-brand-canvas text-brand-black antialiased">
+        <LanguageProvider>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+        </LanguageProvider>
+      </body>
+    </html>
+  );
+}
