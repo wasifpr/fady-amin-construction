@@ -17,8 +17,8 @@ backend:
 # Optional: uncomment to test locally with `npx @sveltia/cms-proxy`
 # local_backend: true
 
-site_url: https://wasifpr.github.io/fady-amin-construction/
-display_url: https://wasifpr.github.io/fady-amin-construction/
+site_url: https://fadyamin.com/
+display_url: https://fadyamin.com/
 
 # Uploaded images are saved directly inside /public/images/uploads/
 media_folder: "public/images/uploads"

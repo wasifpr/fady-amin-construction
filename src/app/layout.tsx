@@ -9,11 +9,11 @@ import { assetPath } from "@/lib/assetPath";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://fadyamin.com"
   ),
-  title: "FADY AMIN | Construction & Finishing in Egypt",
+  title: "FADY AMIN | Construction & Finishing in Cairo, Egypt",
   description:
-    "FADY AMIN is a construction and finishing office in Cairo, Egypt, delivering distinctive architectural design, residential finishing, and specialized subcontracting.",
+    "FADY AMIN is a construction and finishing office in Mokattam, Cairo, Egypt — interior finishing, external & site works, landscaping, smart homes, and subcontracting.",
   openGraph: {
     title: "FADY AMIN | Construction & Finishing",
     description:
@@ -46,6 +46,37 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-brand-canvas text-brand-black antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "GeneralContractor",
+              name: "Fady Amin | Construction & Finishing",
+              url: "https://fadyamin.com",
+              telephone: "+201222876836",
+              email: "fady.g.amin89@gmail.com",
+              image: "https://fadyamin.com/images/hero/hero-optimized.webp",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress:
+                  "Mokattam, Middle Plateau, 3rd District, Florenta Project, Building 11",
+                addressLocality: "Cairo",
+                addressCountry: "EG",
+              },
+              areaServed: [
+                "Cairo",
+                "Mokattam",
+                "New Cairo",
+                "Fifth Settlement",
+                "Sheikh Zayed City",
+                "6th of October City",
+                "Badr City",
+                "New Fayoum",
+              ],
+            }),
+          }}
+        />
         <LanguageProvider>
           <WhatsAppProvider>
             <Header />
