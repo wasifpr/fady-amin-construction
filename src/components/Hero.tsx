@@ -1,50 +1,76 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform, useScroll } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
 import { useLanguage } from "@/context/LanguageContext";
 import { useWhatsApp } from "@/context/WhatsAppContext";
 import { assetPath } from "@/lib/assetPath";
 import { Blueprint2DCanvas } from "./Blueprint2DCanvas";
-import { Architectural3DHero } from "./Architectural3DHero";
 
 interface HeroProps {
   ready?: boolean;
 }
 
 /**
- * Ultra-Luxury Minimal Hero Spread:
- *  - ZERO raw portfolio photos on the main homepage!
- *  - Live 2D generative golden-ratio drafting compass canvas behind.
- *  - Compact, museum-framed editorial sunlit plaster & plinth photograph.
- *  - Interactive 3D floating limestone pavilion sculpture reacting to mouse movement.
+ * Dramatic Luxury Construction & Interior Hero:
+ *  - Bright sunlit limestone top typography with antique-bronze italic accents
+ *  - Crisp golden-hour desert-modern travertine villa photograph inside an
+ *    interactive 3D perspective-tilt architectural frame (subtle scroll parallax!)
+ *  - Subtle live 2D golden-ratio compass drafting canvas behind
+ *  - ZERO raw site portfolio photos — full archive tucked cleanly at /archive/
  */
 export function Hero({ ready = true }: HeroProps) {
   const { t, locale, isRTL } = useLanguage();
   const { openBuilder } = useWhatsApp();
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const plateY = useTransform(scrollYProgress, [0, 1], [0, 42]);
+  const plateScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
+
+  // Subtle interactive 3D tilt on hero architectural frame
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const rx = useSpring(useTransform(my, [-0.5, 0.5], [4, -4]), { stiffness: 90, damping: 22 });
+  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-5, 5]), { stiffness: 90, damping: 22 });
+
+  const onPlateMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    mx.set((e.clientX - r.left) / r.width - 0.5);
+    my.set((e.clientY - r.top) / r.height - 0.5);
+  };
+  const onPlateLeave = () => {
+    mx.set(0);
+    my.set(0);
+  };
 
   const l1Words = t(siteConfig.hero.headlineLine1).split(" ");
   const l2Words = t(siteConfig.hero.headlineLine2).split(" ");
 
   return (
     <section
+      ref={sectionRef}
       id="home"
-      className="relative w-full min-h-[100svh] bg-brand-canvas text-brand-ink border-b border-brand-ink/10 flex flex-col justify-between overflow-hidden"
+      className="relative w-full bg-brand-canvas text-brand-ink border-b border-brand-ink/10 overflow-hidden"
     >
-      {/* Live 2D Generative Architectural Drafting Canvas */}
-      <div className="absolute inset-0 z-0 opacity-85">
+      {/* Live 2D Generative Drafting Canvas */}
+      <div className="pointer-events-none absolute inset-0 z-0 opacity-55">
         <Blueprint2DCanvas />
       </div>
 
-      {/* Top Blueprint Coordinate Strip */}
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-28 sm:pt-32">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-28 sm:pt-32 pb-16 lg:pb-20">
+        {/* Top Drafting Coordinate Bar */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-          transition={{ duration: 0.6 }}
-          className="flex flex-wrap items-center justify-between gap-4 border-t border-brand-ink/12 pt-4 font-mono text-[10px] uppercase tracking-[0.22em] text-brand-muted"
+          transition={{ duration: 0.55 }}
+          className="flex flex-wrap items-center justify-between gap-4 border-t border-brand-ink/15 pt-4 font-mono text-[10px] uppercase tracking-[0.22em] text-brand-muted"
         >
           <span className="inline-flex items-center gap-2.5">
             <span className="h-1.5 w-1.5 rounded-full bg-brand-bronze" />
@@ -53,16 +79,17 @@ export function Hero({ ready = true }: HeroProps) {
           <span className="hidden sm:inline" dir="ltr">
             30.0131° N · 31.3095° E
           </span>
-          <span>{locale === "ar" ? "أسلوب حياة معماري" : "QUIET LUXURY ATELIER"}</span>
+          <span>
+            {locale === "ar"
+              ? "مقاولات فاخرة وتصميم داخلي"
+              : "CONSTRUCTION · INTERIORS · 3D"}
+          </span>
         </motion.div>
-      </div>
 
-      {/* Main Serene Spread */}
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 py-12 lg:py-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Left: Sculptural Editorial Typography */}
-          <div className="lg:col-span-7">
-            <h1 className="font-serif text-[clamp(3.3rem,8vw,7.4rem)] font-light leading-[0.94] tracking-[-0.03em] text-brand-ink">
+        {/* Headline Row — High-Contrast Editorial Balance */}
+        <div className="mt-8 lg:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
+          <div className="lg:col-span-8">
+            <h1 className="font-serif text-[clamp(3.1rem,7.5vw,6.8rem)] font-light leading-[0.94] tracking-[-0.03em] text-brand-ink">
               <span className="block overflow-hidden pb-1">
                 <motion.span
                   initial={{ y: "105%" }}
@@ -112,26 +139,22 @@ export function Hero({ ready = true }: HeroProps) {
                 </motion.span>
               </span>
             </h1>
+          </div>
 
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-              transition={{ duration: 0.7, delay: 0.25 }}
-              className="mt-7 max-w-md text-sm sm:text-[15px] leading-[1.8] text-brand-muted"
-            >
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+            transition={{ duration: 0.65, delay: 0.25 }}
+            className="lg:col-span-4 space-y-6"
+          >
+            <p className="text-sm sm:text-[15px] leading-[1.78] text-brand-muted">
               {t(siteConfig.hero.subheadline)}
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-              transition={{ duration: 0.7, delay: 0.35 }}
-              className="mt-9 flex flex-wrap items-center gap-6"
-            >
+            </p>
+            <div className="flex flex-wrap items-center gap-5">
               <button
                 type="button"
                 onClick={() => openBuilder()}
-                className="group inline-flex items-center gap-3 rounded-full bg-brand-ink px-7 py-3.5 font-mono text-[11px] uppercase tracking-[0.18em] text-brand-canvas transition-all duration-300 hover:bg-brand-bronze"
+                className="group inline-flex items-center gap-3 rounded-full bg-brand-ink px-6 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-brand-canvas transition-all duration-300 hover:bg-brand-bronze"
               >
                 <span>{t(siteConfig.hero.secondaryCta)}</span>
                 <ArrowUpRight
@@ -141,74 +164,76 @@ export function Hero({ ready = true }: HeroProps) {
                   strokeWidth={1.5}
                 />
               </button>
-
               <Link
-                href="#services"
+                href="#atelier-3d"
                 className="ink-link font-mono text-[11px] uppercase tracking-[0.18em] text-brand-ink hover:text-brand-bronze"
               >
-                {locale === "ar" ? "تعرّف على خدماتنا" : "Explore Disciplines"}
+                {locale === "ar" ? "استكشف التفاصيل" : "Explore Atelier"}
               </Link>
-            </motion.div>
-          </div>
+            </div>
+          </motion.div>
+        </div>
 
-          {/* Right: Compact Luxury Still-Life Frame + Interactive 3D Floating Pavilion */}
-          <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-end min-h-[380px] sm:min-h-[430px]">
-            {/* Interactive 3D Sculpture (floats delicately beside/overlapping plate) */}
-            <div className="hidden sm:block absolute -start-4 top-2 z-20 scale-[0.82]">
-              <Architectural3DHero />
+        {/* Dramatic Interactive 3D-Tilt Luxury Villa Hero Plate */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          transition={{ duration: 0.95, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          onMouseMove={onPlateMove}
+          onMouseLeave={onPlateLeave}
+          style={{ perspective: "1400px" }}
+          className="mt-10 lg:mt-12"
+        >
+          <motion.div
+            style={{
+              rotateX: rx,
+              rotateY: ry,
+              transformStyle: "preserve-3d",
+            }}
+            className="relative overflow-hidden border border-brand-ink/15 bg-brand-ink shadow-[0_36px_80px_rgba(23,22,20,0.18)]"
+          >
+            <div className="overflow-hidden aspect-[16/9] max-h-[62vh] w-full">
+              <motion.img
+                style={{ y: plateY, scale: plateScale }}
+                src={assetPath("/images/editorial/luxury-villa-hero.jpg")}
+                alt="Luxury contemporary travertine villa illuminated at golden-hour twilight with reflection pool"
+                fetchPriority="high"
+                className="h-full w-full object-cover object-center"
+              />
             </div>
 
-            {/* Smaller, serene editorial still life */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-              transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 w-[250px] sm:w-[295px]"
-            >
-              <div className="overflow-hidden portal-arch border border-brand-ink/12 bg-brand-paper p-2 shadow-[0_28px_60px_rgba(23,22,20,0.09)]">
-                <img
-                  src={assetPath("/images/editorial/editorial-hero.jpg")}
-                  alt="Minimalist alabaster architectural wall with sunlit geometric shadows"
-                  fetchPriority="high"
-                  className="aspect-[3/4] w-full portal-arch object-cover"
-                />
-              </div>
-              <div className="mt-3 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.2em] text-brand-muted">
-                <span>STUDY 01 / LIGHT</span>
-                <span>{t(siteConfig.contact.city)}</span>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </div>
-
-      {/* Quiet Bottom Atelier Strip (Zero portfolio images) */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={ready ? { opacity: 1 } : { opacity: 0 }}
-        transition={{ duration: 0.7, delay: 0.45 }}
-        className="relative z-10 border-t border-brand-ink/10 bg-brand-paper/55 backdrop-blur-[2px]"
-      >
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-5 sm:px-8 lg:px-12 py-4 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-muted">
-          <span>
-            {locale === "ar"
-              ? "التشطيبات • الموقع العام • اللاندسكيب • الحلول الذكية"
-              : "INTERIORS · SITE WORKS · LANDSCAPING · SMART SYSTEMS"}
-          </span>
-          <Link
-            href="/archive/"
-            className="ink-link gap-1.5 text-brand-ink hover:text-brand-bronze"
-          >
-            <span>
-              {locale === "ar" ? "الأرشيف الخاص (15)" : "Private Archive (15)"}
-            </span>
-            <ArrowUpRight
-              className={`h-3 w-3 ${isRTL ? "-scale-x-100" : ""}`}
-              strokeWidth={1.5}
+            {/* Subtle warm dark bottom vignette for crisp minimal caption */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/65 via-black/20 to-transparent"
             />
-          </Link>
-        </div>
-      </motion.div>
+
+            <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-4 px-5 sm:px-8 py-5 text-white">
+              <div>
+                <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-[#D8BE86]">
+                  {locale === "ar" ? "رؤية معمارية" : "ARCHITECTURAL VISION"}
+                </p>
+                <p className="mt-1 font-serif text-xl sm:text-2xl font-light">
+                  {locale === "ar"
+                    ? "الحجر الجيري الطبيعي والإضاءة المعمارية الدافئة"
+                    : "Monolithic Travertine & Twilight Illumination"}
+                </p>
+              </div>
+              <Link
+                href="/archive/"
+                className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-black/30 px-4 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-brand-ink"
+              >
+                <span>
+                  {locale === "ar" ? "الأرشيف الخاص" : "Private Archive"}
+                </span>
+                <ArrowUpRight
+                  className={`h-3.5 w-3.5 ${isRTL ? "-scale-x-100" : ""}`}
+                />
+              </Link>
+            </div>
+          </motion.div>
+        </motion.div>
+      </div>
     </section>
   );
 }

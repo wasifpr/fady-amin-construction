@@ -27,7 +27,7 @@
     }
   },
   "hero": {
-    "image": "/images/hero/hero-optimized.webp",
+    "image": "/images/editorial/luxury-villa-hero.jpg",
     "eyebrow": {
       "en": "CONSTRUCTION & FINISHING — CAIRO, EGYPT",
       "ar": "مقاولات وتشطيبات معمارية — القاهرة، مصر"
@@ -46,7 +46,7 @@
     }
   },
   "about": {
-    "image": "/images/editorial/editorial-atelier.jpg",
+    "image": "/images/editorial/luxury-living-salon.jpg",
     "heading": {
       "en": "Building Quality That Lasts",
       "ar": "فادي أمين للمقاولات والتشطيبات"

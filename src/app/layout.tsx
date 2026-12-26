@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     description:
       "Designing spaces and creating value through precision construction, turnkey interior finishing, and trusted subcontracting across Egypt.",
     type: "website",
-    images: [assetPath("/images/hero/hero-optimized.webp")],
+    images: [assetPath("/images/editorial/luxury-villa-hero.jpg")],
   },
   icons: {
     icon: [
@@ -72,7 +72,7 @@ export default function RootLayout({
               url: "https://fadyamin.com",
               telephone: "+201222876836",
               email: "fady.g.amin89@gmail.com",
-              image: "https://fadyamin.com/images/hero/hero-optimized.webp",
+              image: "https://fadyamin.com/images/editorial/luxury-villa-hero.jpg",
               address: {
                 "@type": "PostalAddress",
                 streetAddress:
