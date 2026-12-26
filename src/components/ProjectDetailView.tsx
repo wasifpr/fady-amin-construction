@@ -6,23 +6,17 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
-  Building2,
-  CheckSquare,
+  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
-  Expand,
-  Images,
-  MapPin,
-  MessageCircle,
-  Tag,
   X,
 } from "lucide-react";
 import type { ProjectItem } from "@/data/projects";
 import { siteConfig } from "@/data/siteConfig";
 import { useLanguage } from "@/context/LanguageContext";
 import { useWhatsApp } from "@/context/WhatsAppContext";
-import { ContactBanner } from "./ContactBanner";
 import { assetPath } from "@/lib/assetPath";
+import { ContactBanner } from "./ContactBanner";
 
 interface ProjectDetailViewProps {
   project: ProjectItem;
@@ -30,6 +24,12 @@ interface ProjectDetailViewProps {
   nextProject: ProjectItem;
 }
 
+/**
+ * Architectural Monograph Project Page:
+ * Bright limestone header, sculpted Cormorant Garamond title, hairline metadata bar,
+ * clean Scope of Work ledger, asymmetric photographic plate rhythm, minimal lightbox,
+ * and calm previous/next project navigation.
+ */
 export function ProjectDetailView({
   project,
   prevProject,
@@ -75,242 +75,228 @@ export function ProjectDetailView({
 
   return (
     <>
-      {/* Project Hero Banner */}
-      <section className="relative overflow-hidden bg-brand-ink text-white">
-        <div className="relative min-h-[52vh] sm:min-h-[58vh] flex items-end">
-          <motion.img
-            initial={{ scale: 1.05 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            src={assetPath(project.coverImage)}
-            alt={t(project.title)}
-            className="absolute inset-0 h-full w-full object-cover object-center"
-            fetchPriority="high"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/25"
-          />
+      {/* Luminous Limestone Monograph Header */}
+      <section className="relative bg-brand-canvas text-brand-ink atelier-rails border-b border-brand-ink/10 pt-32 sm:pt-36 pb-12 sm:pb-16">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <Link
+            href="/#projects"
+            className="ink-link gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-muted hover:text-brand-ink mb-10"
+          >
+            {isRTL ? (
+              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+            ) : (
+              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
+            )}
+            <span>{t(siteConfig.ui.backToProjects)}</span>
+          </Link>
 
-          <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8 pt-32 pb-12 sm:pb-16">
-            <Link
-              href="/#projects"
-              className="mb-6 inline-flex items-center gap-2 rounded-[3px] bg-white px-3.5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-black transition-colors hover:bg-black hover:text-white"
-            >
-              {isRTL ? (
-                <ArrowRight className="h-3.5 w-3.5" />
-              ) : (
-                <ArrowLeft className="h-3.5 w-3.5" />
-              )}
-              <span>{t(siteConfig.ui.backToProjects)}</span>
-            </Link>
+          <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-brand-bronze">
+            {project.type === "subcontracting"
+              ? t(siteConfig.ui.subcontractingEyebrow)
+              : t(siteConfig.ui.filterResidential)}{" "}
+            — {t(project.location)}
+          </p>
 
-            <p className="mb-3">
-              <span className="inline-block rounded-[3px] bg-brand-gold px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-black">
-                {project.type === "subcontracting"
-                  ? t(siteConfig.ui.subcontractingEyebrow)
-                  : t(siteConfig.ui.filterResidential)}
-              </span>
-            </p>
+          <h1 className="mt-4 max-w-5xl font-serif text-[clamp(2.5rem,6vw,5.4rem)] font-light leading-[1.0] tracking-[-0.025em] text-brand-ink">
+            {t(project.detailHeading)}
+          </h1>
 
-            <h1 className="max-w-4xl font-display text-3xl sm:text-5xl lg:text-6xl font-medium leading-[1.06] tracking-tightDisplay text-white">
-              {t(project.detailHeading)}
-            </h1>
-
-            <button
-              type="button"
-              onClick={() =>
-                openBuilder({
-                  preselectServiceIds:
-                    project.type === "subcontracting"
-                      ? ["subcontracting"]
-                      : ["interior-finishing"],
-                  prefillNote:
-                    locale === "ar"
-                      ? `بخصوص مشروع مشابه لـ: ${t(project.title)} (${t(project.location)})`
-                      : `Regarding a project similar to: ${t(project.title)} (${t(project.location)})`,
-                })
-              }
-              className="mt-6 inline-flex items-center gap-2 rounded-[3px] bg-brand-gold px-4 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-black transition-colors hover:bg-white"
-            >
-              <MessageCircle className="h-3.5 w-3.5" />
-              <span>{t(siteConfig.whatsappBuilder.askSimilarProject)}</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Metadata Strip & Scope of Work */}
-      <section className="bg-brand-white border-b border-brand-line arch-grid-bg">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-s border-brand-line">
-            <div className="border-e border-b border-brand-line p-6">
-              <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-brand-muted">
-                <MapPin className="h-3.5 w-3.5 text-brand-goldDark" />
+          {/* Hairline Metadata Strip */}
+          <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-8 border-t border-brand-ink/15 pt-7">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-muted">
                 {t(siteConfig.ui.location)}
               </p>
-              <p className="mt-2 font-display text-base font-medium text-black">
+              <p className="mt-2 font-serif text-xl text-brand-ink">
                 {t(project.location)}
               </p>
             </div>
-
-            <div className="border-e border-b border-brand-line p-6">
-              <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-brand-muted">
-                <Tag className="h-3.5 w-3.5 text-brand-goldDark" />
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-muted">
                 {t(siteConfig.ui.category)}
               </p>
-              <p className="mt-2 font-display text-base font-medium text-black">
+              <p className="mt-2 font-serif text-xl text-brand-ink">
                 {t(project.tag)}
               </p>
             </div>
-
-            <div className="border-e border-b border-brand-line p-6">
-              <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-brand-muted">
-                <Images className="h-3.5 w-3.5 text-brand-goldDark" />
-                {t(siteConfig.ui.projectGallery)}
-              </p>
-              <p className="mt-2 font-display text-base font-medium text-black">
-                {project.images.length} {t(siteConfig.ui.photosCount)}
-              </p>
-            </div>
-
-            <div className="border-e border-b border-brand-line p-6 bg-brand-canvas/60">
-              <p className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-brand-muted">
-                <Building2 className="h-3.5 w-3.5 text-brand-goldDark" />
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-muted">
                 {project.generalContractor
                   ? t(siteConfig.ui.generalContractor)
-                  : t(siteConfig.brand.name)}
+                  : t(siteConfig.ui.projectGallery)}
               </p>
-              <p className="mt-2 font-display text-base font-medium text-black">
+              <p className="mt-2 font-serif text-xl text-brand-ink">
                 {project.generalContractor
                   ? t(project.generalContractor)
-                  : t(siteConfig.brand.tagline)}
+                  : `${project.images.length} ${t(siteConfig.ui.photosCount)}`}
               </p>
             </div>
-          </div>
-
-          {project.scope && project.scope.length > 0 && (
-            <div className="py-12 lg:py-16">
-              <span className="inline-block rounded-[4px] bg-brand-canvas border border-brand-line px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-black">
-                {t(siteConfig.ui.scopeOfWork)}
-              </span>
-
-              <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-4">
-                {project.scope.map((group, gIdx) => (
-                  <div
-                    key={gIdx}
-                    className={`rounded-[4px] border border-brand-line bg-brand-canvas p-7 ${
-                      project.scope!.length === 1 ? "md:col-span-2" : ""
-                    }`}
-                  >
-                    {group.heading && (
-                      <h2 className="pb-3 mb-4 border-b border-black font-display text-lg font-medium text-black">
-                        {t(group.heading)}
-                      </h2>
-                    )}
-                    <ul className="space-y-3">
-                      {group.items[locale].map((bullet, bIdx) => (
-                        <li
-                          key={bIdx}
-                          className="flex items-start gap-3 text-sm sm:text-base leading-relaxed text-black/85"
-                        >
-                          <CheckSquare
-                            className="mt-1 h-4 w-4 shrink-0 text-brand-goldDark"
-                            strokeWidth={2}
-                          />
-                          <span>{bullet}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-
-              {project.scopeNote && (
-                <p className="mt-4 text-sm italic text-brand-muted">
-                  {t(project.scopeNote)}
-                </p>
-              )}
+            <div className="flex items-end">
+              <button
+                type="button"
+                onClick={() =>
+                  openBuilder({
+                    preselectServiceIds:
+                      project.type === "subcontracting"
+                        ? ["subcontracting"]
+                        : ["interior-finishing"],
+                    prefillNote:
+                      locale === "ar"
+                        ? `بخصوص مشروع مشابه لـ: ${t(project.title)} (${t(project.location)})`
+                        : `Regarding a project similar to: ${t(project.title)} (${t(project.location)})`,
+                  })
+                }
+                className="group inline-flex items-center gap-2 rounded-full bg-brand-ink px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-brand-canvas transition-colors hover:bg-brand-bronze"
+              >
+                <span>{t(siteConfig.whatsappBuilder.askSimilarProject)}</span>
+                <ArrowUpRight
+                  className={`h-3.5 w-3.5 ${isRTL ? "-scale-x-100" : ""}`}
+                  strokeWidth={1.5}
+                />
+              </button>
             </div>
-          )}
+          </div>
         </div>
       </section>
 
-      {/* Complete Photo Gallery */}
-      <section className="bg-brand-canvas border-b border-brand-line py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-10 border-t border-black pt-6">
-            <div>
-              <span className="inline-block rounded-[4px] bg-brand-white border border-brand-line px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-black">
-                {t(siteConfig.ui.projectGallery)}
-              </span>
-              <h2 className="mt-3 font-display text-2xl sm:text-4xl font-medium tracking-tightDisplay text-black">
-                {t(project.title)}
-              </h2>
-            </div>
+      {/* Full-Width Hero Monograph Plate */}
+      <section className="bg-brand-paper border-b border-brand-ink/10 py-10 sm:py-14">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <button
+            type="button"
+            onClick={() => openLightbox(0)}
+            className="group block w-full overflow-hidden bg-brand-stone focus:outline-none"
+          >
+            <motion.img
+              initial={{ scale: 1.04 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+              src={assetPath(project.coverImage)}
+              alt={t(project.title)}
+              fetchPriority="high"
+              className="aspect-[16/9] max-h-[76vh] w-full object-cover transition-transform duration-[1100ms] group-hover:scale-[1.02]"
+            />
+          </button>
+        </div>
+      </section>
 
-            <span className="rounded-[3px] border border-black/15 bg-white px-3 py-1.5 font-mono text-xs text-black">
-              {project.images.length} {t(siteConfig.ui.photosCount)}
+      {/* Scope of Work Ledger (when present) */}
+      {project.scope && project.scope.length > 0 && (
+        <section className="bg-brand-canvas border-b border-brand-ink/10 atelier-rails py-20 lg:py-24">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-brand-bronze mb-10">
+              {t(siteConfig.ui.scopeOfWork)}
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
+              {project.scope.map((group, gIdx) => (
+                <div
+                  key={gIdx}
+                  className={project.scope!.length === 1 ? "md:col-span-2" : ""}
+                >
+                  {group.heading && (
+                    <h2 className="border-b border-brand-ink/20 pb-3 mb-5 font-serif text-2xl sm:text-3xl font-light text-brand-ink">
+                      {t(group.heading)}
+                    </h2>
+                  )}
+                  <ul className="space-y-3 text-sm sm:text-[15px] leading-[1.8] text-brand-ink/85">
+                    {group.items[locale].map((bullet, bIdx) => (
+                      <li key={bIdx} className="flex gap-3">
+                        <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-bronze" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            {project.scopeNote && (
+              <p className="mt-8 font-serif italic text-sm text-brand-muted">
+                {t(project.scopeNote)}
+              </p>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* Asymmetric Photo Plate Gallery */}
+      <section className="bg-brand-paper border-b border-brand-ink/10 py-20 lg:py-28">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <div className="mb-12 flex items-baseline justify-between border-b border-brand-ink/15 pb-5">
+            <h2 className="font-serif text-3xl sm:text-4xl font-light text-brand-ink">
+              {t(siteConfig.ui.projectGallery)}
+            </h2>
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-muted">
+              {String(project.images.length).padStart(2, "0")}{" "}
+              {t(siteConfig.ui.photosCount)}
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {project.images.map((src, idx) => (
-              <motion.button
-                key={src}
-                type="button"
-                onClick={() => openLightbox(idx)}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.08 }}
-                transition={{
-                  duration: 0.4,
-                  delay: Math.min((idx % 6) * 0.04, 0.2),
-                }}
-                className={`group relative overflow-hidden rounded-[4px] border border-brand-line bg-white p-1.5 focus:outline-none focus:ring-2 focus:ring-brand-gold ${
-                  idx === 0 ? "sm:col-span-2 aspect-[16/10]" : "aspect-[4/3]"
-                }`}
-              >
-                <div className="relative h-full w-full overflow-hidden rounded-[2px] bg-brand-stone">
-                  <img
-                    src={assetPath(src)}
-                    alt={`${t(project.title)} — ${idx + 1}`}
-                    loading={idx < 3 ? "eager" : "lazy"}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <span className="absolute bottom-2.5 start-2.5 rounded-[2px] bg-black/75 px-2 py-0.5 font-mono text-[10px] text-white">
-                    {String(idx + 1).padStart(2, "0")} /{" "}
-                    {String(project.images.length).padStart(2, "0")}
-                  </span>
-                  <span className="absolute bottom-2.5 end-2.5 flex h-8 w-8 items-center justify-center rounded-[2px] bg-white text-black opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                    <Expand className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </motion.button>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8">
+            {project.images.map((src, idx) => {
+              const slot = idx % 5;
+              const span =
+                slot === 0
+                  ? "md:col-span-12"
+                  : slot === 1 || slot === 2
+                  ? "md:col-span-6"
+                  : slot === 3
+                  ? "md:col-span-7"
+                  : "md:col-span-5";
+              const aspect =
+                slot === 0
+                  ? "aspect-[16/9]"
+                  : slot === 4
+                  ? "aspect-[4/5]"
+                  : "aspect-[4/3]";
+              return (
+                <motion.button
+                  key={src}
+                  type="button"
+                  onClick={() => openLightbox(idx)}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.08 }}
+                  transition={{ duration: 0.55 }}
+                  className={`group block text-start focus:outline-none ${span}`}
+                >
+                  <div className={`overflow-hidden bg-brand-stone ${aspect}`}>
+                    <img
+                      src={assetPath(src)}
+                      alt={`${t(project.title)} — ${idx + 1}`}
+                      loading={idx < 2 ? "eager" : "lazy"}
+                      className="h-full w-full object-cover transition-transform duration-[1100ms] group-hover:scale-[1.035]"
+                    />
+                  </div>
+                  <div className="mt-2.5 flex items-center justify-between font-mono text-[10px] tracking-[0.18em] text-brand-muted">
+                    <span>FIG. {String(idx + 1).padStart(2, "0")}</span>
+                    <span className="opacity-0 group-hover:opacity-100 transition-opacity text-brand-bronze">
+                      ENLARGE ↗
+                    </span>
+                  </div>
+                </motion.button>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Previous / Next Project Bar */}
-      <section className="bg-brand-white border-b border-brand-line">
-        <div className="mx-auto max-w-[1440px] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x rtl:md:divide-x-reverse divide-brand-line">
+      {/* Previous / Next Monograph Navigation */}
+      <section className="bg-brand-canvas border-b border-brand-ink/10">
+        <div className="mx-auto max-w-[1440px] grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x rtl:md:divide-x-reverse divide-brand-ink/12">
           <Link
             href={`/projects/${prevProject.slug}/`}
-            className="group flex items-center gap-5 p-8 sm:p-10 hover:bg-brand-canvas transition-colors"
+            className="group flex items-center gap-6 px-5 sm:px-8 lg:px-12 py-12 hover:bg-brand-stone/50 transition-colors"
           >
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-black/20 bg-white text-black transition-colors group-hover:bg-black group-hover:text-white">
-              {isRTL ? (
-                <ArrowRight className="h-4 w-4" />
-              ) : (
-                <ArrowLeft className="h-4 w-4" />
-              )}
-            </div>
+            {isRTL ? (
+              <ArrowRight className="h-5 w-5 shrink-0 text-brand-bronze" strokeWidth={1.3} />
+            ) : (
+              <ArrowLeft className="h-5 w-5 shrink-0 text-brand-bronze" strokeWidth={1.3} />
+            )}
             <div className="min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-brand-muted">
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-muted">
                 {t(siteConfig.ui.previousProject)}
               </p>
-              <p className="mt-1 font-display text-lg font-medium truncate text-black">
+              <p className="mt-1 font-serif text-2xl sm:text-3xl font-light truncate text-brand-ink group-hover:italic">
                 {t(prevProject.title)}
               </p>
             </div>
@@ -318,61 +304,59 @@ export function ProjectDetailView({
 
           <Link
             href={`/projects/${nextProject.slug}/`}
-            className="group flex items-center justify-end gap-5 p-8 sm:p-10 text-end hover:bg-brand-canvas transition-colors"
+            className="group flex items-center justify-end gap-6 px-5 sm:px-8 lg:px-12 py-12 text-end hover:bg-brand-stone/50 transition-colors"
           >
             <div className="min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-brand-muted">
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-muted">
                 {t(siteConfig.ui.nextProject)}
               </p>
-              <p className="mt-1 font-display text-lg font-medium truncate text-black">
+              <p className="mt-1 font-serif text-2xl sm:text-3xl font-light truncate text-brand-ink group-hover:italic">
                 {t(nextProject.title)}
               </p>
             </div>
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-black/20 bg-white text-black transition-colors group-hover:bg-black group-hover:text-white">
-              {isRTL ? (
-                <ArrowLeft className="h-4 w-4" />
-              ) : (
-                <ArrowRight className="h-4 w-4" />
-              )}
-            </div>
+            {isRTL ? (
+              <ArrowLeft className="h-5 w-5 shrink-0 text-brand-bronze" strokeWidth={1.3} />
+            ) : (
+              <ArrowRight className="h-5 w-5 shrink-0 text-brand-bronze" strokeWidth={1.3} />
+            )}
           </Link>
         </div>
       </section>
 
       <ContactBanner />
 
-      {/* Interactive Lightbox */}
+      {/* Minimal Lightbox */}
       <AnimatePresence>
         {lightboxIndex !== null && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.25 }}
             role="dialog"
             aria-modal="true"
             aria-label="Image Lightbox"
             onClick={closeLightbox}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 sm:p-8 backdrop-blur-sm"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-brand-ink/96 p-4 sm:p-10 backdrop-blur-sm"
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="absolute top-0 inset-x-0 flex items-center justify-between px-5 sm:px-8 py-4 border-b border-white/10"
+              className="absolute top-0 inset-x-0 flex items-center justify-between px-6 py-5 border-b border-brand-canvas/10 text-brand-canvas"
             >
-              <span className="font-mono text-xs tracking-widest text-brand-gold">
+              <span className="font-mono text-[11px] tracking-[0.2em] text-brand-bronzeLight">
                 {String(lightboxIndex + 1).padStart(2, "0")} /{" "}
                 {String(project.images.length).padStart(2, "0")}
               </span>
-              <span className="hidden sm:block font-mono text-xs uppercase tracking-widest text-white/80">
+              <span className="hidden sm:block font-serif text-lg font-light">
                 {t(project.title)}
               </span>
               <button
                 type="button"
                 onClick={closeLightbox}
                 aria-label="Close lightbox"
-                className="flex h-9 w-9 items-center justify-center rounded-[3px] border border-white/25 text-white hover:bg-white hover:text-black transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-brand-canvas/25 text-brand-canvas hover:bg-brand-canvas hover:text-brand-ink transition-colors"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" strokeWidth={1.5} />
               </button>
             </div>
 
@@ -383,24 +367,24 @@ export function ProjectDetailView({
                 showPrev();
               }}
               aria-label="Previous image"
-              className="absolute start-3 sm:start-6 z-10 flex h-11 w-11 items-center justify-center rounded-[3px] border border-white/25 bg-black/70 text-white hover:bg-white hover:text-black transition-colors"
+              className="absolute start-4 sm:start-8 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-brand-canvas/25 text-brand-canvas hover:bg-brand-canvas hover:text-brand-ink transition-colors"
             >
               {isRTL ? (
-                <ChevronRight className="h-5 w-5" />
+                <ChevronRight className="h-5 w-5" strokeWidth={1.4} />
               ) : (
-                <ChevronLeft className="h-5 w-5" />
+                <ChevronLeft className="h-5 w-5" strokeWidth={1.4} />
               )}
             </button>
 
             <motion.img
               key={lightboxIndex}
-              initial={{ opacity: 0, scale: 0.96 }}
+              initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: 0.25 }}
               src={assetPath(project.images[lightboxIndex])}
               alt={`${t(project.title)} — ${lightboxIndex + 1}`}
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[82vh] max-w-[88vw] object-contain border border-white/15 bg-black"
+              className="max-h-[82vh] max-w-[86vw] object-contain"
             />
 
             <button
@@ -410,12 +394,12 @@ export function ProjectDetailView({
                 showNext();
               }}
               aria-label="Next image"
-              className="absolute end-3 sm:end-6 z-10 flex h-11 w-11 items-center justify-center rounded-[3px] border border-white/25 bg-black/70 text-white hover:bg-white hover:text-black transition-colors"
+              className="absolute end-4 sm:end-8 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-brand-canvas/25 text-brand-canvas hover:bg-brand-canvas hover:text-brand-ink transition-colors"
             >
               {isRTL ? (
-                <ChevronLeft className="h-5 w-5" />
+                <ChevronLeft className="h-5 w-5" strokeWidth={1.4} />
               ) : (
-                <ChevronRight className="h-5 w-5" />
+                <ChevronRight className="h-5 w-5" strokeWidth={1.4} />
               )}
             </button>
           </motion.div>

@@ -2,14 +2,15 @@
 
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { MessageCircle, Phone, Mail, Check, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
 import { useLanguage } from "@/context/LanguageContext";
 import { buildWhatsAppMessage, getWhatsAppUrl } from "./WhatsAppWidget";
 
 /**
- * Refined Muted Brass-Gold (#B9B36D) CTA Banner with inline
- * automated WhatsApp service-selector pills & instant drafted link.
+ * Serene Sunlit Ivory Contact & Automated WhatsApp Studio:
+ * Replaces loud yellow banners with museum-grade calm, sculpted serif display,
+ * minimal hairline service selectors, live drafted preview, and direct ink CTA.
  */
 export function ContactBanner() {
   const { t, locale, isRTL } = useLanguage();
@@ -37,38 +38,66 @@ export function ContactBanner() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-brand-gold text-black border-t border-black/10"
+      className="relative bg-brand-paper border-b border-brand-ink/10 atelier-rails"
     >
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-24 lg:py-32">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55 }}
-          className="text-center"
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start"
         >
-          <span className="inline-block rounded-[4px] bg-black px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-white">
-            {t(siteConfig.ctaBanner.eyebrow)}
-          </span>
+          {/* Left: Monumental Sculpted Closing Headline */}
+          <div className="lg:col-span-6">
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-brand-bronze">
+              {t(siteConfig.ctaBanner.eyebrow)}
+            </p>
+            <h2 className="mt-4 font-serif text-[clamp(2.8rem,6vw,5.4rem)] font-light leading-[0.98] tracking-[-0.03em] text-brand-ink">
+              {locale === "ar" ? (
+                t(siteConfig.ctaBanner.heading)
+              ) : (
+                <>
+                  Let&apos;s build something{" "}
+                  <span className="italic text-brand-bronze">timeless.</span>
+                </>
+              )}
+            </h2>
+            <p className="mt-6 max-w-md text-sm sm:text-[15px] leading-[1.85] text-brand-muted">
+              {t(wb.subtext)}
+            </p>
 
-          <h2
-            className={`mx-auto mt-6 max-w-4xl font-display text-4xl sm:text-6xl lg:text-[68px] font-medium leading-[1.04] tracking-tightDisplay text-black ${
-              locale === "ar" ? "font-arabic" : ""
-            }`}
-          >
-            {t(siteConfig.ctaBanner.heading)}
-          </h2>
+            <div className="mt-10 space-y-3 border-t border-brand-ink/15 pt-7 font-mono text-xs text-brand-ink">
+              <p>
+                <a
+                  href={siteConfig.contact.phoneHref}
+                  dir="ltr"
+                  className="ink-link hover:text-brand-bronze"
+                >
+                  {siteConfig.contact.phoneDisplay}
+                </a>
+              </p>
+              <p>
+                <a
+                  href={siteConfig.contact.emailHref}
+                  className="ink-link hover:text-brand-bronze break-all"
+                >
+                  {siteConfig.contact.email}
+                </a>
+              </p>
+              <p className="pt-1 font-sans text-xs text-brand-muted leading-relaxed">
+                {t(siteConfig.contact.address)}
+              </p>
+            </div>
+          </div>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-black/80">
-            {t(wb.subtext)}
-          </p>
-
-          {/* Inline Automated Service Selector Chips */}
-          <div className="mx-auto mt-8 max-w-3xl rounded-[6px] border border-black/20 bg-white/75 p-4 sm:p-5 backdrop-blur-sm text-start">
-            <p className="mb-3 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-black/70">
+          {/* Right: Minimal Automated WhatsApp Composer */}
+          <div className="lg:col-span-6 border-t lg:border-t-0 lg:border-s border-brand-ink/15 pt-10 lg:pt-0 lg:ps-12">
+            <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.22em] text-brand-muted">
               {t(wb.stepServices)}
             </p>
-            <div className="flex flex-wrap gap-2">
+
+            <div className="flex flex-wrap gap-2.5">
               {wb.services.map((service) => {
                 const active = selectedServices.includes(service.id);
                 return (
@@ -77,57 +106,58 @@ export function ContactBanner() {
                     type="button"
                     onClick={() => toggleService(service.id)}
                     aria-pressed={active}
-                    className={`inline-flex items-center gap-1.5 rounded-[3px] border px-3 py-2 text-xs font-medium transition-colors ${
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs transition-all duration-200 ${
                       active
-                        ? "border-black bg-black text-white"
-                        : "border-black/20 bg-white text-black hover:border-black"
+                        ? "border-brand-ink bg-brand-ink text-brand-canvas"
+                        : "border-brand-ink/20 bg-transparent text-brand-ink hover:border-brand-ink"
                     }`}
                   >
-                    {active && <Check className="h-3.5 w-3.5 text-brand-gold" strokeWidth={2.5} />}
+                    {active && <Check className="h-3 w-3 text-brand-bronzeLight" />}
                     <span>{t(service.label)}</span>
                   </button>
                 );
               })}
             </div>
-            <div className="mt-4 rounded-[3px] border border-black/10 bg-brand-canvas/90 px-3.5 py-2.5 text-xs text-black/80 whitespace-pre-wrap">
-              {quickMessage}
+
+            <div className="mt-7 border-t border-b border-brand-ink/12 py-5">
+              <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-bronze">
+                {t(wb.previewLabel)}
+              </p>
+              <pre className="whitespace-pre-wrap font-sans text-xs sm:text-[13px] leading-[1.75] text-brand-ink/80">
+                {quickMessage}
+              </pre>
             </div>
-          </div>
 
-          {/* Direct Action Buttons */}
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href={quickWhatsAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-stretch rounded-[3px] border border-black bg-black text-white font-mono text-xs uppercase tracking-[0.1em] transition-colors hover:bg-white hover:text-black"
-            >
-              <span className="flex items-center gap-2 px-6 py-3.5">
-                <MessageCircle className="h-4 w-4 text-brand-gold group-hover:text-black" />
+            <div className="mt-8 flex flex-wrap items-center gap-6">
+              <a
+                href={quickWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-3 rounded-full bg-brand-ink px-7 py-3.5 font-mono text-[11px] uppercase tracking-[0.18em] text-brand-canvas transition-all duration-300 hover:bg-brand-bronze"
+              >
                 <span>{t(wb.sendButton)}</span>
-              </span>
-              <span className="flex w-10 items-center justify-center border-s border-white/20 group-hover:border-black/20">
                 <ArrowUpRight
-                  className={`h-4 w-4 arrow-nudge ${isRTL ? "-scale-x-100" : ""}`}
+                  className={`h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                    isRTL ? "-scale-x-100" : ""
+                  }`}
+                  strokeWidth={1.5}
                 />
-              </span>
-            </a>
+              </a>
 
-            <a
-              href={siteConfig.contact.phoneHref}
-              className="inline-flex items-center gap-2 rounded-[3px] border border-black bg-transparent px-6 py-3.5 font-mono text-xs uppercase tracking-[0.1em] text-black transition-colors hover:bg-black hover:text-white"
-            >
-              <Phone className="h-4 w-4" />
-              <span>{t(siteConfig.ctaBanner.callBtn)}</span>
-            </a>
+              <a
+                href={siteConfig.contact.phoneHref}
+                className="ink-link font-mono text-[11px] uppercase tracking-[0.18em] text-brand-ink hover:text-brand-bronze"
+              >
+                {t(siteConfig.ctaBanner.callBtn)}
+              </a>
 
-            <a
-              href={siteConfig.contact.emailHref}
-              className="inline-flex items-center gap-2 rounded-[3px] border border-black bg-transparent px-6 py-3.5 font-mono text-xs uppercase tracking-[0.1em] text-black transition-colors hover:bg-black hover:text-white"
-            >
-              <Mail className="h-4 w-4" />
-              <span>{t(siteConfig.ctaBanner.emailBtn)}</span>
-            </a>
+              <a
+                href={siteConfig.contact.emailHref}
+                className="ink-link font-mono text-[11px] uppercase tracking-[0.18em] text-brand-ink hover:text-brand-bronze"
+              >
+                {t(siteConfig.ctaBanner.emailBtn)}
+              </a>
+            </div>
           </div>
         </motion.div>
       </div>

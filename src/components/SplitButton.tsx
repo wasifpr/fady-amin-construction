@@ -13,9 +13,7 @@ interface SplitButtonProps {
 }
 
 /**
- * Signature Structure Consulting Engineers Split-Arrow Button:
- * Two crisp adjacent cells: [ LABEL ] | [ ↗ ]
- * Monospace uppercase typography, 1px hairline divider, arrow nudge on hover.
+ * Refined minimal Atelier action link / pill button.
  */
 export function SplitButton({
   label,
@@ -26,49 +24,24 @@ export function SplitButton({
 }: SplitButtonProps) {
   const { isRTL } = useLanguage();
 
-  const variantClasses: Record<
-    NonNullable<SplitButtonProps["variant"]>,
-    { wrap: string; divider: string }
-  > = {
-    light: {
-      wrap: "bg-white text-black border-white hover:bg-black hover:text-white hover:border-black",
-      divider: "border-black/15 group-hover:border-white/25",
-    },
-    dark: {
-      wrap: "bg-black text-white border-black hover:bg-white hover:text-black hover:border-black",
-      divider: "border-white/20 group-hover:border-black/20",
-    },
-    outlineLight: {
-      wrap: "bg-transparent text-white border-white/70 hover:bg-white hover:text-black hover:border-white backdrop-blur-sm",
-      divider: "border-white/35 group-hover:border-black/20",
-    },
-    outlineDark: {
-      wrap: "bg-transparent text-black border-black hover:bg-black hover:text-white",
-      divider: "border-black/25 group-hover:border-white/25",
-    },
-    gold: {
-      wrap: "bg-brand-gold text-black border-black hover:bg-black hover:text-brand-gold hover:border-black",
-      divider: "border-black/25 group-hover:border-brand-gold/30",
-    },
-  };
-
-  const v = variantClasses[variant];
+  const styles =
+    variant === "dark" || variant === "gold"
+      ? "border-brand-ink bg-brand-ink text-brand-canvas hover:bg-brand-bronze hover:border-brand-bronze"
+      : variant === "light" || variant === "outlineLight"
+      ? "border-brand-canvas/80 text-brand-canvas hover:bg-brand-canvas hover:text-brand-ink"
+      : "border-brand-ink/30 text-brand-ink hover:bg-brand-ink hover:text-brand-canvas hover:border-brand-ink";
 
   const inner = (
     <span
-      className={`group inline-flex items-stretch border rounded-[3px] font-mono text-[11px] sm:text-xs font-medium uppercase tracking-[0.08em] transition-colors duration-200 ${v.wrap} ${className}`}
+      className={`group inline-flex items-center gap-3 rounded-full border px-6 py-3 font-mono text-[11px] uppercase tracking-[0.18em] transition-all duration-300 ${styles} ${className}`}
     >
-      <span className="flex items-center px-4 sm:px-5 py-3 leading-none whitespace-nowrap">
-        {label}
-      </span>
-      <span
-        className={`flex w-11 items-center justify-center border-s transition-colors duration-200 ${v.divider}`}
-      >
-        <ArrowUpRight
-          className={`h-4 w-4 arrow-nudge ${isRTL ? "-scale-x-100" : ""}`}
-          strokeWidth={1.75}
-        />
-      </span>
+      <span>{label}</span>
+      <ArrowUpRight
+        className={`h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+          isRTL ? "-scale-x-100" : ""
+        }`}
+        strokeWidth={1.5}
+      />
     </span>
   );
 

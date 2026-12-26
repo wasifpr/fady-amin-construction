@@ -2,13 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  Check,
-  Copy,
-  MessageCircle,
-  X,
-} from "lucide-react";
+import { ArrowUpRight, Check, Copy, MessageCircle, X } from "lucide-react";
 import { siteConfig, type Locale } from "@/data/siteConfig";
 import { useLanguage } from "@/context/LanguageContext";
 import { useWhatsApp } from "@/context/WhatsAppContext";
@@ -58,7 +52,9 @@ export function buildWhatsAppMessage({
     lines.push("I would like to inquire about the following service(s):");
     selectedServices.forEach((s) => lines.push(`• ${s}`));
   } else {
-    lines.push("I would like to inquire about your construction & finishing services.");
+    lines.push(
+      "I would like to inquire about your construction & finishing services."
+    );
   }
   if (selectedType) lines.push(`Project Type: ${selectedType}`);
   if (location?.trim()) lines.push(`Location: ${location.trim()}`);
@@ -72,8 +68,9 @@ export function getWhatsAppUrl(message: string): string {
 }
 
 /**
- * Floating bottom WhatsApp launcher + Interactive Automated Message Builder Modal.
- * Styled in Structure Engineering's light architectural aesthetic (#F5F5F5 / #FFFFFF / #B9B36D / #000).
+ * Refined Minimal Floating WhatsApp Launcher & Automated Inquiry Modal
+ * Harmonized with the warm limestone (#F4F1EA), ivory (#FBF9F4), obsidian (#171614),
+ * and antique bronze (#9E834E) design language.
  */
 export function WhatsAppWidget() {
   const { t, locale, isRTL } = useLanguage();
@@ -89,19 +86,13 @@ export function WhatsAppWidget() {
   const [notes, setNotes] = useState("");
   const [copied, setCopied] = useState(false);
 
-  // Sync preselected service or project note whenever modal opens
   useEffect(() => {
     if (isOpen) {
-      if (initialServiceIds.length > 0) {
-        setSelectedServices(initialServiceIds);
-      }
-      if (initialNote) {
-        setNotes(initialNote);
-      }
+      if (initialServiceIds.length > 0) setSelectedServices(initialServiceIds);
+      if (initialNote) setNotes(initialNote);
     }
   }, [isOpen, initialServiceIds, initialNote]);
 
-  // Lock body scroll & handle Escape
   useEffect(() => {
     if (!isOpen) return;
     document.body.style.overflow = "hidden";
@@ -142,7 +133,7 @@ export function WhatsAppWidget() {
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Fallback ignored
+      // Ignore clipboard failures
     }
   };
 
@@ -150,78 +141,67 @@ export function WhatsAppWidget() {
 
   return (
     <>
-      {/* Floating Architectural WhatsApp Trigger Button */}
+      {/* Subtle Refined Floating Pill Launcher */}
       <button
         type="button"
         onClick={() => openBuilder()}
         aria-label={t(wb.eyebrow)}
-        className="group fixed bottom-5 end-5 z-40 inline-flex items-stretch rounded-[3px] border border-black bg-black text-white shadow-[0_12px_32px_rgba(0,0,0,0.22)] transition-all duration-200 hover:bg-brand-gold hover:text-black hover:-translate-y-0.5"
+        className="group fixed bottom-6 end-6 z-40 inline-flex items-center gap-2.5 rounded-full border border-brand-ink/20 bg-brand-ink px-5 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-brand-canvas shadow-[0_14px_36px_rgba(23,22,20,0.2)] transition-all duration-300 hover:bg-brand-bronze hover:border-brand-bronze hover:-translate-y-0.5"
       >
-        <span className="flex items-center gap-2 px-4 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.08em]">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-gold opacity-75 group-hover:bg-black" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-gold group-hover:bg-black" />
-          </span>
-          <MessageCircle className="h-4 w-4" strokeWidth={1.9} />
-          <span className="hidden sm:inline">{t(wb.fabLabel)}</span>
-        </span>
+        <span className="h-1.5 w-1.5 rounded-full bg-brand-bronzeLight group-hover:bg-brand-canvas" />
+        <MessageCircle className="h-3.5 w-3.5" strokeWidth={1.6} />
+        <span className="hidden sm:inline">{t(wb.fabLabel)}</span>
       </button>
 
-      {/* Automated WhatsApp Message Builder Modal */}
+      {/* Automated Inquiry Modal */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.25 }}
             role="dialog"
             aria-modal="true"
             aria-label={t(wb.eyebrow)}
             onClick={closeBuilder}
-            className="fixed inset-0 z-[110] flex items-end sm:items-center justify-center bg-black/65 p-0 sm:p-6 backdrop-blur-sm"
+            className="fixed inset-0 z-[110] flex items-end sm:items-center justify-center bg-brand-ink/60 p-0 sm:p-6 backdrop-blur-sm"
           >
             <motion.div
-              initial={{ opacity: 0, y: 28, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 24, scale: 0.98 }}
-              transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 20 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[92svh] w-full max-w-3xl flex-col overflow-hidden rounded-t-[8px] sm:rounded-[6px] border border-black/15 bg-brand-canvas text-black shadow-2xl"
+              className="relative flex max-h-[92svh] w-full max-w-2xl flex-col overflow-hidden bg-brand-paper text-brand-ink border border-brand-ink/15 shadow-2xl"
             >
-              {/* Modal Header */}
-              <div className="flex items-start justify-between gap-4 border-b border-black/10 bg-brand-white px-5 sm:px-7 py-5">
+              {/* Header */}
+              <div className="flex items-start justify-between gap-4 border-b border-brand-ink/12 px-6 sm:px-8 py-6">
                 <div>
-                  <span className="inline-flex items-center gap-2 rounded-[3px] bg-brand-goldSoft px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-black">
-                    <MessageCircle className="h-3 w-3" />
+                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-brand-bronze">
                     {t(wb.eyebrow)}
-                  </span>
-                  <h2 className="mt-2 font-display text-xl sm:text-2xl font-medium tracking-tight text-black">
+                  </p>
+                  <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-light text-brand-ink">
                     {t(wb.heading)}
                   </h2>
-                  <p className="mt-1 text-xs sm:text-sm text-brand-muted">
-                    {t(wb.subtext)}
-                  </p>
                 </div>
-
                 <button
                   type="button"
                   onClick={closeBuilder}
                   aria-label="Close"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border border-black/15 bg-white text-black transition-colors hover:bg-black hover:text-white"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-brand-ink/20 text-brand-ink hover:bg-brand-ink hover:text-brand-canvas transition-colors"
                 >
-                  <X className="h-4 w-4" />
+                  <X className="h-4 w-4" strokeWidth={1.5} />
                 </button>
               </div>
 
               {/* Scrollable Body */}
-              <div className="flex-1 overflow-y-auto px-5 sm:px-7 py-5 space-y-6">
-                {/* Step 1: Multi-select Services */}
+              <div className="flex-1 overflow-y-auto px-6 sm:px-8 py-6 space-y-6">
                 <div>
-                  <p className="mb-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-black">
+                  <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-muted">
                     {t(wb.stepServices)}
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div className="flex flex-wrap gap-2">
                     {wb.services.map((service) => {
                       const active = selectedServices.includes(service.id);
                       return (
@@ -230,31 +210,24 @@ export function WhatsAppWidget() {
                           type="button"
                           onClick={() => toggleService(service.id)}
                           aria-pressed={active}
-                          className={`flex items-center justify-between gap-2 rounded-[3px] border px-3.5 py-2.5 text-start text-xs sm:text-[13px] font-medium transition-colors duration-150 ${
+                          className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs transition-all ${
                             active
-                              ? "border-black bg-black text-white"
-                              : "border-black/15 bg-white text-black hover:border-black"
+                              ? "border-brand-ink bg-brand-ink text-brand-canvas"
+                              : "border-brand-ink/20 bg-transparent text-brand-ink hover:border-brand-ink"
                           }`}
                         >
+                          {active && (
+                            <Check className="h-3 w-3 text-brand-bronzeLight" />
+                          )}
                           <span>{t(service.label)}</span>
-                          <span
-                            className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[2px] border ${
-                              active
-                                ? "border-brand-gold bg-brand-gold text-black"
-                                : "border-black/25 bg-transparent"
-                            }`}
-                          >
-                            {active && <Check className="h-3 w-3" strokeWidth={3} />}
-                          </span>
                         </button>
                       );
                     })}
                   </div>
                 </div>
 
-                {/* Step 2: Project Type */}
                 <div>
-                  <p className="mb-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-black">
+                  <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-muted">
                     {t(wb.stepType)}
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -270,10 +243,10 @@ export function WhatsAppWidget() {
                             )
                           }
                           aria-pressed={active}
-                          className={`rounded-[3px] border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors ${
+                          className={`rounded-full border px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-all ${
                             active
-                              ? "border-black bg-brand-gold text-black font-medium"
-                              : "border-black/15 bg-white text-black hover:border-black"
+                              ? "border-brand-bronze bg-brand-bronzeSoft text-brand-ink"
+                              : "border-brand-ink/15 text-brand-muted hover:border-brand-ink hover:text-brand-ink"
                           }`}
                         >
                           {t(type.label)}
@@ -283,50 +256,44 @@ export function WhatsAppWidget() {
                   </div>
                 </div>
 
-                {/* Step 3: Optional Quick Details */}
-                <div>
-                  <p className="mb-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-black">
-                    {t(wb.stepDetails)}
-                  </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <input
-                      type="text"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder={t(wb.namePlaceholder)}
-                      className="rounded-[3px] border border-black/15 bg-white px-3.5 py-2.5 text-sm text-black placeholder:text-brand-muted/75 focus:border-black focus:outline-none"
-                    />
-                    <input
-                      type="text"
-                      value={location}
-                      onChange={(e) => setLocation(e.target.value)}
-                      placeholder={t(wb.locationPlaceholder)}
-                      className="rounded-[3px] border border-black/15 bg-white px-3.5 py-2.5 text-sm text-black placeholder:text-brand-muted/75 focus:border-black focus:outline-none"
-                    />
-                  </div>
-                  <textarea
-                    rows={2}
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    placeholder={t(wb.notesPlaceholder)}
-                    className="mt-2.5 w-full rounded-[3px] border border-black/15 bg-white px-3.5 py-2.5 text-sm text-black placeholder:text-brand-muted/75 focus:border-black focus:outline-none resize-none"
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <input
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder={t(wb.namePlaceholder)}
+                    className="border-b border-brand-ink/20 bg-transparent py-2.5 text-sm text-brand-ink placeholder:text-brand-muted/70 focus:border-brand-ink focus:outline-none"
+                  />
+                  <input
+                    type="text"
+                    value={location}
+                    onChange={(e) => setLocation(e.target.value)}
+                    placeholder={t(wb.locationPlaceholder)}
+                    className="border-b border-brand-ink/20 bg-transparent py-2.5 text-sm text-brand-ink placeholder:text-brand-muted/70 focus:border-brand-ink focus:outline-none"
                   />
                 </div>
 
-                {/* Live Ready-to-Send Preview */}
-                <div className="rounded-[4px] border border-black/15 bg-white p-4">
+                <textarea
+                  rows={2}
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  placeholder={t(wb.notesPlaceholder)}
+                  className="w-full border-b border-brand-ink/20 bg-transparent py-2.5 text-sm text-brand-ink placeholder:text-brand-muted/70 focus:border-brand-ink focus:outline-none resize-none"
+                />
+
+                <div className="border-t border-brand-ink/12 pt-5">
                   <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-brand-muted">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-bronze">
                       {t(wb.previewLabel)}
                     </span>
                     <button
                       type="button"
                       onClick={handleCopy}
-                      className="inline-flex items-center gap-1.5 rounded-[2px] border border-black/15 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-black hover:bg-black hover:text-white transition-colors"
+                      className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-brand-ink hover:text-brand-bronze"
                     >
                       {copied ? (
                         <>
-                          <Check className="h-3 w-3 text-brand-goldDark" />
+                          <Check className="h-3 w-3 text-brand-bronze" />
                           <span>{t(wb.copiedButton)}</span>
                         </>
                       ) : (
@@ -337,14 +304,14 @@ export function WhatsAppWidget() {
                       )}
                     </button>
                   </div>
-                  <pre className="whitespace-pre-wrap font-sans text-xs sm:text-[13px] leading-relaxed text-black/90">
+                  <pre className="whitespace-pre-wrap font-sans text-xs sm:text-[13px] leading-[1.7] text-brand-ink/80">
                     {draftMessage}
                   </pre>
                 </div>
               </div>
 
-              {/* Sticky Modal Footer */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-t border-black/10 bg-brand-white px-5 sm:px-7 py-4">
+              {/* Footer */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-t border-brand-ink/12 bg-brand-canvas px-6 sm:px-8 py-4">
                 <span
                   dir="ltr"
                   className="font-mono text-[11px] text-brand-muted text-center sm:text-start"
@@ -356,19 +323,13 @@ export function WhatsAppWidget() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-stretch justify-center rounded-[3px] border border-black bg-black text-white font-mono text-xs font-medium uppercase tracking-[0.08em] transition-colors hover:bg-brand-gold hover:text-black"
+                  className="group inline-flex items-center justify-center gap-3 rounded-full bg-brand-ink px-7 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-brand-canvas transition-colors hover:bg-brand-bronze"
                 >
-                  <span className="flex items-center gap-2 px-5 py-3">
-                    <MessageCircle className="h-4 w-4 text-brand-gold group-hover:text-black" />
-                    <span>{t(wb.sendButton)}</span>
-                  </span>
-                  <span className="flex w-10 items-center justify-center border-s border-white/20 group-hover:border-black/20">
-                    <ArrowUpRight
-                      className={`h-4 w-4 arrow-nudge ${
-                        isRTL ? "-scale-x-100" : ""
-                      }`}
-                    />
-                  </span>
+                  <span>{t(wb.sendButton)}</span>
+                  <ArrowUpRight
+                    className={`h-4 w-4 ${isRTL ? "-scale-x-100" : ""}`}
+                    strokeWidth={1.5}
+                  />
                 </a>
               </div>
             </motion.div>

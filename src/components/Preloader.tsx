@@ -6,18 +6,8 @@ import { siteConfig } from "@/data/siteConfig";
 import { useLanguage } from "@/context/LanguageContext";
 import { assetPath } from "@/lib/assetPath";
 
-/**
- * Opening Curtain Preloader inspired by structureengineering.com.au:
- *  1. Crisp white canvas with giant architectural FA monogram behind.
- *  2. Compact centered stack of Fady Amin project images (scale 0.34).
- *  3. Each project photo swiftly slides downward (`cubic-bezier(0.76,0,0.24,1)`),
- *     revealing the next project while the frame scales up to fullscreen (scale 1).
- *  4. Fades out smoothly to unveil the live Hero & staggered block-heading title.
- */
-const PRELOADER_IMAGES = [
+const CURTAIN_FRAMES = [
   "/images/subcontracting/artoc-auto-club-mokattam/main.webp",
-  "/images/projects/sheikh-zayed-residence/main-optimized.webp",
-  "/images/subcontracting/zed-east-fifth-settlement/main.webp",
   "/images/projects/complete-interior-design/main.webp",
   "/images/hero/hero-optimized.webp",
 ];
@@ -26,9 +16,16 @@ interface PreloaderProps {
   onComplete?: () => void;
 }
 
+/**
+ * Architectural Drafting Opening Curtain:
+ * Luminous warm limestone (#F4F1EA) canvas with ultra-thin blueprint crosshairs,
+ * a slender centered arch portal cycling 3 monograph plates, and a rising serif
+ * wordmark reveal — minimal, serene, unmistakable.
+ */
 export function Preloader({ onComplete }: PreloaderProps) {
   const { t } = useLanguage();
-  const [phase, setPhase] = useState<"compact" | "playing" | "done">("compact");
+  const [done, setDone] = useState(false);
+  const [frameIdx, setFrameIdx] = useState(0);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -37,151 +34,144 @@ export function Preloader({ onComplete }: PreloaderProps) {
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
     if (prefersReduced) {
-      setPhase("done");
+      setDone(true);
       onComplete?.();
       return;
     }
 
     document.documentElement.style.overflow = "hidden";
-
-    // Subtle progress tick
+    const totalMs = 1950;
     const start = performance.now();
-    const totalMs = 2150;
     let rafId = 0;
+
     const tick = (now: number) => {
-      const pct = Math.min(100, Math.round(((now - start) / totalMs) * 100));
-      setProgress(pct);
-      if (pct < 100) rafId = requestAnimationFrame(tick);
+      const ratio = Math.min(1, (now - start) / totalMs);
+      setProgress(Math.round(ratio * 100));
+      if (ratio < 1) rafId = requestAnimationFrame(tick);
     };
     rafId = requestAnimationFrame(tick);
 
-    // Phase 1 -> 2: Start curtain slide sequence & expand frame to fullscreen
-    const playTimer = setTimeout(() => {
-      setPhase("playing");
-    }, 320);
-
-    // Phase 2 -> Done: Fade out preloader and reveal hero
-    const doneTimer = setTimeout(() => {
-      setPhase("done");
+    const f1 = setTimeout(() => setFrameIdx(1), 580);
+    const f2 = setTimeout(() => setFrameIdx(2), 1160);
+    const end = setTimeout(() => {
+      setDone(true);
       document.documentElement.style.overflow = "";
       onComplete?.();
-    }, 2250);
+    }, 2050);
 
     return () => {
       cancelAnimationFrame(rafId);
-      clearTimeout(playTimer);
-      clearTimeout(doneTimer);
+      clearTimeout(f1);
+      clearTimeout(f2);
+      clearTimeout(end);
       document.documentElement.style.overflow = "";
     };
   }, [onComplete]);
 
-  const handleSkip = () => {
-    setPhase("done");
+  const skip = () => {
+    setDone(true);
     document.documentElement.style.overflow = "";
     onComplete?.();
   };
 
   return (
     <AnimatePresence>
-      {phase !== "done" && (
+      {!done && (
         <motion.div
-          key="preloader"
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[120] flex items-center justify-center bg-brand-white overflow-hidden"
-          aria-label="Loading Fady Amin Construction"
+          key="atelier-preloader"
+          initial={{ clipPath: "inset(0 0 0% 0)" }}
+          exit={{ clipPath: "inset(0 0 100% 0)" }}
+          transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}
+          className="fixed inset-0 z-[120] flex flex-col items-center justify-between bg-brand-canvas text-brand-ink p-6 sm:p-10 overflow-hidden"
+          aria-label="Loading Fady Amin"
         >
-          {/* Giant subtle architectural FA watermark behind photo stack */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none select-none absolute inset-0 flex items-center justify-center"
-          >
-            <span className="font-sans text-[42vw] sm:text-[36vw] font-bold leading-none tracking-[-0.06em] text-brand-canvas">
-              FA
-            </span>
-          </div>
-
-          {/* Top Bar: Minimal mono label & percentage counter */}
-          <div className="absolute top-0 inset-x-0 flex items-center justify-between px-5 sm:px-8 py-5 font-mono text-[11px] uppercase tracking-[0.14em] text-brand-black z-20">
-            <span className="flex items-center gap-2.5">
-              <span className="h-2 w-2 rounded-full bg-brand-gold" />
-              <span>{t(siteConfig.brand.name)}</span>
-            </span>
-            <div className="flex items-center gap-4">
-              <span className="tabular-nums font-semibold">
-                {String(progress).padStart(3, "0")}%
-              </span>
-              <button
-                type="button"
-                onClick={handleSkip}
-                className="border border-brand-black/25 rounded-[3px] px-2.5 py-1 text-[10px] hover:bg-brand-black hover:text-brand-white transition-colors"
-              >
-                SKIP
-              </button>
-            </div>
-          </div>
-
-          {/* Bottom thin architectural progress bar */}
-          <div className="absolute bottom-0 inset-x-0 h-[3px] bg-brand-stone z-20">
-            <div
-              className="h-full bg-brand-black transition-all duration-100 ease-linear"
-              style={{ width: `${progress}%` }}
-            />
-          </div>
-
-          {/* Centered Scaling Photo Stack (exact Structure Engineering motion) */}
+          {/* Animated blueprint crosshair drafting lines */}
           <motion.div
-            initial={{ scale: 0.34, borderRadius: "10px" }}
-            animate={
-              phase === "playing"
-                ? { scale: 1, borderRadius: "0px" }
-                : { scale: 0.34, borderRadius: "10px" }
-            }
-            transition={{
-              duration: 1.35,
-              delay: 0.25,
-              ease: [0.66, 0, 0.34, 1],
-            }}
-            className="relative h-full w-full overflow-hidden bg-brand-black shadow-2xl"
-          >
-            {PRELOADER_IMAGES.map((src, idx) => {
-              const isTop = idx < PRELOADER_IMAGES.length - 1;
-              const zIndex = PRELOADER_IMAGES.length - idx;
-              return (
-                <div
-                  key={src}
-                  style={{
-                    zIndex,
-                    animationDelay: `${idx * 0.28 + 0.08}s`,
-                  }}
-                  className={`absolute inset-0 h-full w-full overflow-hidden bg-brand-black ${
-                    phase === "playing" && isTop ? "preloader-slide-anim" : ""
-                  }`}
-                >
-                  <img
-                    src={assetPath(src)}
-                    alt=""
-                    className="h-full w-full object-cover object-center"
-                    fetchPriority={idx === 0 || idx === PRELOADER_IMAGES.length - 1 ? "high" : "auto"}
-                  />
-                  {/* Soft architectural darkening layer fading in as stack opens */}
-                  <div
-                    className={`absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent transition-opacity duration-500 ${
-                      phase === "playing" ? "opacity-100" : "opacity-0"
-                    }`}
-                  />
-                </div>
-              );
-            })}
-          </motion.div>
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 inset-x-0 h-px bg-brand-ink/10 origin-left"
+          />
+          <motion.div
+            initial={{ scaleY: 0 }}
+            animate={{ scaleY: 1 }}
+            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-brand-ink/10 origin-top"
+          />
 
-          {/* Bottom-left subtle caption while compact */}
-          {phase === "compact" && (
-            <div className="absolute bottom-6 start-5 sm:start-8 font-mono text-[10px] uppercase tracking-[0.16em] text-brand-muted z-20">
-              {t(siteConfig.brand.tagline)} — {t(siteConfig.contact.city)}
+          {/* Top drafting bar */}
+          <div className="relative z-10 flex w-full max-w-[1440px] items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-brand-muted">
+            <span>{t(siteConfig.contact.city)}</span>
+            <button
+              type="button"
+              onClick={skip}
+              className="ink-link text-brand-ink hover:text-brand-bronze transition-colors"
+            >
+              Skip
+            </button>
+          </div>
+
+          {/* Centerpiece: Slender Arch Portal + Sculpted Serif Wordmark */}
+          <div className="relative z-10 flex flex-col items-center gap-7">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="relative h-48 w-36 sm:h-60 sm:w-44 overflow-hidden portal-arch border border-brand-ink/15 bg-brand-stone"
+            >
+              {CURTAIN_FRAMES.map((src, i) => (
+                <motion.img
+                  key={src}
+                  src={assetPath(src)}
+                  alt=""
+                  initial={false}
+                  animate={{
+                    opacity: frameIdx === i ? 1 : 0,
+                    scale: frameIdx === i ? 1 : 1.08,
+                  }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              ))}
+            </motion.div>
+
+            <div className="overflow-hidden text-center">
+              <motion.p
+                initial={{ y: "100%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+                className="font-serif text-3xl sm:text-5xl font-light tracking-[-0.02em] text-brand-ink"
+              >
+                {t(siteConfig.brand.name)}
+              </motion.p>
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.5, delay: 0.4 }}
+                className="mt-2 font-mono text-[10px] uppercase tracking-[0.26em] text-brand-bronze"
+              >
+                {t(siteConfig.brand.tagline)}
+              </motion.p>
             </div>
-          )}
+          </div>
+
+          {/* Bottom hairline elevation counter */}
+          <div className="relative z-10 w-full max-w-[1440px] space-y-2.5">
+            <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-brand-muted">
+              <span>EST. CAIRO</span>
+              <span className="tabular-nums text-brand-ink">
+                {String(progress).padStart(3, "0")} %
+              </span>
+            </div>
+            <div className="h-px w-full bg-brand-ink/10 overflow-hidden">
+              <div
+                className="h-full bg-brand-bronze transition-all duration-75 ease-linear"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>
