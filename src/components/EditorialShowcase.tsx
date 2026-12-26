@@ -66,7 +66,7 @@ export function EditorialShowcase() {
             </div>
           </motion.div>
 
-          {/* Two curated, refined, smaller photographic plates */}
+          {/* Two curated, refined, warm limestone editorial plates */}
           <div className="lg:col-span-7 grid grid-cols-12 gap-6 items-end">
             <motion.div
               initial={{ opacity: 0, y: 28 }}
@@ -77,14 +77,14 @@ export function EditorialShowcase() {
             >
               <div className="overflow-hidden border border-brand-ink/12 bg-brand-paper p-2">
                 <img
-                  src={assetPath("/images/editorial/editorial-colonnade.jpg")}
-                  alt="Architectural marble colonnade and quiet daylight"
+                  src={assetPath(siteConfig.about.image)}
+                  alt="Warm sunlit alabaster interior with linen lounge and walnut table"
                   loading="lazy"
-                  className="aspect-[3/4] w-full object-cover transition-transform duration-1000 hover:scale-[1.04]"
+                  className="aspect-[3/4] w-full object-cover object-center transition-transform duration-1000 hover:scale-[1.04]"
                 />
               </div>
               <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.2em] text-brand-muted">
-                STUDY 02 / STONE &amp; FORM
+                STUDY 02 / LIGHT &amp; LINEN
               </p>
             </motion.div>
 
@@ -97,16 +97,16 @@ export function EditorialShowcase() {
             >
               <div className="overflow-hidden border border-brand-ink/12 bg-brand-paper p-2">
                 <img
-                  src={assetPath(siteConfig.about.image)}
-                  alt={t(siteConfig.brand.fullTitle)}
+                  src={assetPath("/images/editorial/editorial-materials.jpg")}
+                  alt="Natural honed Egyptian travertine and cream marble veining"
                   loading="lazy"
                   className="aspect-[16/10] w-full object-cover transition-transform duration-1000 hover:scale-[1.04]"
                 />
               </div>
               <p className="mt-2 font-mono text-[9px] uppercase tracking-[0.2em] text-brand-muted">
                 {locale === "ar"
-                  ? "فادي أمين — القاهرة، مصر"
-                  : "ATELIER / MOKATTAM, CAIRO"}
+                  ? "فادي أمين — خامات طبيعية منتقاة"
+                  : "STUDY 03 / TRAVERTINE & VEIN"}
               </p>
             </motion.div>
           </div>
