@@ -79,7 +79,7 @@ export function ProjectDetailView({
       <section className="relative bg-brand-canvas text-brand-ink atelier-rails border-b border-brand-ink/10 pt-32 sm:pt-36 pb-12 sm:pb-16">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <Link
-            href="/#projects"
+            href="/archive/"
             className="ink-link gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-muted hover:text-brand-ink mb-10"
           >
             {isRTL ? (

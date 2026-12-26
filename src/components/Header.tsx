@@ -54,20 +54,35 @@ export function Header() {
           </span>
         </Link>
 
-        {/* Quiet Center Navigation */}
+        {/* Quiet Center Navigation — Portfolio Archive tucked cleanly at /archive/ */}
         <nav
           aria-label="Primary Navigation"
           className="hidden lg:flex items-center gap-9"
         >
-          {siteConfig.navigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="ink-link font-mono text-[11px] uppercase tracking-[0.18em] text-brand-ink/80 hover:text-brand-ink transition-colors"
-            >
-              {t(item.label)}
-            </Link>
-          ))}
+          <Link
+            href="/#services"
+            className="ink-link font-mono text-[11px] uppercase tracking-[0.18em] text-brand-ink/80 hover:text-brand-ink transition-colors"
+          >
+            {locale === "ar" ? "خدماتنا" : "Disciplines"}
+          </Link>
+          <Link
+            href="/#about"
+            className="ink-link font-mono text-[11px] uppercase tracking-[0.18em] text-brand-ink/80 hover:text-brand-ink transition-colors"
+          >
+            {locale === "ar" ? "عن المكتب" : "Atelier"}
+          </Link>
+          <Link
+            href="/archive/"
+            className="ink-link font-mono text-[11px] uppercase tracking-[0.18em] text-brand-ink/80 hover:text-brand-ink transition-colors"
+          >
+            {locale === "ar" ? "الأرشيف" : "Archive"}
+          </Link>
+          <Link
+            href="/#contact"
+            className="ink-link font-mono text-[11px] uppercase tracking-[0.18em] text-brand-ink/80 hover:text-brand-ink transition-colors"
+          >
+            {locale === "ar" ? "تواصل معنا" : "Contact"}
+          </Link>
         </nav>
 
         {/* Minimal Right Actions */}
@@ -113,14 +128,19 @@ export function Header() {
             className="fixed inset-0 z-[-1] flex flex-col justify-between bg-brand-canvas px-6 pt-28 pb-10 lg:hidden overflow-y-auto"
           >
             <nav className="flex flex-col divide-y divide-brand-ink/10 border-t border-b border-brand-ink/10">
-              {siteConfig.navigation.map((item, idx) => (
+              {[
+                { href: "/#services", en: "Disciplines", ar: "خدماتنا" },
+                { href: "/#about", en: "Atelier", ar: "عن المكتب" },
+                { href: "/archive/", en: "Private Archive", ar: "الأرشيف الخاص" },
+                { href: "/#contact", en: "Contact", ar: "تواصل معنا" },
+              ].map((item, idx) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
                   className="flex items-baseline justify-between py-5 font-serif text-4xl font-light text-brand-ink hover:text-brand-bronze transition-colors"
                 >
-                  <span>{t(item.label)}</span>
+                  <span>{locale === "ar" ? item.ar : item.en}</span>
                   <span className="font-mono text-[10px] tracking-[0.2em] text-brand-bronze">
                     0{idx + 1}
                   </span>

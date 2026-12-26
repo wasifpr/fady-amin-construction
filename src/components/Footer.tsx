@@ -45,15 +45,30 @@ export function Footer() {
               {locale === "ar" ? "الأقسام" : "INDEX"}
             </p>
             <nav className="flex flex-col gap-2.5">
-              {siteConfig.navigation.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="w-fit ink-link font-mono text-[11px] uppercase tracking-[0.16em] text-brand-canvas/75 hover:text-brand-canvas"
-                >
-                  {t(item.label)}
-                </Link>
-              ))}
+              <Link
+                href="/#services"
+                className="w-fit ink-link font-mono text-[11px] uppercase tracking-[0.16em] text-brand-canvas/75 hover:text-brand-canvas"
+              >
+                {locale === "ar" ? "خدماتنا" : "Disciplines"}
+              </Link>
+              <Link
+                href="/#about"
+                className="w-fit ink-link font-mono text-[11px] uppercase tracking-[0.16em] text-brand-canvas/75 hover:text-brand-canvas"
+              >
+                {locale === "ar" ? "عن المكتب" : "Atelier"}
+              </Link>
+              <Link
+                href="/archive/"
+                className="w-fit ink-link font-mono text-[11px] uppercase tracking-[0.16em] text-brand-canvas/75 hover:text-brand-canvas"
+              >
+                {locale === "ar" ? "الأرشيف الخاص" : "Private Archive"}
+              </Link>
+              <Link
+                href="/#contact"
+                className="w-fit ink-link font-mono text-[11px] uppercase tracking-[0.16em] text-brand-canvas/75 hover:text-brand-canvas"
+              >
+                {locale === "ar" ? "تواصل معنا" : "Contact"}
+              </Link>
             </nav>
           </div>
 
