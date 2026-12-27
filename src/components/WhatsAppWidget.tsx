@@ -69,8 +69,8 @@ export function getWhatsAppUrl(message: string): string {
 
 /**
  * Refined Minimal Floating WhatsApp Launcher & Automated Inquiry Modal
- * Harmonized with the warm limestone (#F4F1EA), ivory (#FBF9F4), obsidian (#171614),
- * and antique bronze (#9E834E) design language.
+ * Harmonized with the pure black (#0A0A0A / #111110), gold (#C9A962),
+ * warm white (#F5F3EE), and grey (#9A9A95) palette.
  */
 export function WhatsAppWidget() {
   const { t, locale, isRTL } = useLanguage();
@@ -146,9 +146,9 @@ export function WhatsAppWidget() {
         type="button"
         onClick={() => openBuilder()}
         aria-label={t(wb.eyebrow)}
-        className="group fixed bottom-6 end-6 z-40 inline-flex items-center gap-2.5 rounded-full border border-brand-ink/20 bg-brand-ink px-5 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-brand-canvas shadow-[0_14px_36px_rgba(23,22,20,0.2)] transition-all duration-300 hover:bg-brand-bronze hover:border-brand-bronze hover:-translate-y-0.5"
+        className="group fixed bottom-6 end-6 z-40 inline-flex items-center gap-2.5 rounded-full border border-[#C9A962]/60 bg-[#0A0A0A] px-5 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#C9A962] shadow-[0_14px_36px_rgba(0,0,0,0.55)] transition-all duration-300 hover:bg-[#C9A962] hover:text-[#0A0A0A] hover:-translate-y-0.5"
       >
-        <span className="h-1.5 w-1.5 rounded-full bg-brand-bronzeLight group-hover:bg-brand-canvas" />
+        <span className="h-1.5 w-1.5 rounded-full bg-[#C9A962] group-hover:bg-[#0A0A0A]" />
         <MessageCircle className="h-3.5 w-3.5" strokeWidth={1.6} />
         <span className="hidden sm:inline">{t(wb.fabLabel)}</span>
       </button>
@@ -165,7 +165,7 @@ export function WhatsAppWidget() {
             aria-modal="true"
             aria-label={t(wb.eyebrow)}
             onClick={closeBuilder}
-            className="fixed inset-0 z-[110] flex items-end sm:items-center justify-center bg-brand-ink/60 p-0 sm:p-6 backdrop-blur-sm"
+            className="fixed inset-0 z-[110] flex items-end sm:items-center justify-center bg-black/80 p-0 sm:p-6 backdrop-blur-sm"
           >
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -173,7 +173,7 @@ export function WhatsAppWidget() {
               exit={{ opacity: 0, y: 20 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[92svh] w-full max-w-2xl flex-col overflow-hidden bg-brand-paper text-brand-ink border border-brand-ink/15 shadow-2xl"
+              className="relative flex max-h-[92svh] w-full max-w-2xl flex-col overflow-hidden bg-[#111110] text-[#F5F3EE] border border-white/15 shadow-2xl"
             >
               {/* Header */}
               <div className="flex items-start justify-between gap-4 border-b border-brand-ink/12 px-6 sm:px-8 py-6">
@@ -189,7 +189,7 @@ export function WhatsAppWidget() {
                   type="button"
                   onClick={closeBuilder}
                   aria-label="Close"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-brand-ink/20 text-brand-ink hover:bg-brand-ink hover:text-brand-canvas transition-colors"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 text-[#F5F3EE] hover:border-[#C9A962] hover:bg-[#C9A962] hover:text-[#0A0A0A] transition-colors"
                 >
                   <X className="h-4 w-4" strokeWidth={1.5} />
                 </button>
@@ -210,14 +210,14 @@ export function WhatsAppWidget() {
                           type="button"
                           onClick={() => toggleService(service.id)}
                           aria-pressed={active}
-                          className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs transition-all ${
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs transition-all ${
                             active
-                              ? "border-brand-ink bg-brand-ink text-brand-canvas"
-                              : "border-brand-ink/20 bg-transparent text-brand-ink hover:border-brand-ink"
+                              ? "border-[#C9A962] bg-[#C9A962] text-[#0A0A0A] font-medium"
+                              : "border-white/20 bg-transparent text-[#F5F3EE] hover:border-[#C9A962]"
                           }`}
                         >
                           {active && (
-                            <Check className="h-3 w-3 text-brand-bronzeLight" />
+                            <Check className="h-3 w-3 text-[#0A0A0A]" strokeWidth={2.5} />
                           )}
                           <span>{t(service.label)}</span>
                         </button>
@@ -262,14 +262,14 @@ export function WhatsAppWidget() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={t(wb.namePlaceholder)}
-                    className="border-b border-brand-ink/20 bg-transparent py-2.5 text-sm text-brand-ink placeholder:text-brand-muted/70 focus:border-brand-ink focus:outline-none"
+                    className="border-b border-white/20 bg-transparent py-2.5 text-sm text-[#F5F3EE] placeholder:text-[#9A9A95]/70 focus:border-[#C9A962] focus:outline-none"
                   />
                   <input
                     type="text"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     placeholder={t(wb.locationPlaceholder)}
-                    className="border-b border-brand-ink/20 bg-transparent py-2.5 text-sm text-brand-ink placeholder:text-brand-muted/70 focus:border-brand-ink focus:outline-none"
+                    className="border-b border-white/20 bg-transparent py-2.5 text-sm text-[#F5F3EE] placeholder:text-[#9A9A95]/70 focus:border-[#C9A962] focus:outline-none"
                   />
                 </div>
 
@@ -278,7 +278,7 @@ export function WhatsAppWidget() {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder={t(wb.notesPlaceholder)}
-                  className="w-full border-b border-brand-ink/20 bg-transparent py-2.5 text-sm text-brand-ink placeholder:text-brand-muted/70 focus:border-brand-ink focus:outline-none resize-none"
+                  className="w-full border-b border-white/20 bg-transparent py-2.5 text-sm text-[#F5F3EE] placeholder:text-[#9A9A95]/70 focus:border-[#C9A962] focus:outline-none resize-none"
                 />
 
                 <div className="border-t border-brand-ink/12 pt-5">
@@ -304,7 +304,7 @@ export function WhatsAppWidget() {
                       )}
                     </button>
                   </div>
-                  <pre className="whitespace-pre-wrap font-sans text-xs sm:text-[13px] leading-[1.7] text-brand-ink/80">
+                  <pre className="whitespace-pre-wrap font-sans text-xs sm:text-[13px] leading-[1.7] text-[#F5F3EE]/85">
                     {draftMessage}
                   </pre>
                 </div>
@@ -323,7 +323,7 @@ export function WhatsAppWidget() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-center gap-3 rounded-full bg-brand-ink px-7 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-brand-canvas transition-colors hover:bg-brand-bronze"
+                  className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#C9A962] px-7 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#0A0A0A] transition-colors hover:bg-[#F5F3EE]"
                 >
                   <span>{t(wb.sendButton)}</span>
                   <ArrowUpRight

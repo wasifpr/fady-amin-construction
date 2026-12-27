@@ -51,17 +51,12 @@ export default function RootLayout({
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
         />
-        {/* Monolith & Atelier Typography:
-            - Cormorant Garamond: sculptural architectural display serif
-            - Plus Jakarta Sans: airy, ultra-clean minimal grotesk body
-            - JetBrains Mono: drafting blueprint coordinates & index numerals
-            - Amiri + Cairo: elevated Arabic editorial pairing */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="bg-brand-canvas text-brand-ink antialiased">
+      <body className="bg-[#0A0A0A] text-[#F5F3EE] antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -71,7 +66,7 @@ export default function RootLayout({
               name: "Fady Amin | Construction & Finishing",
               url: "https://fadyamin.com",
               telephone: "+201222876836",
-              email: "fady.g.amin89@gmail.com",
+              email: "Business@fadyamin.com",
               image: "https://fadyamin.com/images/editorial/luxury-villa-hero.jpg",
               address: {
                 "@type": "PostalAddress",

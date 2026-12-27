@@ -41,20 +41,20 @@ export function ProjectCard({
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-brand-ink/0 transition-colors duration-500 group-hover:bg-brand-ink/12"
+          className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/20"
         />
       </div>
 
-      <div className="mt-4 flex items-start justify-between gap-4 border-t border-brand-ink/12 pt-3.5">
+      <div className="mt-4 flex items-start justify-between gap-4 border-t border-white/12 pt-3.5">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-brand-muted">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#9A9A95]">
             {typeof index === "number" && (
-              <span className="text-brand-bronze">
+              <span className="text-[#C9A962]">
                 {String(index + 1).padStart(2, "0")}
               </span>
             )}
             <span>{t(project.location)}</span>
-            <span className="text-brand-ink/25">/</span>
+            <span className="text-white/25">/</span>
             <span>
               {project.type === "subcontracting"
                 ? t(siteConfig.ui.filterSubcontracting)
@@ -62,19 +62,19 @@ export function ProjectCard({
             </span>
           </div>
 
-          <h3 className="mt-1.5 font-serif text-2xl sm:text-[26px] font-normal leading-snug tracking-[-0.015em] text-brand-ink transition-all duration-300 group-hover:italic group-hover:text-brand-bronzeDark">
+          <h3 className="mt-1.5 font-serif text-xl sm:text-[24px] font-light leading-snug text-[#F5F3EE] transition-colors group-hover:text-[#C9A962]">
             {t(project.title)}
           </h3>
         </div>
 
         <div className="flex shrink-0 flex-col items-end gap-1 pt-0.5">
           <ArrowUpRight
-            className={`h-4 w-4 text-brand-ink/50 transition-all duration-300 group-hover:text-brand-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+            className={`h-4 w-4 text-[#9A9A95] transition-all duration-300 group-hover:text-[#C9A962] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
               isRTL ? "-scale-x-100" : ""
             }`}
             strokeWidth={1.35}
           />
-          <span className="font-mono text-[10px] text-brand-muted">
+          <span className="font-mono text-[10px] text-[#9A9A95]">
             {project.images.length}p
           </span>
         </div>

@@ -26,10 +26,10 @@ export function SplitButton({
 
   const styles =
     variant === "dark" || variant === "gold"
-      ? "border-brand-ink bg-brand-ink text-brand-canvas hover:bg-brand-bronze hover:border-brand-bronze"
+      ? "border-[#C9A962] bg-[#C9A962] text-[#0A0A0A] hover:bg-[#F5F3EE] hover:border-[#F5F3EE]"
       : variant === "light" || variant === "outlineLight"
-      ? "border-brand-canvas/80 text-brand-canvas hover:bg-brand-canvas hover:text-brand-ink"
-      : "border-brand-ink/30 text-brand-ink hover:bg-brand-ink hover:text-brand-canvas hover:border-brand-ink";
+      ? "border-white/35 text-[#F5F3EE] hover:bg-[#C9A962] hover:border-[#C9A962] hover:text-[#0A0A0A]"
+      : "border-white/25 text-[#F5F3EE] hover:bg-[#F5F3EE] hover:text-[#0A0A0A] hover:border-[#F5F3EE]";
 
   const inner = (
     <span

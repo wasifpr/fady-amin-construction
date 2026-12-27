@@ -122,12 +122,14 @@ collections:
         hint: "Main thumbnail shown on the homepage card and top banner."
 
       - name: "images"
-        label: "Photo Gallery (Multi-Image Upload)"
+        label: "Photo Gallery (Add, Remove, Reorder or Replace)"
         widget: "list"
         multiple: true
+        allow_add: true
+        allow_delete: true
         summary: "Gallery Photo"
         field: { name: "image", label: "Photo", widget: "image" }
-        hint: "Upload one or more photos to appear inside this project's lightbox gallery."
+        hint: "Click the X / trash icon next to any photo to remove it, drag to reorder, click Choose/Upload to replace an image, or Add to upload new photos."
 
       - name: "scope"
         label: "Scope of Work (Optional Bullet Lists)"

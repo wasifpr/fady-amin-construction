@@ -257,7 +257,7 @@ export function ProjectGrid() {
                       x: { type: "spring", stiffness: 260, damping: 28 },
                       y: { type: "spring", stiffness: 260, damping: 28 },
                     }}
-                    className="pointer-events-none fixed left-0 top-0 z-40 hidden lg:block h-56 w-72 overflow-hidden border border-brand-ink/15 bg-brand-stone shadow-[0_24px_60px_rgba(23,22,20,0.22)]"
+                    className="pointer-events-none fixed left-0 top-0 z-40 hidden lg:block h-56 w-72 overflow-hidden border border-white/15 bg-brand-stone shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
                   >
                     <img
                       src={assetPath(hoveredProject.coverImage)}
@@ -316,7 +316,7 @@ export function ProjectGrid() {
                     <div className="col-span-8 sm:col-span-6">
                       <h3
                         className={`font-serif text-2xl sm:text-3xl font-light text-brand-ink transition-all ${
-                          isOpen ? "italic text-brand-bronzeDark" : "group-hover:italic"
+                          isOpen ? "italic text-[#C9A962]" : "group-hover:italic group-hover:text-[#C9A962]"
                         }`}
                       >
                         {t(item.title)}

@@ -3,9 +3,7 @@
 import { useEffect, useRef } from "react";
 
 /**
- * 2D Generative Architectural Drafting Canvas:
- * Delicate rotating golden-ratio compass arcs, ticking coordinate crosshairs,
- * dimension lines, and subtle sunlit bronze dust motes reacting gently to cursor.
+ * 2D Generative Architectural Drafting Canvas — Black & Gold edition
  */
 export function Blueprint2DCanvas({ className = "" }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -64,8 +62,7 @@ export function Blueprint2DCanvas({ className = "" }: { className?: string }) {
       const cy = h * 0.5 + (mouse.y - 0.5) * 20;
       const baseR = Math.min(w, h) * 0.36;
 
-      // Subtle architectural grid ticks
-      ctx.strokeStyle = "rgba(23, 22, 20, 0.06)";
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.045)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(0, cy);
@@ -74,16 +71,13 @@ export function Blueprint2DCanvas({ className = "" }: { className?: string }) {
       ctx.lineTo(cx, h);
       ctx.stroke();
 
-      // Outer faint compass ring with degree ticks
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(t * 0.16);
-      ctx.strokeStyle = "rgba(158, 131, 78, 0.24)";
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = "rgba(201, 169, 98, 0.2)";
       ctx.beginPath();
       ctx.arc(0, 0, baseR, 0, Math.PI * 2);
       ctx.stroke();
-
       for (let i = 0; i < 48; i++) {
         const a = (i / 48) * Math.PI * 2;
         const len = i % 6 === 0 ? 11 : 5;
@@ -94,52 +88,36 @@ export function Blueprint2DCanvas({ className = "" }: { className?: string }) {
       }
       ctx.restore();
 
-      // Inner dashed architectural arc counter-rotating
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(-t * 0.28);
       ctx.setLineDash([4, 8]);
-      ctx.strokeStyle = "rgba(23, 22, 20, 0.14)";
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
       ctx.beginPath();
       ctx.arc(0, 0, baseR * 0.68, 0, Math.PI * 1.45);
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.restore();
 
-      // Sweeping antique-bronze drafting arc
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(t * 0.42);
-      ctx.strokeStyle = "rgba(158, 131, 78, 0.55)";
+      ctx.strokeStyle = "rgba(201, 169, 98, 0.55)";
       ctx.lineWidth = 1.25;
       ctx.beginPath();
       ctx.arc(0, 0, baseR * 0.84, 0, Math.PI * 0.42);
       ctx.stroke();
-      ctx.fillStyle = "rgba(158, 131, 78, 0.7)";
+      ctx.fillStyle = "rgba(223, 200, 142, 0.8)";
       ctx.beginPath();
       ctx.arc(baseR * 0.84, 0, 2.5, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
 
-      // Inscribed square + golden-ratio diagonal
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(t * 0.08);
-      const sq = baseR * 0.48;
-      ctx.strokeStyle = "rgba(23, 22, 20, 0.08)";
-      ctx.strokeRect(-sq, -sq, sq * 2, sq * 2);
-      ctx.beginPath();
-      ctx.moveTo(-sq, sq);
-      ctx.lineTo(sq, -sq);
-      ctx.stroke();
-      ctx.restore();
-
-      // Subtle floating sunlit bronze dust motes
       for (const m of motes) {
         const py = (m.y - t * m.s * 18) % 1;
         const yPos = (py < 0 ? py + 1 : py) * h;
         const xPos = m.x * w + Math.sin(t + m.x * 10) * 14;
-        ctx.fillStyle = "rgba(158, 131, 78, 0.22)";
+        ctx.fillStyle = "rgba(201, 169, 98, 0.24)";
         ctx.beginPath();
         ctx.arc(xPos, yPos, m.r, 0, Math.PI * 2);
         ctx.fill();

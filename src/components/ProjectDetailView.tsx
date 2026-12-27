@@ -146,7 +146,7 @@ export function ProjectDetailView({
                         : `Regarding a project similar to: ${t(project.title)} (${t(project.location)})`,
                   })
                 }
-                className="group inline-flex items-center gap-2 rounded-full bg-brand-ink px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-brand-canvas transition-colors hover:bg-brand-bronze"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#C9A962] px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#0A0A0A] transition-colors hover:bg-[#F5F3EE]"
               >
                 <span>{t(siteConfig.whatsappBuilder.askSimilarProject)}</span>
                 <ArrowUpRight
@@ -337,24 +337,24 @@ export function ProjectDetailView({
             aria-modal="true"
             aria-label="Image Lightbox"
             onClick={closeLightbox}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-brand-ink/96 p-4 sm:p-10 backdrop-blur-sm"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0A0A0A]/96 p-4 sm:p-10 backdrop-blur-sm"
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="absolute top-0 inset-x-0 flex items-center justify-between px-6 py-5 border-b border-brand-canvas/10 text-brand-canvas"
+              className="absolute top-0 inset-x-0 flex items-center justify-between px-6 py-5 border-b border-white/12 text-[#F5F3EE]"
             >
-              <span className="font-mono text-[11px] tracking-[0.2em] text-brand-bronzeLight">
+              <span className="font-mono text-[11px] tracking-[0.2em] text-[#C9A962]">
                 {String(lightboxIndex + 1).padStart(2, "0")} /{" "}
                 {String(project.images.length).padStart(2, "0")}
               </span>
-              <span className="hidden sm:block font-serif text-lg font-light">
+              <span className="hidden sm:block font-serif text-lg font-light text-[#F5F3EE]">
                 {t(project.title)}
               </span>
               <button
                 type="button"
                 onClick={closeLightbox}
                 aria-label="Close lightbox"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-brand-canvas/25 text-brand-canvas hover:bg-brand-canvas hover:text-brand-ink transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 text-[#F5F3EE] hover:border-[#C9A962] hover:bg-[#C9A962] hover:text-[#0A0A0A] transition-colors"
               >
                 <X className="h-4 w-4" strokeWidth={1.5} />
               </button>
@@ -367,7 +367,7 @@ export function ProjectDetailView({
                 showPrev();
               }}
               aria-label="Previous image"
-              className="absolute start-4 sm:start-8 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-brand-canvas/25 text-brand-canvas hover:bg-brand-canvas hover:text-brand-ink transition-colors"
+              className="absolute start-4 sm:start-8 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-[#F5F3EE] hover:border-[#C9A962] hover:bg-[#C9A962] hover:text-[#0A0A0A] transition-colors"
             >
               {isRTL ? (
                 <ChevronRight className="h-5 w-5" strokeWidth={1.4} />
@@ -394,7 +394,7 @@ export function ProjectDetailView({
                 showNext();
               }}
               aria-label="Next image"
-              className="absolute end-4 sm:end-8 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-brand-canvas/25 text-brand-canvas hover:bg-brand-canvas hover:text-brand-ink transition-colors"
+              className="absolute end-4 sm:end-8 z-10 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-[#F5F3EE] hover:border-[#C9A962] hover:bg-[#C9A962] hover:text-[#0A0A0A] transition-colors"
             >
               {isRTL ? (
                 <ChevronLeft className="h-5 w-5" strokeWidth={1.4} />

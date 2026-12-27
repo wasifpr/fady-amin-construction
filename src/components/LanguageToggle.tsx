@@ -15,8 +15,8 @@ export function LanguageToggle({
 
   const styles =
     variant === "dark"
-      ? "text-brand-canvas/80 hover:text-brand-bronzeLight"
-      : "text-brand-ink hover:text-brand-bronze";
+      ? "text-[#F5F3EE]/85 hover:text-[#C9A962]"
+      : "text-[#F5F3EE] hover:text-[#C9A962]";
 
   return (
     <button

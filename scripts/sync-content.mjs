@@ -169,7 +169,7 @@ const waDigits =
 const email = (
   general.contact?.email ||
   labels.contact?.email ||
-  "fady.g.amin89@gmail.com"
+  "Business@fadyamin.com"
 )
   .toString()
   .trim();

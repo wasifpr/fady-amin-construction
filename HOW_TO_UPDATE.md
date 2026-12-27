@@ -34,11 +34,18 @@ Your website has a built-in **Visual Admin Panel** powered by **Sveltia CMS** �
 
 ---
 
-## 3. How to Replace or Upload Photos
+## 3. How to Add, Remove, Reorder, or Replace Project Gallery Photos
 
-1. Open any project (or **Site Settings & Contact Info** for the Hero / About photo).
-2. Drag and drop your new photo directly onto the image box (or click **Choose an image**).
-3. Click **Publish**.
+1. Open **https://fadyamin.com/admin/** and click **Projects & Subcontracting**.
+2. Click any project (for example, *Artoc Auto Club* or *St. Anba Mousa Church*).
+3. Scroll to **Photo Gallery (Add, Remove, Reorder or Replace)**:
+   - **Remove unnecessary photos:** Click the **✕ / trash icon** beside any photo you don't want.
+   - **Replace a photo:** Click **Replace / Choose an image** and drop the new file.
+   - **Add new photos:** Click **Add Gallery Photo** and upload one or multiple images.
+   - **Reorder photos:** Drag the photo rows up or down to put the best shots first.
+4. Click **Publish** — the updated gallery goes live automatically on `fadyamin.com` in ~60 seconds.
+
+*(You can also change the **Cover Image** or Hero image the same way from `/admin/`.)*
 
 ---
 

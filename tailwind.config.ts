@@ -9,27 +9,28 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // "Monolith & Atelier" — Sun-drenched limestone & warm antique bronze palette
+        // Strict Luxury Palette: Pure Black background + Gold, White, and Grey text ONLY
         brand: {
-          canvas: "#F4F1EA", // Warm architectural limestone alabaster
-          paper: "#FBF9F4", // Crisp sunlit ivory surface
-          white: "#FBF9F4",
-          stone: "#E8E3D8", // Soft travertine / plaster band
-          ink: "#171614", // Deep warm obsidian ink
-          black: "#171614",
-          charcoal: "#1E1D1A",
-          muted: "#656159", // High-contrast warm stone taupe
-          grey: "#CFCAC0",
-          line: "rgba(23, 22, 20, 0.14)", // Hairline blueprint drafting rules
-          bronze: "#9E834E", // Burnished Egyptian sandstone / antique bronze accent
-          bronzeLight: "#C7B284",
-          bronzeSoft: "#EFE9DC",
-          // Legacy semantic aliases harmonized cleanly to bronze/stone
-          gold: "#9E834E",
-          goldDark: "#7C6539",
-          goldSoft: "#EFE9DC",
-          amber: "#9E834E",
-          amberHover: "#7C6539",
+          canvas: "#0A0A0A", // Primary black background
+          paper: "#111110", // Subtle elevated obsidian band
+          white: "#F5F3EE", // Crisp warm white ink
+          stone: "#151513", // Secondary charcoal surface
+          ink: "#F5F3EE", // Primary text (warm white on black)
+          black: "#0A0A0A",
+          charcoal: "#161614",
+          muted: "#9A9A95", // Accessible secondary grey text
+          grey: "#7A7A75", // Subtle index / coordinate grey
+          line: "rgba(255, 255, 255, 0.12)", // Hairline architectural divider
+          bronze: "#C9A962", // Signature luxury gold accent
+          bronzeLight: "#DFC88E", // Soft highlight gold
+          bronzeDark: "#A88B48", // Deep gold
+          bronzeSoft: "rgba(201, 169, 98, 0.12)",
+          // Legacy aliases mapped strictly to gold/white/grey/black
+          gold: "#C9A962",
+          goldDark: "#A88B48",
+          goldSoft: "rgba(201, 169, 98, 0.14)",
+          amber: "#C9A962",
+          amberHover: "#DFC88E",
         },
       },
       fontFamily: {
@@ -61,16 +62,10 @@ const config: Config = {
         arabic: ["var(--font-arabic)", "Cairo", "Tahoma", "sans-serif"],
         arabicSerif: [
           "var(--font-arabic-serif)",
-          "Amiri",
           "Cairo",
-          "Georgia",
-          "serif",
+          "Amiri",
+          "sans-serif",
         ],
-      },
-      letterSpacing: {
-        editorial: "-0.03em",
-        architect: "0.18em",
-        micro: "0.22em",
       },
     },
   },

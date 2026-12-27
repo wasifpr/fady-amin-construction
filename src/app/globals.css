@@ -3,55 +3,78 @@
 @tailwind utilities;
 
 :root {
-  --color-canvas: #f4f1ea;
-  --color-paper: #fbf9f4;
-  --color-stone: #e8e3d8;
-  --color-ink: #171614;
-  --color-muted: #656159;
-  --color-bronze: #9e834e;
-  --color-line: rgba(23, 22, 20, 0.14);
+  --color-canvas: #0a0a0a;
+  --color-paper: #111110;
+  --color-stone: #151513;
+  --color-white: #f5f3ee;
+  --color-grey: #9a9a95;
+  --color-gold: #c9a962;
+  --color-line: rgba(255, 255, 255, 0.12);
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --font-arabic: "Cairo", Tahoma, sans-serif;
-  --font-arabic-serif: "Amiri", "Cairo", Georgia, serif;
+  --font-arabic-serif: "Cairo", "Amiri", sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
   background-color: var(--color-canvas);
-  color: var(--color-ink);
+  color: var(--color-white);
+  font-size: 16px;
 }
 
 body {
   overflow-x: hidden;
   background-color: var(--color-canvas);
-  color: var(--color-ink);
+  color: var(--color-white);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-/* Tactile fine architectural paper grain (ultra-subtle, 0.028 opacity) */
-body::before {
-  content: "";
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  opacity: 0.028;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* ============================================================================
+ * ARABIC (RTL) TYPOGRAPHY & CONSISTENT FONT SCALE REFINEMENT
+ * Cairo has a taller x-height than Cormorant Garamond, so headings are scaled
+ * slightly more compactly with generous line-height for balanced elegance.
+ * ============================================================================ */
+html[lang="ar"] body,
+[dir="rtl"] body {
+  font-family: var(--font-arabic);
+  font-size: 15px;
+  line-height: 1.75;
 }
 
-/* Arabic RTL typography pairing: sculptural Amiri display + crisp Cairo body */
 html[lang="ar"] .font-serif,
 html[lang="ar"] .font-display,
 [dir="rtl"] .font-serif,
 [dir="rtl"] .font-display {
-  font-family: var(--font-arabic-serif);
-  letter-spacing: 0 !important;
+  font-family: var(--font-arabic);
   font-style: normal !important;
+  letter-spacing: 0 !important;
+  font-weight: 600;
+}
+
+html[lang="ar"] h1,
+[dir="rtl"] h1 {
+  font-size: clamp(2.15rem, 4.4vw, 3.8rem) !important;
+  line-height: 1.28 !important;
+  font-weight: 700 !important;
+}
+
+html[lang="ar"] h2,
+[dir="rtl"] h2 {
+  font-size: clamp(1.7rem, 3.1vw, 2.75rem) !important;
+  line-height: 1.32 !important;
+  font-weight: 600 !important;
+}
+
+html[lang="ar"] h3,
+[dir="rtl"] h3 {
+  font-size: clamp(1.2rem, 1.8vw, 1.55rem) !important;
+  line-height: 1.4 !important;
+  font-weight: 600 !important;
 }
 
 html[lang="ar"] .font-mono,
@@ -59,19 +82,20 @@ html[lang="ar"] .font-mono,
   font-family: var(--font-arabic);
   letter-spacing: 0 !important;
   text-transform: none !important;
+  font-size: 0.78rem !important;
 }
 
-/* Subtle selection color */
+/* Consistent selection styling */
 ::selection {
-  background: #171614;
-  color: #f4f1ea;
+  background: #c9a962;
+  color: #0a0a0a;
 }
 
-/* Architectural vertical drafting lines */
+/* Subtle dark architectural drafting rails */
 .atelier-rails {
   background-image: linear-gradient(
     to right,
-    rgba(23, 22, 20, 0.045) 1px,
+    rgba(255, 255, 255, 0.03) 1px,
     transparent 1px
   );
   background-size: 33.3333% 100%;
@@ -106,13 +130,11 @@ html[lang="ar"] .font-mono,
   transform-origin: right;
 }
 
-/* Elegant soft arch top portal for signature architectural frames */
 .portal-arch {
   border-top-left-radius: 999px;
   border-top-right-radius: 999px;
 }
 
-/* Slow rotating architectural compass/scroll stamp */
 @keyframes slowSpin {
   from {
     transform: rotate(0deg);
@@ -121,12 +143,10 @@ html[lang="ar"] .font-mono,
     transform: rotate(360deg);
   }
 }
-
 .spin-slow {
   animation: slowSpin 22s linear infinite;
 }
 
-/* Smooth minimal horizontal ribbon marquee */
 @keyframes ribbonScroll {
   0% {
     transform: translate3d(0, 0, 0);
@@ -135,28 +155,15 @@ html[lang="ar"] .font-mono,
     transform: translate3d(-50%, 0, 0);
   }
 }
-
 .ribbon-track {
   display: flex;
   width: max-content;
   animation: ribbonScroll 42s linear infinite;
 }
-
 .ribbon-wrap:hover .ribbon-track {
   animation-play-state: paused;
 }
 
-/* Preloader vertical mask wipe */
-@keyframes curtainWipe {
-  0% {
-    clip-path: inset(0 0 0 0);
-  }
-  100% {
-    clip-path: inset(0 0 100% 0);
-  }
-}
-
-/* Reduced motion safety */
 @media (prefers-reduced-motion: reduce) {
   .ribbon-track,
   .spin-slow {
@@ -164,16 +171,16 @@ html[lang="ar"] .font-mono,
   }
 }
 
-/* Whisper-thin editorial scrollbar */
+/* Minimal dark luxury scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f4f1ea;
+  background: #0a0a0a;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(23, 22, 20, 0.35);
+  background: rgba(201, 169, 98, 0.45);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9e834e;
+  background: #c9a962;
 }

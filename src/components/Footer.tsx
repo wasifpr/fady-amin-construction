@@ -4,27 +4,23 @@ import Link from "next/link";
 import { siteConfig } from "@/data/siteConfig";
 import { useLanguage } from "@/context/LanguageContext";
 
-/**
- * Quiet Obsidian Closing Plinth Footer
- * Generous breathing room, monumental restrained serif signature, crisp metadata.
- */
 export function Footer() {
   const { t, locale } = useLanguage();
 
   return (
-    <footer className="bg-brand-ink text-brand-canvas">
+    <footer className="bg-[#0A0A0A] text-[#F5F3EE]">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-20 pb-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-brand-canvas/12">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white/12">
           <div className="md:col-span-5 space-y-5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-brand-bronzeLight">
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#C9A962]">
               {t(siteConfig.ui.footerReachOut)}
             </p>
-            <div className="space-y-2 font-serif text-2xl sm:text-3xl font-light text-brand-canvas/95">
+            <div className="space-y-2 font-serif text-xl sm:text-2xl font-light text-[#F5F3EE]">
               <p>
                 <a
                   href={siteConfig.contact.phoneHref}
                   dir="ltr"
-                  className="hover:text-brand-bronzeLight transition-colors"
+                  className="hover:text-[#C9A962] transition-colors"
                 >
                   {siteConfig.contact.phoneDisplay}
                 </a>
@@ -32,7 +28,7 @@ export function Footer() {
               <p>
                 <a
                   href={siteConfig.contact.emailHref}
-                  className="hover:text-brand-bronzeLight transition-colors break-all"
+                  className="hover:text-[#C9A962] transition-colors break-all"
                 >
                   {siteConfig.contact.email}
                 </a>
@@ -41,31 +37,31 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3 space-y-4">
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-brand-bronzeLight">
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#C9A962]">
               {locale === "ar" ? "الأقسام" : "INDEX"}
             </p>
             <nav className="flex flex-col gap-2.5">
               <Link
                 href="/#services"
-                className="w-fit ink-link font-mono text-[11px] uppercase tracking-[0.16em] text-brand-canvas/75 hover:text-brand-canvas"
+                className="w-fit ink-link font-mono text-[11px] uppercase tracking-[0.16em] text-[#9A9A95] hover:text-[#F5F3EE]"
               >
-                {locale === "ar" ? "خدماتنا" : "Disciplines"}
+                {locale === "ar" ? "خدماتنا" : "Services"}
               </Link>
               <Link
                 href="/#about"
-                className="w-fit ink-link font-mono text-[11px] uppercase tracking-[0.16em] text-brand-canvas/75 hover:text-brand-canvas"
+                className="w-fit ink-link font-mono text-[11px] uppercase tracking-[0.16em] text-[#9A9A95] hover:text-[#F5F3EE]"
               >
-                {locale === "ar" ? "عن المكتب" : "Atelier"}
+                {locale === "ar" ? "من نحن" : "About Us"}
               </Link>
               <Link
                 href="/archive/"
-                className="w-fit ink-link font-mono text-[11px] uppercase tracking-[0.16em] text-brand-canvas/75 hover:text-brand-canvas"
+                className="w-fit ink-link font-mono text-[11px] uppercase tracking-[0.16em] text-[#9A9A95] hover:text-[#F5F3EE]"
               >
                 {locale === "ar" ? "الأرشيف الخاص" : "Private Archive"}
               </Link>
               <Link
                 href="/#contact"
-                className="w-fit ink-link font-mono text-[11px] uppercase tracking-[0.16em] text-brand-canvas/75 hover:text-brand-canvas"
+                className="w-fit ink-link font-mono text-[11px] uppercase tracking-[0.16em] text-[#9A9A95] hover:text-[#F5F3EE]"
               >
                 {locale === "ar" ? "تواصل معنا" : "Contact"}
               </Link>
@@ -73,10 +69,10 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-4 space-y-4">
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-brand-bronzeLight">
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#C9A962]">
               {t(siteConfig.ui.footerOffice)}
             </p>
-            <div className="space-y-1 text-sm leading-relaxed text-brand-canvas/70">
+            <div className="space-y-1 text-sm leading-relaxed text-[#9A9A95]">
               {siteConfig.contact.addressLines[locale].map((line, i) => (
                 <p key={i}>{line}</p>
               ))}
@@ -84,16 +80,15 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Monumental Restrained Brand Signature */}
-        <div className="py-10 sm:py-14 border-b border-brand-canvas/10 overflow-hidden">
-          <p className="font-serif text-[clamp(3rem,12vw,10.5rem)] font-light leading-[0.88] tracking-[-0.04em] text-brand-canvas/95 select-none">
+        <div className="py-10 sm:py-14 border-b border-white/10 overflow-hidden">
+          <p className="font-serif text-[clamp(2.6rem,11vw,9.5rem)] font-light leading-[0.9] tracking-[-0.03em] text-[#F5F3EE]/95 select-none">
             {t(siteConfig.brand.name)}
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-7 font-mono text-[10px] uppercase tracking-[0.18em] text-brand-canvas/45">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-7 font-mono text-[10px] uppercase tracking-[0.18em] text-[#9A9A95]">
           <span>{t(siteConfig.brand.copyright)}</span>
-          <span>{t(siteConfig.brand.tagline)}</span>
+          <span className="text-[#C9A962]">{t(siteConfig.brand.tagline)}</span>
           <span>{t(siteConfig.contact.city)}</span>
         </div>
       </div>
