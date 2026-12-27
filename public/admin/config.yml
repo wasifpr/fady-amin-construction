@@ -20,9 +20,10 @@ backend:
 site_url: https://fadyamin.com/
 display_url: https://fadyamin.com/
 
-# Uploaded images are saved directly inside /public/images/uploads/
-media_folder: "public/images/uploads"
-public_folder: "/images/uploads"
+# All site images live under /public/images/ (editorial, hero, projects, subcontracting, uploads)
+# so the Assets view shows every image; new uploads go to the uploads subfolder via collection fields.
+media_folder: "public/images"
+public_folder: "/images"
 
 # Clean publishing mode (direct publish without confusing draft PR workflow)
 publish_mode: simple
