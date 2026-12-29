@@ -24,6 +24,14 @@
     "en": "El Badawy Contracting Company",
     "ar": "شركة البديوي للمقاولات"
   },
+  "coverImage": "/images/subcontracting/artoc-auto-club-mokattam/main.webp",
+  "images": [
+    "/images/subcontracting/artoc-auto-club-mokattam/main.webp",
+    "/images/subcontracting/artoc-auto-club-mokattam/image-16.webp",
+    "/images/subcontracting/artoc-auto-club-mokattam/image-22.webp",
+    "/images/subcontracting/artoc-auto-club-mokattam/image-24.webp",
+    "/images/subcontracting/artoc-auto-club-mokattam/image-25.webp"
+  ],
   "scope": [
     {
       "heading": {
@@ -42,7 +50,7 @@
           "تنفيذ وتشطيب مدرجين للملاعب بالحجر الجيري والحجر الهاشمي والرخام وسفل البازلت.",
           "مباني ومحارة ودهانات واجهات وبلاط أسطح مبنى الخدمات.",
           "مباني ومحارة ودهانات وبلاط أسطح 6 مباني مطاعم.",
-          "تدبيش سور حول الملاعب بطول 250 مترًا طوليًا تقريبًا."
+          "تدبيش سور حول الملاعب بطول 250 مترًا طوليًا ."
         ]
       }
     },
@@ -67,32 +75,5 @@
       }
     }
   ],
-  "coverImage": "/images/subcontracting/artoc-auto-club-mokattam/main.webp",
-  "images": [
-    "/images/subcontracting/artoc-auto-club-mokattam/main.webp",
-    "/images/subcontracting/artoc-auto-club-mokattam/image-1.webp",
-    "/images/subcontracting/artoc-auto-club-mokattam/image-2.webp",
-    "/images/subcontracting/artoc-auto-club-mokattam/image-3.webp",
-    "/images/subcontracting/artoc-auto-club-mokattam/image-4.webp",
-    "/images/subcontracting/artoc-auto-club-mokattam/image-5.webp",
-    "/images/subcontracting/artoc-auto-club-mokattam/image-6.webp",
-    "/images/subcontracting/artoc-auto-club-mokattam/image-8.webp",
-    "/images/subcontracting/artoc-auto-club-mokattam/image-9.webp",
-    "/images/subcontracting/artoc-auto-club-mokattam/image-10.webp",
-    "/images/subcontracting/artoc-auto-club-mokattam/image-11.webp",
-    "/images/subcontracting/artoc-auto-club-mokattam/image-12.webp",
-    "/images/subcontracting/artoc-auto-club-mokattam/image-13.webp",
-    "/images/subcontracting/artoc-auto-club-mokattam/image-14.webp",
-    "/images/subcontracting/artoc-auto-club-mokattam/image-15.webp",
-    "/images/subcontracting/artoc-auto-club-mokattam/image-16.webp",
-    "/images/subcontracting/artoc-auto-club-mokattam/image-17.webp",
-    "/images/subcontracting/artoc-auto-club-mokattam/image-18.webp",
-    "/images/subcontracting/artoc-auto-club-mokattam/image-19.webp",
-    "/images/subcontracting/artoc-auto-club-mokattam/image-20.webp",
-    "/images/subcontracting/artoc-auto-club-mokattam/image-21.webp",
-    "/images/subcontracting/artoc-auto-club-mokattam/image-22.webp",
-    "/images/subcontracting/artoc-auto-club-mokattam/image-23.webp",
-    "/images/subcontracting/artoc-auto-club-mokattam/image-24.webp",
-    "/images/subcontracting/artoc-auto-club-mokattam/image-25.webp"
-  ]
+  "scopeNote": null
 }
