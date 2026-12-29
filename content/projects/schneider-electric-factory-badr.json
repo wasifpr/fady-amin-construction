@@ -17,13 +17,20 @@
     "ar": "أعمال دهانات"
   },
   "location": {
-    "en": "Badr City",
-    "ar": "مدينة بدر"
+    "en": "Badr City - Suez Road",
+    "ar": "مدينة بدر - طريق السويس"
   },
   "generalContractor": {
     "en": "EEC Group",
     "ar": "شركة EEC المشروعات الهندسية للإنشاءات المدنية والمعدنية"
   },
+  "coverImage": "/images/subcontracting/schneider-electric-factory-badr/main.webp",
+  "images": [
+    "/images/subcontracting/schneider-electric-factory-badr/main.webp",
+    "/images/subcontracting/schneider-electric-factory-badr/image-2.webp",
+    "/images/subcontracting/schneider-electric-factory-badr/image-3.webp",
+    "/images/subcontracting/schneider-electric-factory-badr/image-6.webp"
+  ],
   "scope": [
     {
       "heading": {
@@ -42,14 +49,5 @@
       }
     }
   ],
-  "coverImage": "/images/subcontracting/schneider-electric-factory-badr/main.webp",
-  "images": [
-    "/images/subcontracting/schneider-electric-factory-badr/main.webp",
-    "/images/subcontracting/schneider-electric-factory-badr/image-1.webp",
-    "/images/subcontracting/schneider-electric-factory-badr/image-2.webp",
-    "/images/subcontracting/schneider-electric-factory-badr/image-3.webp",
-    "/images/subcontracting/schneider-electric-factory-badr/image-4.webp",
-    "/images/subcontracting/schneider-electric-factory-badr/image-5.webp",
-    "/images/subcontracting/schneider-electric-factory-badr/image-6.webp"
-  ]
+  "scopeNote": null
 }
