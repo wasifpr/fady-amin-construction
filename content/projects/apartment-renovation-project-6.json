@@ -20,13 +20,14 @@
     "en": "Hadayek El Qobba, Cairo",
     "ar": "حدائق القبة – القاهرة"
   },
+  "generalContractor": null,
   "coverImage": "/images/projects/apartment-renovation-project-6/main.webp",
   "images": [
     "/images/projects/apartment-renovation-project-6/main.webp",
-    "/images/projects/apartment-renovation-project-6/image-1.webp",
     "/images/projects/apartment-renovation-project-6/image-2.webp",
     "/images/projects/apartment-renovation-project-6/image-3.webp",
-    "/images/projects/apartment-renovation-project-6/image-4.webp",
-    "/images/projects/apartment-renovation-project-6/image-5.webp"
-  ]
+    "/images/projects/apartment-renovation-project-6/image-4.webp"
+  ],
+  "scope": [],
+  "scopeNote": null
 }
