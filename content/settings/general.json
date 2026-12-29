@@ -1,25 +1,11 @@
 {
-  "brand": {
-    "name": {
-      "en": "FADY AMIN",
-      "ar": "فادي أمين"
-    },
-    "tagline": {
-      "en": "CONSTRUCTION & FINISHING",
-      "ar": "للمقاولات والتشطيبات"
-    },
-    "copyright": {
-      "en": "© 2026 FADY AMIN. ALL RIGHTS RESERVED.",
-      "ar": "© 2026 فادي أمين. جميع الحقوق محفوظة."
-    }
-  },
   "contact": {
     "phoneDisplay": "+20 122 287 6836",
     "whatsappNumber": "201222876836",
     "email": "Business@fadyamin.com",
     "address": {
-      "en": "Mokattam, Middle Plateau, 3rd District, Florenta Project, Building 11, Cairo, Egypt",
-      "ar": "المقطم، الهضبة الوسطى، الحي الثالث، مشروع فلورنتا، عمارة 11، القاهرة، مصر"
+      "en": "Mokattam, Middle Plateau, 3rd District, Florenta Project, Building 11, Cairo",
+      "ar": "المقطم، الهضبة الوسطى، الحي الثالث، مشروع فلورينتا، عمارة 11، القاهرة ."
     },
     "city": {
       "en": "Cairo, Egypt",
@@ -89,6 +75,20 @@
         }
       }
     ]
+  },
+  "brand": {
+    "name": {
+      "en": "FADY AMIN",
+      "ar": "فادي أمين"
+    },
+    "tagline": {
+      "en": "CONSTRUCTION & FINISHING",
+      "ar": "للمقاولات والتشطيبات"
+    },
+    "copyright": {
+      "en": "© 2026 FADY AMIN. ALL RIGHTS RESERVED.",
+      "ar": "© 2026 فادي أمين. جميع الحقوق محفوظة."
+    }
   },
   "ctaBanner": {
     "heading": {
