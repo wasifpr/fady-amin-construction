@@ -6,24 +6,29 @@
   "featured": false,
   "title": {
     "en": "Marabet El Khoyool City Entrance Development",
-    "ar": "تطوير مدخل مدينة مرابط الخيول – نفق الجندلي"
+    "ar": "تطوير مدخل مدينة مرابط الخيول – نفق الجندالي"
   },
   "detailHeading": {
     "en": "MARABET EL KHOYOOL CITY ENTRANCE DEVELOPMENT – GENDALI TUNNEL",
-    "ar": "تطوير مدخل مدينة مرابط الخيول – نفق الجندلي"
+    "ar": "تطوير مدخل مدينة مرابط الخيول – نفق الجندالي"
   },
   "tag": {
-    "en": "Site Works",
+    "en": "Landscaping Works",
     "ar": "أعمال الموقع العام"
   },
   "location": {
     "en": "Gendali Tunnel",
-    "ar": "نفق الجندلي"
+    "ar": "نفق الجندالي"
   },
   "generalContractor": {
     "en": "El Badawy Contracting Company",
     "ar": "شركة البديوي للمقاولات"
   },
+  "coverImage": "/images/subcontracting/marabet-el-khoyool-entrance/main.webp",
+  "images": [
+    "/images/subcontracting/marabet-el-khoyool-entrance/main.webp",
+    "/images/subcontracting/marabet-el-khoyool-entrance/image-1.webp"
+  ],
   "scope": [
     {
       "heading": {
@@ -46,10 +51,5 @@
       }
     }
   ],
-  "coverImage": "/images/subcontracting/marabet-el-khoyool-entrance/main.webp",
-  "images": [
-    "/images/subcontracting/marabet-el-khoyool-entrance/main.webp",
-    "/images/subcontracting/marabet-el-khoyool-entrance/image-1.webp",
-    "/images/subcontracting/marabet-el-khoyool-entrance/image-2.webp"
-  ]
+  "scopeNote": null
 }
