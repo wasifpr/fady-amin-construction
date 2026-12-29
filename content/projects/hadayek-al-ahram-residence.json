@@ -20,16 +20,17 @@
     "en": "Hadayek Al Ahram, Gate 1",
     "ar": "حدائق الأهرام – البوابة الأولى"
   },
+  "generalContractor": null,
   "coverImage": "/images/projects/hadayek-al-ahram-residence/main.webp",
   "images": [
     "/images/projects/hadayek-al-ahram-residence/main.webp",
     "/images/projects/hadayek-al-ahram-residence/image-1.webp",
-    "/images/projects/hadayek-al-ahram-residence/image-2.webp",
     "/images/projects/hadayek-al-ahram-residence/image-3.webp",
-    "/images/projects/hadayek-al-ahram-residence/image-4.webp",
     "/images/projects/hadayek-al-ahram-residence/image-5.webp",
     "/images/projects/hadayek-al-ahram-residence/image-6.webp",
     "/images/projects/hadayek-al-ahram-residence/image-7.webp",
     "/images/projects/hadayek-al-ahram-residence/image-8.webp"
-  ]
+  ],
+  "scope": [],
+  "scopeNote": null
 }
