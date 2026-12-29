@@ -9,22 +9,25 @@
     "ar": "تجديد وحدة سكنية"
   },
   "detailHeading": {
-    "en": "EL LEBINI – FAYSEL – GIZA",
-    "ar": "اللبيني – فيصل – الجيزة"
+    "en": "EL LEBINI FAYSEL – GIZA",
+    "ar": "اللبيني فيصل – الجيزة"
   },
   "tag": {
     "en": "Architectural Modifications & Finishing",
     "ar": "تعديلات معمارية وتشطيبات"
   },
   "location": {
-    "en": "El Lebini, Faysel, Giza",
-    "ar": "اللبيني – فيصل – الجيزة"
+    "en": "El Lebini Faysel, Giza",
+    "ar": "اللبيني فيصل – الجيزة"
   },
+  "generalContractor": null,
   "coverImage": "/images/projects/el-lebini-residential-renovation/main.webp",
   "images": [
     "/images/projects/el-lebini-residential-renovation/main.webp",
     "/images/projects/el-lebini-residential-renovation/image-1.webp",
     "/images/projects/el-lebini-residential-renovation/image-2.webp",
     "/images/projects/el-lebini-residential-renovation/image-3.webp"
-  ]
+  ],
+  "scope": [],
+  "scopeNote": null
 }
