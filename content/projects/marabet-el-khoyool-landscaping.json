@@ -5,25 +5,32 @@
   "type": "subcontracting",
   "featured": true,
   "title": {
-    "en": "Marabet El Khoyool – Landscaping Works",
-    "ar": "مرابط الخيول – أعمال الموقع العام"
+    "en": "Marabet El Khoyool City– Landscaping Works",
+    "ar": "مدينه مرابط الخيول – أعمال الموقع العام"
   },
   "detailHeading": {
-    "en": "MARABET EL KHOYOOL – LANDSCAPING WORKS",
-    "ar": "مرابط الخيول – أعمال الموقع العام"
+    "en": "MARABET EL KHOYOOL CITY – LANDSCAPING WORKS",
+    "ar": "مدينه مرابط الخيول – أعمال الموقع العام"
   },
   "tag": {
     "en": "Landscaping Works",
     "ar": "أعمال الموقع العام"
   },
   "location": {
-    "en": "Marabet El Khoyool",
-    "ar": "مرابط الخيول"
+    "en": "The New Administrative Capital - El Sokhna Road",
+    "ar": "العاصمه الاداريه الجديده - طريق السخنه"
   },
   "generalContractor": {
     "en": "El Badawy Contracting Company",
     "ar": "شركة البديوي للمقاولات"
   },
+  "coverImage": "/images/subcontracting/marabet-el-khoyool-landscaping/main.webp",
+  "images": [
+    "/images/subcontracting/marabet-el-khoyool-landscaping/main.webp",
+    "/images/subcontracting/marabet-el-khoyool-landscaping/image-3.webp",
+    "/images/subcontracting/marabet-el-khoyool-landscaping/image-5.webp",
+    "/images/subcontracting/marabet-el-khoyool-landscaping/image-6.webp"
+  ],
   "scope": [
     {
       "heading": {
@@ -45,15 +52,5 @@
   "scopeNote": {
     "en": "Quantities listed represent works completed to date.",
     "ar": "الكميات المذكورة هي الكميات المنفذة حتى تاريخه."
-  },
-  "coverImage": "/images/subcontracting/marabet-el-khoyool-landscaping/main.webp",
-  "images": [
-    "/images/subcontracting/marabet-el-khoyool-landscaping/main.webp",
-    "/images/subcontracting/marabet-el-khoyool-landscaping/image-1.webp",
-    "/images/subcontracting/marabet-el-khoyool-landscaping/image-2.webp",
-    "/images/subcontracting/marabet-el-khoyool-landscaping/image-3.webp",
-    "/images/subcontracting/marabet-el-khoyool-landscaping/image-4.webp",
-    "/images/subcontracting/marabet-el-khoyool-landscaping/image-5.webp",
-    "/images/subcontracting/marabet-el-khoyool-landscaping/image-6.webp"
-  ]
+  }
 }
