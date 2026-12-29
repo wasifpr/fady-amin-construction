@@ -24,6 +24,16 @@
     "en": "Canddira Company",
     "ar": "شركة كانديرا"
   },
+  "coverImage": "/images/subcontracting/zed-east-fifth-settlement/main.webp",
+  "images": [
+    "/images/subcontracting/zed-east-fifth-settlement/main.webp",
+    "/images/subcontracting/zed-east-fifth-settlement/image-2.webp",
+    "/images/subcontracting/zed-east-fifth-settlement/image-3.webp",
+    "/images/subcontracting/zed-east-fifth-settlement/image-4.webp",
+    "/images/subcontracting/zed-east-fifth-settlement/image-6.webp",
+    "/images/subcontracting/zed-east-fifth-settlement/image-10.webp",
+    "/images/subcontracting/zed-east-fifth-settlement/image-12.webp"
+  ],
   "scope": [
     {
       "heading": {
@@ -48,20 +58,5 @@
       }
     }
   ],
-  "coverImage": "/images/subcontracting/zed-east-fifth-settlement/main.webp",
-  "images": [
-    "/images/subcontracting/zed-east-fifth-settlement/main.webp",
-    "/images/subcontracting/zed-east-fifth-settlement/image-1.webp",
-    "/images/subcontracting/zed-east-fifth-settlement/image-2.webp",
-    "/images/subcontracting/zed-east-fifth-settlement/image-3.webp",
-    "/images/subcontracting/zed-east-fifth-settlement/image-4.webp",
-    "/images/subcontracting/zed-east-fifth-settlement/image-5.webp",
-    "/images/subcontracting/zed-east-fifth-settlement/image-6.webp",
-    "/images/subcontracting/zed-east-fifth-settlement/image-7.webp",
-    "/images/subcontracting/zed-east-fifth-settlement/image-8.webp",
-    "/images/subcontracting/zed-east-fifth-settlement/image-9.webp",
-    "/images/subcontracting/zed-east-fifth-settlement/image-10.webp",
-    "/images/subcontracting/zed-east-fifth-settlement/image-11.webp",
-    "/images/subcontracting/zed-east-fifth-settlement/image-12.webp"
-  ]
+  "scopeNote": null
 }
