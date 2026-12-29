@@ -17,13 +17,19 @@
     "ar": "مقاولات من الباطن"
   },
   "location": {
-    "en": "Administrative Area",
-    "ar": "المنطقة الإدارية"
+    "en": "The New Administrative Capital - Military Entity",
+    "ar": "العاصمه الاداريه الجديده - الكيان العسكري"
   },
   "generalContractor": {
     "en": "El Badawy Contracting Company",
     "ar": "شركة البديوي للمقاولات"
   },
+  "coverImage": "/images/subcontracting/military-entity-admin-wall/main.webp",
+  "images": [
+    "/images/subcontracting/military-entity-admin-wall/main.webp",
+    "/images/subcontracting/military-entity-admin-wall/image-3.webp",
+    "/images/subcontracting/military-entity-admin-wall/image-7.webp"
+  ],
   "scope": [
     {
       "heading": {
@@ -46,16 +52,5 @@
       }
     }
   ],
-  "coverImage": "/images/subcontracting/military-entity-admin-wall/main.webp",
-  "images": [
-    "/images/subcontracting/military-entity-admin-wall/main.webp",
-    "/images/subcontracting/military-entity-admin-wall/image-1.webp",
-    "/images/subcontracting/military-entity-admin-wall/image-2.webp",
-    "/images/subcontracting/military-entity-admin-wall/image-3.webp",
-    "/images/subcontracting/military-entity-admin-wall/image-4.webp",
-    "/images/subcontracting/military-entity-admin-wall/image-5.webp",
-    "/images/subcontracting/military-entity-admin-wall/image-6.webp",
-    "/images/subcontracting/military-entity-admin-wall/image-7.webp",
-    "/images/subcontracting/military-entity-admin-wall/image-8.webp"
-  ]
+  "scopeNote": null
 }
