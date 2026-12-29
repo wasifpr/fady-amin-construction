@@ -20,6 +20,7 @@
     "en": "Sheikh Zayed City, District 8",
     "ar": "مدينة الشيخ زايد – الحي الثامن"
   },
+  "generalContractor": null,
   "coverImage": "/images/projects/sheikh-zayed-residence/main-optimized.webp",
   "images": [
     "/images/projects/sheikh-zayed-residence/main-optimized.webp",
@@ -27,7 +28,8 @@
     "/images/projects/sheikh-zayed-residence/image-2.jpg",
     "/images/projects/sheikh-zayed-residence/image-3.jpg",
     "/images/projects/sheikh-zayed-residence/image-4.jpg",
-    "/images/projects/sheikh-zayed-residence/image-5.webp",
     "/images/projects/sheikh-zayed-residence/image-6.webp"
-  ]
+  ],
+  "scope": [],
+  "scopeNote": null
 }
