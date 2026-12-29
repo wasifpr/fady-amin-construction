@@ -6,24 +6,27 @@
   "featured": false,
   "title": {
     "en": "Bathroom Renovation",
-    "ar": "تجديد ورفع كفاءة 2 حمام"
+    "ar": "تجديد ورفع كفاءة 2 حمام بشقه سكنيه"
   },
   "detailHeading": {
-    "en": "EL MARYOUTIA – FAYSEL – GIZA",
-    "ar": "المريوطية – فيصل – الجيزة"
+    "en": "EL MARYOUTIA  FAYSEL – GIZA",
+    "ar": "المريوطية فيصل – الجيزة"
   },
   "tag": {
     "en": "Complete Bathroom Upgrading & Finishing",
     "ar": "تطوير ورفع كفاءة وتشطيب كامل"
   },
   "location": {
-    "en": "El Maryoutia, Faysel, Giza",
-    "ar": "المريوطية – فيصل – الجيزة"
+    "en": "El Maryoutia Faysel, Giza",
+    "ar": "المريوطية فيصل – الجيزة"
   },
+  "generalContractor": null,
   "coverImage": "/images/projects/bathroom-renovation/main.webp",
   "images": [
     "/images/projects/bathroom-renovation/main.webp",
     "/images/projects/bathroom-renovation/image-1.webp",
     "/images/projects/bathroom-renovation/image-2.webp"
-  ]
+  ],
+  "scope": [],
+  "scopeNote": null
 }
